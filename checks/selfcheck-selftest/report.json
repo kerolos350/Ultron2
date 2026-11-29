@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-29T03:16:09.734Z",
-  "startedAt": "2026-11-29T03:16:09.603Z",
-  "durationMs": 131,
+  "generatedAt": "2026-11-29T03:17:07.809Z",
+  "startedAt": "2026-11-29T03:17:07.679Z",
+  "durationMs": 130,
   "node": "v26.13.1",
   "platform": "linux-x64",
   "root": "/home/dark/Documents/GitHub/Ultron2",
@@ -18,10 +18,10 @@
     "zeroErrors": true
   },
   "memory": {
-    "rss": 202407936,
-    "heapUsed": 45375544,
-    "heapTotal": 93130752,
-    "external": 9138101
+    "rss": 215040000,
+    "heapUsed": 36845504,
+    "heapTotal": 93462528,
+    "external": 11560730
   },
   "results": [
     {
@@ -44,7 +44,7 @@
       "id": "F014",
       "name": "Write tool",
       "ok": true,
-      "ms": 3,
+      "ms": 4,
       "detail": "created=false guarded=EREADFIRST added=2 · functions 1/1",
       "error": null,
       "skipped": false,
@@ -60,8 +60,8 @@
       "id": "F055",
       "name": "Saved chats and resume",
       "ok": true,
-      "ms": 1,
-      "detail": "saved=2 listed=2 resumed=2 title=\"Selftest chat\" afterClear=0 · functions 7/7",
+      "ms": 2,
+      "detail": "saved=2 listed=3 resumed=2 title=\"Selftest chat\" afterClear=0 · functions 7/7",
       "error": null,
       "skipped": false,
       "functions": {
@@ -76,7 +76,7 @@
       "id": "F070",
       "name": "Chat pane markdown",
       "ok": true,
-      "ms": 1,
+      "ms": 0,
       "detail": "blocks=1 copyButtons=1 escaped=true colored=true html=917b · functions 4/4",
       "error": null,
       "skipped": false,
@@ -92,8 +92,8 @@
       "id": "F082",
       "name": "Parallel tools",
       "ok": true,
-      "ms": 120,
-      "detail": "wall=120ms elapsed=120ms sequential=240ms peak=3 ok=2 failed=1 · functions 3/3",
+      "ms": 121,
+      "detail": "wall=121ms elapsed=121ms sequential=243ms peak=3 ok=2 failed=1 · functions 3/3",
       "error": null,
       "skipped": false,
       "functions": {

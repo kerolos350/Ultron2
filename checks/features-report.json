@@ -1,19 +1,2365 @@
 {
-  "generatedAt": "2026-11-29T03:16:10.839Z",
+  "generatedAt": "2026-11-29T03:17:09.728Z",
   "loaded": 104,
   "expected": 104,
   "features": {
-    "total": 1,
-    "passed": 1,
+    "total": 104,
+    "passed": 104,
     "failed": 0
   },
   "functions": {
-    "total": 4,
-    "passed": 4,
+    "total": 438,
+    "passed": 438,
     "failed": 0
   },
   "loadFailures": [],
   "results": [
+    {
+      "id": "F001",
+      "name": "Agent loop",
+      "file": "f001-agent-loop.js",
+      "part": 1,
+      "functions": [
+        "runTurn",
+        "callModel",
+        "runTools",
+        "appendResult"
+      ],
+      "actions": [
+        "runTurn",
+        "callModel",
+        "runTools",
+        "appendResult",
+        "normalizeTools",
+        "defaultTools"
+      ],
+      "functionChecks": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "declared": 4,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "turns=2 toolResult=true system=true final=final answer · functions 6/6",
+      "ms": 3
+    },
+    {
+      "id": "F002",
+      "name": "Streaming output",
+      "file": "f002-streaming.js",
+      "part": 1,
+      "functions": [
+        "streamTokens",
+        "renderDelta"
+      ],
+      "actions": [
+        "streamTokens",
+        "renderDelta",
+        "streamReply"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "chunks=24 firstPaint=0ms exact=true · functions 3/3",
+      "ms": 0
+    },
+    {
+      "id": "F003",
+      "name": "Gemini adapter",
+      "file": "f003-gemini.js",
+      "part": 1,
+      "functions": [
+        "geminiChat",
+        "geminiModels"
+      ],
+      "actions": [
+        "geminiChat",
+        "geminiModels",
+        "toGemini",
+        "fromGemini"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "systemInstruction=true reply=Gemini (gemini-2.5-flash) simulated repl models=5(catalog) fallback=gemini-2.5-flash · functions 4/4",
+      "ms": 1
+    },
+    {
+      "id": "F004",
+      "name": "OpenRouter adapter",
+      "file": "f004-openrouter.js",
+      "part": 1,
+      "functions": [
+        "orChat",
+        "orModels"
+      ],
+      "actions": [
+        "orChat",
+        "orModels",
+        "toOpenAI",
+        "fromOpenAI"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "toolMapping=1 parsedArgs=a · functions 4/4",
+      "ms": 0
+    },
+    {
+      "id": "F005",
+      "name": "NVIDIA adapter",
+      "file": "f005-nvidia.js",
+      "part": 1,
+      "functions": [
+        "nvChat",
+        "nvModels"
+      ],
+      "actions": [
+        "nvChat",
+        "nvModels",
+        "nvCatalog"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "1 models (catalog), reply=NVIDIA (nvidia/nemotron-3-nano-omni-30b-a3b-reason, prefixed=deepseek-ai/deepseek-v4.1-flash · functions 3/3",
+      "ms": 1
+    },
+    {
+      "id": "F006",
+      "name": "Real Claude Code option",
+      "file": "f006-claude-code.js",
+      "part": 1,
+      "functions": [
+        "spawnClaudeCode",
+        "bridgeEvents"
+      ],
+      "actions": [
+        "spawnClaudeCode",
+        "bridgeEvents",
+        "claudeTurn",
+        "findClaude",
+        "buildClaudeArgs"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "events=3 bin=/usr/bin/claude-desktop-unofficial systemFlag=true · functions 5/5",
+      "ms": 3
+    },
+    {
+      "id": "F007",
+      "name": "Model picker",
+      "file": "f007-model-picker.js",
+      "part": 1,
+      "functions": [
+        "listModels",
+        "setModel"
+      ],
+      "actions": [
+        "listModels",
+        "setModel",
+        "getModel",
+        "filter"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "models=1 connected=0 search=1 · functions 4/4",
+      "ms": 1
+    },
+    {
+      "id": "F008",
+      "name": "System prompt builder",
+      "file": "f008-system-prompt.js",
+      "part": 1,
+      "functions": [
+        "buildSystemPrompt"
+      ],
+      "actions": [
+        "buildSystemPrompt",
+        "unifiedInstruction",
+        "RULES"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "length=3736 sections=6 cwdIncluded=true · functions 2/2",
+      "ms": 0
+    },
+    {
+      "id": "F009",
+      "name": "Context management",
+      "file": "f009-context.js",
+      "part": 1,
+      "functions": [
+        "countTokens",
+        "compactHistory"
+      ],
+      "actions": [
+        "countTokens",
+        "compactHistory",
+        "usage"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "before=2393 after=374 lastKept=true · functions 3/3",
+      "ms": 0
+    },
+    {
+      "id": "F010",
+      "name": "Token and cost counter",
+      "file": "f010-token-cost.js",
+      "part": 1,
+      "functions": [
+        "trackUsage"
+      ],
+      "actions": [
+        "trackUsage",
+        "getUsage",
+        "resetUsage",
+        "formatCost"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "in=110 out=55 cost=0.0006875 · functions 4/4",
+      "ms": 1
+    },
+    {
+      "id": "F011",
+      "name": "Retry and backoff",
+      "file": "f011-retry.js",
+      "part": 1,
+      "functions": [
+        "withRetry"
+      ],
+      "actions": [
+        "withRetry",
+        "delayFor",
+        "retryable"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "attempts=3 delays=20,40 · functions 3/3",
+      "ms": 60
+    },
+    {
+      "id": "F012",
+      "name": "Cancel turn",
+      "file": "f012-cancel.js",
+      "part": 1,
+      "functions": [
+        "abortTurn"
+      ],
+      "actions": [
+        "createTurn",
+        "abortTurn",
+        "isCancelled",
+        "runCancellable"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "stoppedAfter=3 steps · functions 4/4",
+      "ms": 33
+    },
+    {
+      "id": "F013",
+      "name": "Read tool",
+      "file": "f013-read.js",
+      "part": 1,
+      "functions": [
+        "toolRead"
+      ],
+      "actions": [
+        "toolRead",
+        "readRange"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "lines=3 first=\"# SPEC.md\" sandbox=true · functions 2/2",
+      "ms": 3
+    },
+    {
+      "id": "F014",
+      "name": "Write tool",
+      "file": "f014-write.js",
+      "part": 1,
+      "functions": [
+        "toolWrite"
+      ],
+      "actions": [
+        "toolWrite"
+      ],
+      "functionChecks": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "created=false guarded=EREADFIRST added=2 · functions 1/1",
+      "ms": 11
+    },
+    {
+      "id": "F015",
+      "name": "Edit tool",
+      "file": "f015-edit.js",
+      "part": 1,
+      "functions": [
+        "toolEdit"
+      ],
+      "actions": [
+        "toolEdit",
+        "countOccurrences"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "ambiguous=EAMBIGUOUS replaced=1 · functions 2/2",
+      "ms": 7
+    },
+    {
+      "id": "F016",
+      "name": "MultiEdit tool",
+      "file": "f016-multiedit.js",
+      "part": 1,
+      "functions": [
+        "toolMultiEdit"
+      ],
+      "actions": [
+        "toolMultiEdit"
+      ],
+      "functionChecks": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "applied=2 rollback=ENOTFOUND · functions 1/1",
+      "ms": 5
+    },
+    {
+      "id": "F017",
+      "name": "Glob tool",
+      "file": "f017-glob.js",
+      "part": 1,
+      "functions": [
+        "toolGlob"
+      ],
+      "actions": [
+        "toolGlob"
+      ],
+      "functionChecks": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "js=500 md=12 sorted=true · functions 1/1",
+      "ms": 334
+    },
+    {
+      "id": "F018",
+      "name": "Grep tool",
+      "file": "f018-grep.js",
+      "part": 1,
+      "functions": [
+        "toolGrep"
+      ],
+      "actions": [
+        "toolGrep"
+      ],
+      "functionChecks": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "matches=5 files=5 count=23 · functions 1/1",
+      "ms": 57
+    },
+    {
+      "id": "F019",
+      "name": "Bash tool",
+      "file": "f019-bash.js",
+      "part": 1,
+      "functions": [
+        "toolBash"
+      ],
+      "actions": [
+        "toolBash"
+      ],
+      "functionChecks": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "echo=\"hi\" timedOut=true · functions 1/1",
+      "ms": 110
+    },
+    {
+      "id": "F020",
+      "name": "Background shell",
+      "file": "f020-background.js",
+      "part": 1,
+      "functions": [
+        "bashBg",
+        "bashOutput",
+        "bashKill"
+      ],
+      "actions": [
+        "bashBg",
+        "bashOutput",
+        "bashKill",
+        "bashList"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 3,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "outputLines=3 killed=killed · functions 4/4",
+      "ms": 264
+    },
+    {
+      "id": "F021",
+      "name": "WebFetch tool",
+      "file": "f021-webfetch.js",
+      "part": 1,
+      "functions": [
+        "toolWebFetch"
+      ],
+      "actions": [
+        "toolWebFetch",
+        "assertPublicUrl",
+        "isBlockedAddress"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "badUrl=EBADURL blocked=true live=ok title=\"Example Domain\" · functions 3/3",
+      "ms": 307
+    },
+    {
+      "id": "F022",
+      "name": "WebSearch tool",
+      "file": "f022-websearch.js",
+      "part": 1,
+      "functions": [
+        "toolWebSearch"
+      ],
+      "actions": [
+        "toolWebSearch",
+        "parseDuckDuckGo"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "results=3 simulated=true · functions 2/2",
+      "ms": 1
+    },
+    {
+      "id": "F023",
+      "name": "Todo tool",
+      "file": "f023-todo.js",
+      "part": 1,
+      "functions": [
+        "toolTodo"
+      ],
+      "actions": [
+        "toolTodo",
+        "getTodos"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "total=3 completed=1 · functions 2/2",
+      "ms": 1
+    },
+    {
+      "id": "F024",
+      "name": "Subagent tool",
+      "file": "f024-subagent.js",
+      "part": 1,
+      "functions": [
+        "toolTask",
+        "runSubagent"
+      ],
+      "actions": [
+        "toolTask",
+        "runSubagent",
+        "allowedTools"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "agent=explore tools=read,glob,grep escalated=read,glob,grep findings=2 · functions 3/3",
+      "ms": 517
+    },
+    {
+      "id": "F025",
+      "name": "Notebook edit tool",
+      "file": "f025-notebook.js",
+      "part": 1,
+      "functions": [
+        "toolNotebookEdit"
+      ],
+      "actions": [
+        "toolNotebookEdit"
+      ],
+      "functionChecks": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "cells=3 editedCell=# changed · functions 1/1",
+      "ms": 2
+    },
+    {
+      "id": "F026",
+      "name": "Ask-question tool",
+      "file": "f026-ask.js",
+      "part": 1,
+      "functions": [
+        "toolAsk"
+      ],
+      "actions": [
+        "toolAsk",
+        "answerQuestion",
+        "pendingQuestions"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "pending=1 answer=b · functions 3/3",
+      "ms": 0
+    },
+    {
+      "id": "F027",
+      "name": "Plan-mode exit tool",
+      "file": "f027-exit.js",
+      "part": 1,
+      "functions": [
+        "toolExitPlan"
+      ],
+      "actions": [
+        "toolExitPlan",
+        "approvePlan",
+        "getPlan"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "modeWhilePending=plan after=accept-edits · functions 3/3",
+      "ms": 0
+    },
+    {
+      "id": "F028",
+      "name": "Image read",
+      "file": "f028-image.js",
+      "part": 1,
+      "functions": [
+        "readImage"
+      ],
+      "actions": [
+        "readImage",
+        "dimensions"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "64x32 bytes=32 · functions 2/2",
+      "ms": 2
+    },
+    {
+      "id": "F029",
+      "name": "PDF read",
+      "file": "f029-pdf.js",
+      "part": 1,
+      "functions": [
+        "readPdf"
+      ],
+      "actions": [
+        "readPdf",
+        "extractTextFromContent"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "pages=1 text=\"Hello Ultron PDF\" · functions 2/2",
+      "ms": 2
+    },
+    {
+      "id": "F030",
+      "name": "MCP tools",
+      "file": "f030-mcp.js",
+      "part": 1,
+      "functions": [
+        "mcpListTools",
+        "mcpCall"
+      ],
+      "actions": [
+        "mcpListTools",
+        "mcpCall",
+        "mcpStop",
+        "mcpClients"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "tools=2 add=42 echo=ultron · functions 4/4",
+      "ms": 33
+    },
+    {
+      "id": "F031",
+      "name": "Skill tool",
+      "file": "f031-skill.js",
+      "part": 1,
+      "functions": [
+        "toolSkill"
+      ],
+      "actions": [
+        "toolSkill",
+        "listSkills"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "loaded=demo-skill available=1 · functions 2/2",
+      "ms": 1
+    },
+    {
+      "id": "F032",
+      "name": "Worktree tool",
+      "file": "f032-worktree.js",
+      "part": 1,
+      "functions": [
+        "toolWorktree"
+      ],
+      "actions": [
+        "toolWorktree"
+      ],
+      "functionChecks": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "created=feature-x listed=2 · functions 1/1",
+      "ms": 45
+    },
+    {
+      "id": "F033",
+      "name": "Diagnostics tool",
+      "file": "f033-diagnostics.js",
+      "part": 1,
+      "functions": [
+        "toolDiagnostics"
+      ],
+      "actions": [
+        "toolDiagnostics"
+      ],
+      "functionChecks": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "good=0 bad=1 \"SyntaxError: Unexpected end of input\" · functions 1/1",
+      "ms": 80
+    },
+    {
+      "id": "F034",
+      "name": "CLI mode",
+      "file": "f034-cli.js",
+      "part": 1,
+      "functions": [
+        "cliMain",
+        "parseArgs"
+      ],
+      "actions": [
+        "cliMain",
+        "parseArgs",
+        "health"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "parsed=hello world/3 features=104 promptResult=Ultron local model reply: say  manage=true options=true · functions 3/3",
+      "ms": 13
+    },
+    {
+      "id": "F035",
+      "name": "Piped input",
+      "file": "f035-piped.js",
+      "part": 1,
+      "functions": [
+        "readStdin"
+      ],
+      "actions": [
+        "readStdin",
+        "combinePrompt"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "lines=4 bytes=18 piped=true · functions 2/2",
+      "ms": 0
+    },
+    {
+      "id": "F036",
+      "name": "JSON output modes",
+      "file": "f036-json-output.js",
+      "part": 1,
+      "functions": [
+        "emitJson",
+        "emitStream"
+      ],
+      "actions": [
+        "emitJson",
+        "emitStream",
+        "parseStreamOutput"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "jsonResult=hello streamEvents=2 · functions 3/3",
+      "ms": 1
+    },
+    {
+      "id": "F037",
+      "name": "Keys store",
+      "file": "f037-keys.js",
+      "part": 1,
+      "functions": [
+        "saveKey",
+        "loadKey",
+        "maskKey"
+      ],
+      "actions": [
+        "saveKey",
+        "loadKey",
+        "maskKey",
+        "listKeys",
+        "normalizeKeyName",
+        "removeKey"
+      ],
+      "functionChecks": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "declared": 3,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "masked=sk-t...cdef rawLeaked=false legacy=nvapi-legacy-plaintext · functions 6/6",
+      "ms": 2
+    },
+    {
+      "id": "F038",
+      "name": "Basic window",
+      "file": "f038-window.js",
+      "part": 1,
+      "functions": [
+        "createWindow"
+      ],
+      "actions": [
+        "createWindow",
+        "saveWindowState",
+        "windowMarkup"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "config=1200x800 restored=1111 markup=true · functions 3/3",
+      "ms": 1
+    },
+    {
+      "id": "F039",
+      "name": "Permission modes",
+      "file": "f039-permissions.js",
+      "part": 2,
+      "functions": [
+        "setMode",
+        "checkPerm"
+      ],
+      "actions": [
+        "setMode",
+        "checkPerm",
+        "getMode",
+        "requirePerm"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "{\"askWrite\":\"ask\",\"planWrite\":\"deny\",\"acceptEdit\":\"allow\",\"bypass\":\"allow\",\"autoRead\":\"allow\",\"autoRisky\":\"ask\",\"askRule\":\"ask\"} · functions 4/4",
+      "ms": 1
+    },
+    {
+      "id": "F040",
+      "name": "Allow and deny rules",
+      "file": "f040-rules.js",
+      "part": 2,
+      "functions": [
+        "matchRule",
+        "saveRule"
+      ],
+      "actions": [
+        "matchRule",
+        "saveRule",
+        "listRules",
+        "removeRule",
+        "clearRules"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "deny=rule-mx19pu25-8535e593 allow=rule-mx19pu25-3b7eac77 unmatched=null ask=ask edited=ok badTool=EBADTOOL badPattern=EBADPATTERN · functions 5/5",
+      "ms": 1
+    },
+    {
+      "id": "F041",
+      "name": "Approval dialog",
+      "file": "f041-approval.js",
+      "part": 2,
+      "functions": [
+        "askApproval"
+      ],
+      "actions": [
+        "askApproval",
+        "resolveApproval",
+        "pendingApprovals",
+        "clearApprovals"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "decision=always persistedRules=1 · functions 4/4",
+      "ms": 1
+    },
+    {
+      "id": "F042",
+      "name": "Path sandbox",
+      "file": "f042-sandbox.js",
+      "part": 2,
+      "functions": [
+        "resolveInRoot"
+      ],
+      "actions": [
+        "resolveInRoot",
+        "checkPath",
+        "allowlistInfo",
+        "guardWrite"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "inside=true traversal=ESANDBOX absolute=ESANDBOX explicit=ok symlinkBlocked=true · functions 4/4",
+      "ms": 1
+    },
+    {
+      "id": "F043",
+      "name": "Slash commands built in",
+      "file": "f043-slash.js",
+      "part": 2,
+      "functions": [
+        "runSlash"
+      ],
+      "actions": [
+        "runSlash",
+        "commandList",
+        "COMMANDS"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "commands=73 checked=59 help=73 providers=ok · functions 2/2",
+      "ms": 3985
+    },
+    {
+      "id": "F044",
+      "name": "Custom slash commands",
+      "file": "f044-custom-commands.js",
+      "part": 2,
+      "functions": [
+        "loadCommands"
+      ],
+      "actions": [
+        "loadCommands",
+        "runCustom",
+        "saveCommand",
+        "updateCommand",
+        "removeCommand",
+        "expand"
+      ],
+      "functionChecks": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 5
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "commands=2 ns=rea:trace_crash renamed=selftest-renamed removed=ok missing=ENOENT · functions 6/6",
+      "ms": 2
+    },
+    {
+      "id": "F045",
+      "name": "Skills",
+      "file": "f045-skills.js",
+      "part": 2,
+      "functions": [
+        "loadSkills",
+        "installSkillPreset",
+        "listSkillPresets",
+        "importSkills"
+      ],
+      "actions": [
+        "loadSkills",
+        "getSkill",
+        "reloadSkills",
+        "saveSkill",
+        "deleteSkill",
+        "listSkillPresets",
+        "installSkillPreset",
+        "importSkills"
+      ],
+      "functionChecks": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "declared": 4,
+        "helpers": 4
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "loaded=0 saved=1 onDisk=true imported=2 solo=1 pluginSkill=EPLUGIN presets=3 missing=ENOENT · functions 8/8",
+      "ms": 7
+    },
+    {
+      "id": "F046",
+      "name": "Subagent definitions",
+      "file": "f046-agents.js",
+      "part": 2,
+      "functions": [
+        "loadAgents"
+      ],
+      "actions": [
+        "loadAgents",
+        "getAgent",
+        "saveAgent",
+        "updateAgent",
+        "removeAgent"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 4
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "builtin=4 after=5 renamed=selftest-agent-2 builtinGuard=EBUILTIN removed=ok · functions 5/5",
+      "ms": 2
+    },
+    {
+      "id": "F047",
+      "name": "Hooks",
+      "file": "f047-hooks.js",
+      "part": 2,
+      "functions": [
+        "runHooks"
+      ],
+      "actions": [
+        "runHooks",
+        "listHooks",
+        "saveHooks",
+        "addHook",
+        "updateHook",
+        "removeHook",
+        "EVENTS"
+      ],
+      "functionChecks": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 5
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "ran=1 blocked=\"policy\" listed=2 empty=EEMPTY matcher=EBADMATCHER updated=true · functions 6/6",
+      "ms": 130
+    },
+    {
+      "id": "F048",
+      "name": "MCP client setup",
+      "file": "f048-mcp-setup.js",
+      "part": 2,
+      "functions": [
+        "addMcp",
+        "startMcp"
+      ],
+      "actions": [
+        "addMcp",
+        "startMcp",
+        "stopMcp",
+        "listMcp",
+        "removeMcp",
+        "startAll",
+        "mcpStatus"
+      ],
+      "functionChecks": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 5
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "added=fixture-server tools=2 status=ready stopped=stopped · functions 7/7",
+      "ms": 35
+    },
+    {
+      "id": "F049",
+      "name": "Plugins",
+      "file": "f049-plugins.js",
+      "part": 3,
+      "functions": [
+        "loadPlugin",
+        "installPlugin",
+        "installPreset",
+        "listPresets",
+        "inspectPlugin"
+      ],
+      "actions": [
+        "loadPlugin",
+        "installPlugin",
+        "installPreset",
+        "listPlugins",
+        "listPresets",
+        "inspectPlugin",
+        "uninstallPlugin",
+        "PRESETS",
+        "MARKETPLACES"
+      ],
+      "functionChecks": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "declared": 5,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "installed=demo-plugin/ultron formats=claude:ok,cursor:ok,codex:ok,opencode:ok skills=1 presets=7 default=agent-skills · functions 7/7",
+      "ms": 15
+    },
+    {
+      "id": "F050",
+      "name": "Layered settings",
+      "file": "f050-settings.js",
+      "part": 2,
+      "functions": [
+        "loadSettings"
+      ],
+      "actions": [
+        "loadSettings",
+        "setSetting",
+        "resetLayer",
+        "DEFAULTS"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "model=local-model(local) theme=light(project) · functions 3/3",
+      "ms": 0
+    },
+    {
+      "id": "F051",
+      "name": "Output styles",
+      "file": "f051-styles.js",
+      "part": 2,
+      "functions": [
+        "setStyle"
+      ],
+      "actions": [
+        "setStyle",
+        "getStyle",
+        "listStyles",
+        "addStyle",
+        "stylePrompt"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 4
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "styles=5 active=explanatory · functions 5/5",
+      "ms": 1
+    },
+    {
+      "id": "F052",
+      "name": "Status line",
+      "file": "f052-status-line.js",
+      "part": 2,
+      "functions": [
+        "renderStatus"
+      ],
+      "actions": [
+        "renderStatus",
+        "setStatusCommand",
+        "gitBranch"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "base=\"ultron-local · ask · workspace · build/concise · 1234 tok · $0.0567 · main · .\" custom=\"custom-status\" · functions 3/3",
+      "ms": 51
+    },
+    {
+      "id": "F053",
+      "name": "Keybindings",
+      "file": "f053-keybindings.js",
+      "part": 2,
+      "functions": [
+        "loadKeys",
+        "setKeybinding",
+        "resetKeybinding",
+        "resetKeys",
+        "resolveKey"
+      ],
+      "actions": [
+        "loadKeys",
+        "setKeybinding",
+        "resetKeybinding",
+        "resetKeys",
+        "resolveKey",
+        "DEFAULTS",
+        "ACTIONS"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 5,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "default=Escape rebound=Ctrl+. conflict=ECONFLICT added=Ctrl+Alt+A reset=Escape · functions 5/5",
+      "ms": 2
+    },
+    {
+      "id": "F054",
+      "name": "Project memory",
+      "file": "f054-memory.js",
+      "part": 2,
+      "functions": [
+        "loadMemory",
+        "editMemory",
+        "memoryTool"
+      ],
+      "actions": [
+        "loadMemory",
+        "editMemory",
+        "memoryPrompt",
+        "memoryTool"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 3,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "entries=2 chars=199 tool=ok · functions 4/4",
+      "ms": 1
+    },
+    {
+      "id": "F055",
+      "name": "Saved chats and resume",
+      "file": "f055-sessions.js",
+      "part": 2,
+      "functions": [
+        "saveSession",
+        "resumeSession"
+      ],
+      "actions": [
+        "saveSession",
+        "resumeSession",
+        "listSessions",
+        "clearSession",
+        "deleteSession",
+        "searchSessions",
+        "appendMessage"
+      ],
+      "functionChecks": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 5
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "saved=2 listed=2 resumed=2 title=\"Selftest chat\" afterClear=0 · functions 7/7",
+      "ms": 1
+    },
+    {
+      "id": "F056",
+      "name": "Checkpoints and rewind",
+      "file": "f056-checkpoints.js",
+      "part": 2,
+      "functions": [
+        "snapshot",
+        "rewind"
+      ],
+      "actions": [
+        "snapshot",
+        "rewind",
+        "listCheckpoints",
+        "dropCheckpoint"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "snapshot=1 restored=1 content=\"original text\" · functions 4/4",
+      "ms": 3
+    },
+    {
+      "id": "F057",
+      "name": "Export chat",
+      "file": "f057-export.js",
+      "part": 2,
+      "functions": [
+        "exportSession"
+      ],
+      "actions": [
+        "exportSession",
+        "renderMarkdown"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "md=120b json=349b messages=2 · functions 2/2",
+      "ms": 1
+    },
+    {
+      "id": "F058",
+      "name": "Git integration",
+      "file": "f058-git.js",
+      "part": 2,
+      "functions": [
+        "gitStatus",
+        "gitDiff",
+        "gitCommit",
+        "gitBranch",
+        "gitStage",
+        "gitUnstage",
+        "gitDiscard",
+        "gitLog",
+        "gitSnapshot"
+      ],
+      "actions": [
+        "gitStatus",
+        "gitDiff",
+        "gitCommit",
+        "gitBranch",
+        "gitStage",
+        "gitUnstage",
+        "gitDiscard",
+        "gitLog",
+        "gitSnapshot"
+      ],
+      "functionChecks": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "declared": 9,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "commit=1c3a101 changes=2 branch=master snapshot=1 · functions 9/9",
+      "ms": 96
+    },
+    {
+      "id": "F059",
+      "name": "Changes panel",
+      "file": "f059-changes.js",
+      "part": 3,
+      "functions": [
+        "renderChanges"
+      ],
+      "actions": [
+        "markBaseline",
+        "renderChanges",
+        "acceptChanges",
+        "revertChanges"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "changes=765 diff=+1/-1 reverted=1 baselineIntact=true · functions 4/4",
+      "ms": 127
+    },
+    {
+      "id": "F060",
+      "name": "Terminal panel",
+      "file": "f060-terminal.js",
+      "part": 2,
+      "functions": [
+        "openTerminal"
+      ],
+      "actions": [
+        "openTerminal",
+        "writeTerminal",
+        "readTerminal",
+        "closeTerminal",
+        "listTerminals"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 4
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "output=\"ultron-terminal\" · functions 5/5",
+      "ms": 54
+    },
+    {
+      "id": "F061",
+      "name": "Notifications",
+      "file": "f061-notifications.js",
+      "part": 2,
+      "functions": [
+        "notify"
+      ],
+      "actions": [
+        "notify",
+        "listNotifications",
+        "clearNotifications",
+        "setNotifications"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "shown=true native=false history=1 events=1 · functions 4/4",
+      "ms": 1
+    },
+    {
+      "id": "F062",
+      "name": "Codex-style sandbox levels",
+      "file": "f062-sandbox-levels.js",
+      "part": 2,
+      "functions": [
+        "setSandbox"
+      ],
+      "actions": [
+        "setSandbox",
+        "getSandbox",
+        "checkTool",
+        "LEVELS"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "roWrite=false roBash=false wsOutside=false fullOutside=true · functions 3/3",
+      "ms": 1
+    },
+    {
+      "id": "F063",
+      "name": "Patch tool",
+      "file": "f063-patch.js",
+      "part": 2,
+      "functions": [
+        "toolPatch"
+      ],
+      "actions": [
+        "toolPatch",
+        "generatePatch",
+        "parseSections",
+        "applySection"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "files=2 +2/-1 a=\"alpha|BETA|gamma\" · functions 4/4",
+      "ms": 2
+    },
+    {
+      "id": "F064",
+      "name": "Agents.md reading",
+      "file": "f064-agentsmd.js",
+      "part": 2,
+      "functions": [
+        "loadAgentsMd"
+      ],
+      "actions": [
+        "loadAgentsMd",
+        "agentsMdPrompt",
+        "writeAgentsMd"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "files=3 rules=5 userScope=true · functions 3/3",
+      "ms": 1
+    },
+    {
+      "id": "F065",
+      "name": "Build and Plan agents",
+      "file": "f065-agents.js",
+      "part": 2,
+      "functions": [
+        "setAgent"
+      ],
+      "actions": [
+        "setAgent",
+        "getAgent",
+        "listAgents",
+        "allowedTools",
+        "gateTool",
+        "addAgent",
+        "updateAgent",
+        "removeAgent",
+        "PRESETS"
+      ],
+      "functionChecks": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 7
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "buildWrite=true planWrite=false writeGated=true renamed=selftest-agent-2 builtinGuard=EBUILTIN removed=ok · functions 8/8",
+      "ms": 1
+    },
+    {
+      "id": "F066",
+      "name": "Custom providers",
+      "file": "f066-providers.js",
+      "part": 2,
+      "functions": [
+        "addProvider",
+        "updateProvider",
+        "chatWithProvider",
+        "transcribeAudio"
+      ],
+      "actions": [
+        "addProvider",
+        "updateProvider",
+        "listProviders",
+        "removeProvider",
+        "addModel",
+        "updateModel",
+        "removeModel",
+        "setDefaultModel",
+        "chatWithProvider",
+        "transcribeAudio",
+        "discoverModels",
+        "startFakeServer",
+        "buildRequest",
+        "parseReply",
+        "normalizeProtocol",
+        "PROTOCOLS"
+      ],
+      "functionChecks": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "declared": 4,
+        "helpers": 11
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "provider=selftest-provider reply=\"custom-ok: ping\" maskedKey=sk-c...3456 protocols=true discovered=2 fallback=default-model manage=true routing=true retiredFallback=true voice=true geminiVoice=true · functions 15/15",
+      "ms": 35
+    },
+    {
+      "id": "F067",
+      "name": "Reasoning display",
+      "file": "f067-reasoning.js",
+      "part": 2,
+      "functions": [
+        "renderThinking"
+      ],
+      "actions": [
+        "renderThinking",
+        "parseStream",
+        "extractReasoning",
+        "extractText",
+        "streamWithReasoning"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 4
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "reasoning=2 chunks text=1 label=\"Thought for 2s\" collapsed=true · functions 5/5",
+      "ms": 1
+    },
+    {
+      "id": "F068",
+      "name": "Cache-friendly prompts",
+      "file": "f068-cache-prompts.js",
+      "part": 2,
+      "functions": [
+        "stablePrefix",
+        "buildTurn"
+      ],
+      "actions": [
+        "buildPrefix",
+        "buildTurn",
+        "stablePrefix",
+        "cacheStats",
+        "invalidate"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "prefixEqual=true reused=true bytes=235 changedHash=true · functions 5/5",
+      "ms": 0
+    },
+    {
+      "id": "F069",
+      "name": "Sidebar and sessions UI",
+      "file": "f069-sidebar.js",
+      "part": 3,
+      "functions": [
+        "renderSidebar"
+      ],
+      "actions": [
+        "renderSidebar",
+        "searchSessions",
+        "sessionIndex",
+        "groupByDay"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "sessions=3 groups=1 searchHits=1 activeClass=true · functions 4/4",
+      "ms": 1
+    },
+    {
+      "id": "F070",
+      "name": "Chat pane markdown",
+      "file": "f070-markdown.js",
+      "part": 3,
+      "functions": [
+        "renderMarkdown"
+      ],
+      "actions": [
+        "renderMarkdown",
+        "copyPayload",
+        "inline",
+        "escapeHtml"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "blocks=1 copyButtons=1 escaped=true colored=true html=917b · functions 4/4",
+      "ms": 3
+    },
+    {
+      "id": "F071",
+      "name": "Prompt box",
+      "file": "f071-prompt-box.js",
+      "part": 3,
+      "functions": [
+        "renderPrompt"
+      ],
+      "actions": [
+        "renderPrompt",
+        "pushPrompt",
+        "recallPrompt",
+        "historyFor"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "recalled=\"second prompt\" older=\"first prompt\" attachments=1 send=true · functions 4/4",
+      "ms": 1
+    },
+    {
+      "id": "F072",
+      "name": "File mentions",
+      "file": "f072-mentions.js",
+      "part": 3,
+      "functions": [
+        "mentionFiles"
+      ],
+      "actions": [
+        "mentionFiles",
+        "detectMention",
+        "insertMention",
+        "fuzzyScore"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "indexed=9859 specHits=12 f001Hits=12 query=\"spe\" inserted=\"please look at @SPEC.md \" · functions 4/4",
+      "ms": 75
+    },
+    {
+      "id": "F073",
+      "name": "Image paste",
+      "file": "f073-image-paste.js",
+      "part": 3,
+      "functions": [
+        "pasteImage"
+      ],
+      "actions": [
+        "pasteImage",
+        "clipboardImages",
+        "cleanupPastes",
+        "parseDataUrl"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "pasted=120x80 bytes=32 clipboard=1 rejected=EFORMAT · functions 4/4",
+      "ms": 0
+    },
+    {
+      "id": "F074",
+      "name": "Tool call cards",
+      "file": "f074-tool-cards.js",
+      "part": 3,
+      "functions": [
+        "renderToolCard"
+      ],
+      "actions": [
+        "createCard",
+        "updateCard",
+        "renderToolCard",
+        "listCards",
+        "clearCards",
+        "summarize"
+      ],
+      "functionChecks": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 5
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "running=true done=done duration=0ms errorHtml=true · functions 6/6",
+      "ms": 1
+    },
+    {
+      "id": "F075",
+      "name": "Todo display",
+      "file": "f075-todos.js",
+      "part": 3,
+      "functions": [
+        "renderTodos"
+      ],
+      "actions": [
+        "renderTodos",
+        "toggleTodo",
+        "todosFor"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "total=3 items=3 done=1 percent=33% · functions 3/3",
+      "ms": 1
+    },
+    {
+      "id": "F076",
+      "name": "Slash autocomplete",
+      "file": "f076-slash-menu.js",
+      "part": 3,
+      "functions": [
+        "slashMenu"
+      ],
+      "actions": [
+        "slashMenu",
+        "commandList",
+        "detectSlash",
+        "applyCompletion"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "query=\"co\" matches=cost,config,compact,connect,context,commands inserted=\"/compact \" active=true · functions 4/4",
+      "ms": 3
+    },
+    {
+      "id": "F077",
+      "name": "Preview panel",
+      "file": "f077-preview.js",
+      "part": 3,
+      "functions": [
+        "openPreview"
+      ],
+      "actions": [
+        "openPreview",
+        "closePreview",
+        "reloadPreview",
+        "previewState"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "kind=file title=\"preview.html\" iframe=true reload=ok · functions 4/4",
+      "ms": 2
+    },
+    {
+      "id": "F078",
+      "name": "Settings screen",
+      "file": "f078-settings-screen.js",
+      "part": 3,
+      "functions": [
+        "renderSettings",
+        "info"
+      ],
+      "actions": [
+        "renderSettings",
+        "saveSetting",
+        "readSetting",
+        "currentSettings",
+        "info",
+        "TABS"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "tabs=5 fields=3 persisted=persisted-value about=true storeRecovered=true · functions 5/5",
+      "ms": 1
+    },
+    {
+      "id": "F079",
+      "name": "Themes",
+      "file": "f079-themes.js",
+      "part": 3,
+      "functions": [
+        "setTheme"
+      ],
+      "actions": [
+        "setTheme",
+        "getTheme",
+        "listThemes",
+        "toggleTheme",
+        "themeCss",
+        "contrast",
+        "THEMES"
+      ],
+      "functionChecks": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 5
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "lightBg=#ffffff darkBg=#0f1115 toggled=light contrast=17.76 · functions 6/6",
+      "ms": 1
+    },
+    {
+      "id": "F080",
+      "name": "Layout CSS",
+      "file": "f080-layout.js",
+      "part": 3,
+      "functions": [
+        "layoutCss"
+      ],
+      "actions": [
+        "layoutCss",
+        "inspect",
+        "generateLayoutCss",
+        "ensureVars",
+        "resolveLayout",
+        "REQUIRED_VARS",
+        "DEFAULT_LAYOUT"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 4
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "file=12265 lines missingVars=0 base=280px changed=true chatWidth=\"calc(100vw - 360px - 420px)\" · functions 5/5",
+      "ms": 1
+    },
+    {
+      "id": "F081",
+      "name": "Fast start",
+      "file": "f081-fast-start.js",
+      "part": 3,
+      "functions": [
+        "lazyLoad",
+        "startApp"
+      ],
+      "actions": [
+        "registerPanel",
+        "startApp",
+        "loadPanel",
+        "loadDeferred",
+        "startupReport",
+        "resetPanels",
+        "lazyLoad"
+      ],
+      "functionChecks": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 5
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "firstPaint=0ms boot=0ms deferred=2 deferredMs=407ms · functions 7/7",
+      "ms": 409
+    },
+    {
+      "id": "F082",
+      "name": "Parallel tools",
+      "file": "f082-parallel.js",
+      "part": 3,
+      "functions": [
+        "runParallel"
+      ],
+      "actions": [
+        "runParallel",
+        "batchTools",
+        "execute"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "wall=122ms elapsed=121ms sequential=242ms peak=3 ok=2 failed=1 · functions 3/3",
+      "ms": 122
+    },
+    {
+      "id": "F083",
+      "name": "Self-check harness",
+      "file": "f083-selfcheck.js",
+      "part": 3,
+      "functions": [
+        "selfCheck"
+      ],
+      "actions": [
+        "selfCheck"
+      ],
+      "functionChecks": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "ran=5 passed=5 failed=0 functions=21/21 duration=130ms artifacts=7 · functions 1/1",
+      "ms": 195
+    },
+    {
+      "id": "F084",
+      "name": "Name and icon",
+      "file": "f084-brand.js",
+      "part": 3,
+      "functions": [
+        "brand"
+      ],
+      "actions": [
+        "brand",
+        "verifyBrand",
+        "iconDataUrl",
+        "FORBIDDEN"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "name=Ultron icon=1831b clean=true title=\"Ultron\" checks=5/5 · functions 3/3",
+      "ms": 2
+    },
+    {
+      "id": "F085",
+      "name": "Installer and shortcut",
+      "file": "f085-installer.js",
+      "part": 3,
+      "functions": [
+        "installApp"
+      ],
+      "actions": [
+        "installApp",
+        "verifyInstall",
+        "uninstallApp",
+        "desktopEntry",
+        "defaultDirs"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 4
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "file=ultron.desktop executable=true icon=true checks=5/5 · functions 5/5",
+      "ms": 4
+    },
+    {
+      "id": "F086",
+      "name": "Visual comparison",
+      "file": "f086-visual.js",
+      "part": 3,
+      "functions": [
+        "compareShots"
+      ],
+      "actions": [
+        "compareShots",
+        "compareBuffers",
+        "decodePng",
+        "encodePng",
+        "makeSolid"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 4
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "identical=100 onePixelDiff=93.75% regions=1 sizeMismatch=false thresholdPass=true · functions 5/5",
+      "ms": 8
+    },
+    {
+      "id": "F087",
+      "name": "Version saves",
+      "file": "f087-versions.js",
+      "part": 3,
+      "functions": [
+        "saveVersion"
+      ],
+      "actions": [
+        "saveVersion",
+        "listVersions",
+        "tagFor"
+      ],
+      "functionChecks": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "tag=f087-v1.0.0 hash=faffe53 tags=1 exists=true mode=git · functions 3/3",
+      "ms": 85
+    },
+    {
+      "id": "F088",
+      "name": "Step log",
+      "file": "f088-step-log.js",
+      "part": 3,
+      "functions": [
+        "logStep"
+      ],
+      "actions": [
+        "logStep",
+        "readLog",
+        "tailLog",
+        "searchLog"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "before=125434b after=125524b delta=90b tail=5 found=1 · functions 4/4",
+      "ms": 4
+    },
     {
       "id": "F089",
       "name": "End-to-end sweep",
@@ -38,8 +2384,476 @@
       },
       "functionFailures": [],
       "ok": true,
-      "detail": "ran=103/103 passed=103 failed=0 functions=434/434 duration=8497ms checklistTicks=104 crosses=0 · functions 4/4",
-      "ms": 8499
+      "detail": "ran=103/103 passed=103 failed=0 functions=434/434 duration=8104ms checklistTicks=104 crosses=0 · functions 4/4",
+      "ms": 8106
+    },
+    {
+      "id": "F090",
+      "name": "Agentic workflows",
+      "file": "f090-workflow.js",
+      "part": 3,
+      "functions": [
+        "listTaskModels",
+        "setTaskModel",
+        "planWorkflow",
+        "runWorkflow",
+        "delegate"
+      ],
+      "actions": [
+        "listTaskModels",
+        "setTaskModel",
+        "resolveTaskModel",
+        "planWorkflow",
+        "runWorkflow",
+        "delegate",
+        "listWorkflows",
+        "saveWorkflow",
+        "removeWorkflow",
+        "TASKS"
+      ],
+      "functionChecks": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "declared": 5,
+        "helpers": 4
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "tasks=7 plan=planning:planning-model,coding:acme:free-model:free,review:acme:free-model:free parallel=ok/31ms models=planning-model+review-model seq=ok delegate=vision-model saved=true · functions 9/9",
+      "ms": 195
+    },
+    {
+      "id": "F091",
+      "name": "File viewer",
+      "file": "f091-file-viewer.js",
+      "part": 3,
+      "functions": [
+        "openFile",
+        "classifyFile"
+      ],
+      "actions": [
+        "openFile",
+        "classifyFile"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "md=markdown/true html=html txt=3l image=image binary=EBINARY missing=ENOENT sandbox=EPATH · functions 2/2",
+      "ms": 1
+    },
+    {
+      "id": "F092",
+      "name": "Config file",
+      "file": "f092-config-file.js",
+      "part": 3,
+      "functions": [
+        "loadConfig",
+        "configPaths"
+      ],
+      "actions": [
+        "loadConfig",
+        "configPaths",
+        "parseJsonc",
+        "normalizeProviderConfig",
+        "deepMerge"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "providers=1 models=2 key=config:acme setting=acme:free-model:free · functions 5/5",
+      "ms": 1
+    },
+    {
+      "id": "F093",
+      "name": "Artifact library",
+      "file": "f093-artifact-library.js",
+      "part": 3,
+      "functions": [
+        "recordArtifact",
+        "listArtifacts"
+      ],
+      "actions": [
+        "recordArtifact",
+        "createArtifact",
+        "listArtifacts",
+        "removeArtifact",
+        "removeArtifacts",
+        "removeSessionArtifacts",
+        "clearArtifacts",
+        "setArtifactArchived",
+        "artifactId"
+      ],
+      "functionChecks": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 7
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "listed=2 sessions=2 bulk=1 session=1 created=ok archived=1 restored=1 size=13 · functions 9/9",
+      "ms": 2
+    },
+    {
+      "id": "F094",
+      "name": "View sessions and tool profiles",
+      "file": "f094-view-sessions.js",
+      "part": 3,
+      "functions": [
+        "profileFor",
+        "toolsFor",
+        "allowsTool",
+        "promptFor",
+        "viewOfSession",
+        "sharedConfig"
+      ],
+      "actions": [
+        "profileFor",
+        "toolsFor",
+        "allowsTool",
+        "promptFor",
+        "viewOfSession",
+        "sharedConfig",
+        "normalizeView"
+      ],
+      "functionChecks": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "declared": 6,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "chatTools=8 codeAll=true narrowed=read,grep,memory shared=5 · functions 7/7",
+      "ms": 0
+    },
+    {
+      "id": "F095",
+      "name": "Local voice transcription",
+      "file": "f095-local-speech.js",
+      "part": 3,
+      "functions": [
+        "status",
+        "transcribeLocal",
+        "prepare",
+        "setModel",
+        "setLanguage"
+      ],
+      "actions": [
+        "status",
+        "transcribeLocal",
+        "prepare",
+        "setModel",
+        "setLanguage",
+        "decodeAudio",
+        "dataUrlToBuffer",
+        "MODELS",
+        "LANGUAGES",
+        "DEFAULT_MODEL"
+      ],
+      "functionChecks": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "declared": 5,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "engine=transformers.js ffmpeg=true cached=false models=7 languages=20 ar=onnx-community/whisper-base · functions 7/7",
+      "ms": 644
+    },
+    {
+      "id": "F096",
+      "name": "Cross-session messages",
+      "file": "f096-session-messages.js",
+      "part": 3,
+      "functions": [
+        "send",
+        "pending",
+        "drain"
+      ],
+      "actions": [
+        "send",
+        "pending",
+        "drain",
+        "list"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 3,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "queued=2 drained=2 self=ESELF · functions 4/4",
+      "ms": 0
+    },
+    {
+      "id": "F097",
+      "name": "Interface languages",
+      "file": "f097-i18n.js",
+      "part": 3,
+      "functions": [
+        "status",
+        "dictionary",
+        "translate",
+        "languageInfo",
+        "uiDictionary",
+        "assets",
+        "commandDescriptions",
+        "commandNames"
+      ],
+      "actions": [
+        "status",
+        "dictionary",
+        "translate",
+        "languageInfo",
+        "uiDictionary",
+        "assets",
+        "languages",
+        "commandDescriptions",
+        "commandNames",
+        "UI_LITERALS",
+        "LANGUAGES",
+        "KEYS"
+      ],
+      "functionChecks": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "declared": 8,
+        "helpers": 1
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "languages=10 keys=950 ar=rtl missing=0 · functions 9/9",
+      "ms": 13
+    },
+    {
+      "id": "F099",
+      "name": "Data reset",
+      "file": "f099-data-reset.js",
+      "part": 3,
+      "functions": [
+        "inventory",
+        "reset"
+      ],
+      "actions": [
+        "inventory",
+        "reset"
+      ],
+      "functionChecks": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "preview=8 removed=4 kept=4 freed=34B left=bridge.json · functions 2/2",
+      "ms": 0
+    },
+    {
+      "id": "F100",
+      "name": "Chat auto-compaction",
+      "file": "f100-auto-compaction.js",
+      "part": 3,
+      "functions": [
+        "status",
+        "configure",
+        "maybeCompact",
+        "estimate",
+        "resetStats"
+      ],
+      "actions": [
+        "status",
+        "configure",
+        "maybeCompact",
+        "estimate",
+        "resetStats"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 5,
+        "helpers": 0
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "before=2593 after=404 saved=2189 keptLast=true · functions 5/5",
+      "ms": 1
+    },
+    {
+      "id": "F101",
+      "name": "Provider catalogue",
+      "file": "f101-provider-catalog.js",
+      "part": 2,
+      "functions": [
+        "loadCatalog",
+        "listCatalogProviders",
+        "catalogProvider",
+        "addCatalogProvider"
+      ],
+      "actions": [
+        "loadCatalog",
+        "listCatalogProviders",
+        "catalogProvider",
+        "addCatalogProvider",
+        "catalogMeta",
+        "removeCatalogMeta",
+        "planProvider",
+        "protocolFor",
+        "baseUrlFor",
+        "catalogModels",
+        "summarize"
+      ],
+      "functionChecks": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "declared": 4,
+        "helpers": 7
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "catalog=4 supported=3 search=1 proto=anthropic gw=ok/1 anthropic=ok bedrock=EUNSUPPORTED meta=true · functions 11/11",
+      "ms": 3
+    },
+    {
+      "id": "F102",
+      "name": "Claude Code marketplace",
+      "file": "f102-marketplace.js",
+      "part": 2,
+      "functions": [
+        "listMarketplaces",
+        "addMarketplace",
+        "browseMarketplace",
+        "installMarketplaceItem",
+        "removeMarketplace"
+      ],
+      "actions": [
+        "listMarketplaces",
+        "addMarketplace",
+        "browseMarketplace",
+        "marketplaceItem",
+        "installMarketplaceItem",
+        "removeMarketplace",
+        "searchMarketplaces",
+        "MARKETPLACES"
+      ],
+      "functionChecks": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "declared": 5,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "marketplace=selftest-marketplace plugins=3 matched=1 installed=demo/ultron skill=true asSkills=1 curated=2 · functions 7/7",
+      "ms": 5
+    },
+    {
+      "id": "F103",
+      "name": "Web search skill",
+      "file": "f103-web-search-skill.js",
+      "part": 3,
+      "functions": [
+        "searchWeb",
+        "defaultSkill"
+      ],
+      "actions": [
+        "searchWeb",
+        "defaultSkill",
+        "lastSearch",
+        "searchPageUrl"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "skill=web-search page=https://duckduckgo.com/?q=ultron%20web%2 results=2 · functions 4/4",
+      "ms": 0
+    },
+    {
+      "id": "F104",
+      "name": "Markdown attachments",
+      "file": "f104-markdown-attachment.js",
+      "part": 3,
+      "functions": [
+        "renderAttachment",
+        "renderAttachments"
+      ],
+      "actions": [
+        "renderAttachment",
+        "renderAttachments",
+        "isMarkdown",
+        "looksLikeMarkdown"
+      ],
+      "functionChecks": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 2
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "md=markdown txt=text blocks=1 · functions 4/4",
+      "ms": 0
+    },
+    {
+      "id": "F105",
+      "name": "Live thinking",
+      "file": "f105-live-thinking.js",
+      "part": 3,
+      "functions": [
+        "streamOpenAi",
+        "parseEvent"
+      ],
+      "actions": [
+        "streamOpenAi",
+        "parseEvent",
+        "deltaOf",
+        "mergeToolCalls",
+        "toolCallList"
+      ],
+      "functionChecks": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 3
+      },
+      "functionFailures": [],
+      "ok": true,
+      "detail": "reasoning=think calls=1 tool=read · functions 5/5",
+      "ms": 0
     }
   ]
 }
