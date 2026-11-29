@@ -10,7 +10,7 @@
 #[cfg(unix)]
 fn ignore_sigpipe() {
     unsafe {
-        libc::signal(libc::SIGPIPE, libc::SIG_DFL);
+        libc::signal(libc::SIGPIPE, libc::SIG_IGN);
     }
 }
 
