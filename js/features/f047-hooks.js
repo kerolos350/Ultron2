@@ -127,7 +127,7 @@ module.exports = {
     const echoCmd = process.platform === 'win32' ? 'node -e "console.log(JSON.stringify({seen:true}))"' : 'echo \'{"seen":true}\'';
     addHook(ctx, { event: 'preTool', command: echoCmd, matcher: 'read' });
     const ok = runHooks(ctx, { event: 'preTool', tool: 'read', args: { path: 'a' } });
-    const blockCmd = process.platform === 'win32' ? 'node -e "console.log(JSON.stringify({block:true,reason:\\"policy\\"}))"' : 'echo \'{"block":true,"reason":"policy"}\'';
+    const blockCmd = process.platform === 'win32' ? 'node -e "console.log(JSON.stringify({block:true,reason:""policy"}))"' : 'echo \'{"block":true,"reason":"policy"}\'';
     addHook(ctx, { event: 'preTool', command: blockCmd, matcher: 'write' });
     const blocked = runHooks(ctx, { event: 'preTool', tool: 'write', args: {} });
     const skipped = runHooks(ctx, { event: 'preTool', tool: 'read', args: {} });

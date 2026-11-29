@@ -14,6 +14,11 @@ fn ignore_sigpipe() {
     }
 }
 
+fn safe_println(s: &str) {
+    use std::io::Write;
+    let _ = writeln!(std::io::stdout(), "{}", s);
+}
+
 fn main() {
     #[cfg(unix)]
     ignore_sigpipe();
