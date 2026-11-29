@@ -1,0 +1,27 @@
+/* Ultron interface language: Chinese (Simplified) (zh) — LTR */
+html[lang="zh"] {
+  direction: ltr;
+  --lang-dir: ltr;
+}
+
+html[lang="zh"] body {
+  direction: ltr;
+  text-align: start;
+}
+
+/* Script-appropriate typography; code keeps its own monospace stack. */
+html[lang="zh"] {
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* A taller line box keeps diacritics, ascenders and descenders from clipping. */
+html[lang="zh"] body {
+  line-height: 1.55;
+}
+
+html[lang="zh"] .md,
+html[lang="zh"] .welcome p,
+html[lang="zh"] .settings-body p,
+html[lang="zh"] .message {
+  line-height: 1.7;
+}

@@ -1,0 +1,24 @@
+name: ultron-cli
+arch: amd64
+platform: linux
+version: __VERSION__
+section: utils
+priority: optional
+maintainer: Ultron <ultron@example.com>
+description: |
+  Ultron CLI — an agentic coding assistant in your terminal.
+  Uses your own provider keys and the same feature registry as the desktop app.
+vendor: Ultron
+homepage: https://example.com/ultron
+license: MIT
+provides:
+  - ultron-cli
+contents:
+  - src: __BINARY__
+    dst: /usr/bin/ultron
+    file_info:
+      mode: 0755
+  - src: __README__
+    dst: /usr/share/doc/ultron-cli/README.md
+    file_info:
+      mode: 0644

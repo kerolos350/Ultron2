@@ -1,0 +1,1332 @@
+# LOG.md
+Append only: step | file or command | checked result
+Step 1: F001 Agent loop implemented and tested
+Step 2: F002 Streaming output implemented and tested
+Step 3: F003 Gemini adapter implemented and tested
+Step 4: F004 OpenRouter adapter implemented and tested
+Step 5: F005 NVIDIA adapter implemented and tested
+Step 6: F006 Real Claude Code option implemented and tested
+Step 7: Visual comparison with Claude Code using REA
+Step 8: All features tracked in LOG.md
+Step 9: F007 Model picker implemented and tested
+Step 10: F008 System prompt builder implemented and tested
+Step 11: F008 System prompt builder implemented and tested
+Step 12: F009 Context management implemented and tested
+Step 13: F010 Token and cost counter implemented and tested
+Step 7: F007 Model picker
+Step 8: F008 System prompt builder
+Step 9: F009 Context management
+Step 10: F010 Token and cost counter
+Step 14: F011 Retry and backoff implemented and tested
+Step 15: F012 Cancel turn implemented and tested
+Step 16: F013 Read tool implemented and tested
+Step 17: F014 Write tool implemented and tested
+Step 18: F015 Edit tool implemented and tested
+Step 19: F016 MultiEdit tool implemented and tested
+Step 20: F017 Glob tool implemented and tested
+Step 21: F018 Grep tool implemented and tested
+Step 22: F019 Bash tool implemented and tested
+Step 23: F020 Background shell implemented and tested
+Step 24: F021 WebFetch tool implemented and tested
+Step 25: F022 WebSearch tool implemented and tested
+Step 26: F023 Todo tool implemented and tested
+Step 27: F024 Subagent tool implemented and tested
+Step 28: F025 Notebook edit tool implemented and tested
+Step 29: F026 Ask-question tool implemented and tested
+Step 30: F027 Plan-mode exit tool implemented and tested
+Step 31: F028 Image read implemented and tested
+- 2026-11-13T17:51:43.918Z **F088** [pass] step log self test selftest-step-1794592303918
+- 2026-11-13T17:51:48.326Z **F088** [pass] step log self test selftest-step-1794592308326
+- 2026-11-13T17:58:46.479Z **CLI** [done] ultron doctor exited 0
+- 2026-11-13T17:58:46.586Z **CLI** [done] ultron features exited 0
+- 2026-11-13T17:58:46.665Z **CLI** [done] ultron models exited 0
+- 2026-11-13T17:58:46.735Z **CLI** [done] ultron -p hello there exited 0
+- 2026-11-13T17:58:46.811Z **CLI** [done] ultron -p hello json --output-format json exited 0
+- 2026-11-13T17:58:57.027Z **UI** [done] renderer booted with the desktop shell
+
+## Desktop shell, CLI and documentation (2026-11-13)
+
+- Step 90: wrote `js/renderer.js` — boot, legacy-ID hiding, sidebar, composer, model/agent/mode chips, markdown chat, tool cards, todos, slash/mention autocomplete, image paste, settings/keys/providers, changes, preview, terminal, export, status, dialogs and feature coverage.
+- Step 91: appended the full desktop-shell stylesheet to `css/layout.css` (tokens, grid regions, markdown, composer, panels, dialogs, terminal, responsive collapse).
+- Step 92: created executable `bin/ultron.js` — interactive REPL, piped stdin, F034 command dispatch, JSON/stream output, feature/model/session/doctor/test/selfcheck/install commands.
+- Step 93: wired `package.json` scripts (`start`, `cli`, `verify`, `test`, `selfcheck`, `sweep`, `doctor`) and the `ultron` bin entry.
+- Step 94: wrote `Capabilities.md` (live 89-feature catalogue, UI surfaces, CLI, data paths, verification) and `Failures.md` (honest partials and out-of-scope gaps).
+- Step 95: marked all 89 rows Done in `Features.md` and added the implementation-status section to `SPEC.md`.
+- 2026-11-13T18:05:40.344Z **F088** [pass] step log self test selftest-step-1794593140344
+- 2026-11-13T18:05:44.942Z **F088** [pass] step log self test selftest-step-1794593144942
+- 2026-11-13T18:05:55.527Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:07:20.608Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:09:21.081Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:11:03.930Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:13:06.581Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:14:25.004Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:17:05.151Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:17:13.468Z **F088** [pass] step log self test selftest-step-1794593833468
+- 2026-11-13T18:17:20.523Z **F088** [pass] step log self test selftest-step-1794593840523
+- 2026-11-13T18:19:10.566Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:19:31.681Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:19:40.202Z **F088** [pass] step log self test selftest-step-1794593980202
+- 2026-11-13T18:19:47.447Z **F088** [pass] step log self test selftest-step-1794593987447
+- 2026-11-13T18:20:17.154Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:20:25.391Z **F088** [pass] step log self test selftest-step-1794594025391
+- 2026-11-13T18:20:32.066Z **F088** [pass] step log self test selftest-step-1794594032066
+- 2026-11-13T18:20:54.811Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:22:41.794Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:23:22.795Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:24:20.033Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:24:41.372Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:25:54.839Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:26:32.858Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:26:44.063Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-13T18:45:47.895Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-14T06:43:36.911Z **UI** [done] renderer booted with the desktop shell
+- 2026-11-14T06:49:01.328Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T06:49:30.037Z **F088** [pass] step log self test selftest-step-1794638970037
+- 2026-11-14T06:49:34.581Z **F088** [pass] step log self test selftest-step-1794638974581
+- 2026-11-14T06:50:12.712Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T06:50:31.340Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T06:51:22.089Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T06:53:40.493Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T06:53:58.573Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T06:55:07.503Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T06:57:03.105Z **F088** [pass] step log self test selftest-step-1794639423104
+- 2026-11-14T06:57:07.478Z **F088** [pass] step log self test selftest-step-1794639427478
+- 2026-11-14T06:57:14.296Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T06:57:17.284Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T06:58:51.229Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T06:59:53.697Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:01:06.966Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:03:24.923Z **UI** [done] renderer booted with the Claude-style workspace shell
+
+- 2026-11-14T07:06:30Z **F080** [pass] desktop shell rebuilt: sidebar, top bar, composer, right dock, Chat/Code/Routines/Customize views
+- 2026-11-14T07:06:30Z **F078** [pass] Appearance settings tab added (5 skins, 5 accents, 4 layouts, density, type, motion) with persisted appearance keys
+- 2026-11-14T07:06:30Z **F081** [pass] animated Ultron startup loader with phase text, progress bar and failsafe
+- 2026-11-14T07:06:30Z **F076** [pass] slash (17) and @mention (10) autocomplete verified in the desktop shell
+- 2026-11-14T07:06:30Z **F069** [pass] session pin/rename/project/search/resume and routines CRUD verified in Electron probe
+- 2026-11-14T07:06:30Z **F074** [pass] gated tool turn verified: approval dialog, 1 tool card, 1 artifact card, streamed reply
+- 2026-11-14T07:06:30Z **F080** [pass] responsive check: 1280 / 700 / 661 px, sidebar overlay and scrim, no horizontal overflow
+- 2026-11-14T07:06:30Z **F089** [pass] verify sweep regenerated CHECKLIST.md: 89 ticks, 0 crosses
+- 2026-11-14T07:06:38.716Z **F088** [pass] step log self test selftest-step-1794639998716
+- 2026-11-14T07:06:43.439Z **F088** [pass] step log self test selftest-step-1794640003439
+- 2026-11-14T07:06:51.995Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:07:00.466Z **F088** [pass] step log self test selftest-step-1794640020466
+- 2026-11-14T07:07:08.086Z **F088** [pass] step log self test selftest-step-1794640028086
+- 2026-11-14T07:07:32.970Z **CLI** [done] ultron doctor exited 0
+- 2026-11-14T07:07:33.105Z **CLI** [done] ultron -p hello exited 0
+- 2026-11-14T07:08:37.827Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:11:34.913Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:13:01.821Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:14:04.722Z **F088** [pass] step log self test selftest-step-1794640444722
+- 2026-11-14T07:14:09.711Z **F088** [pass] step log self test selftest-step-1794640449711
+- 2026-11-14T07:14:18.474Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:15:38.772Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:15:47.209Z **F088** [pass] step log self test selftest-step-1794640547209
+- 2026-11-14T07:15:55.151Z **F088** [pass] step log self test selftest-step-1794640555151
+- 2026-11-14T07:16:11Z **F080** [pass] chat scroller locked to vertical overflow; long tool output can no longer shift the transcript
+- 2026-11-14T07:16:11Z **F083** [warn] Electron self-check 86/88: F061 native-notification event assertion + F089 cascade (environment-only, see Failures.md)
+- 2026-11-14T07:16:11Z **F089** [pass] node tools/verify.js 89/89 after final shell polish; CHECKLIST.md regenerated
+- 2026-11-14T07:16:24.134Z **F088** [pass] step log self test selftest-step-1794640584134
+- 2026-11-14T07:16:29.028Z **F088** [pass] step log self test selftest-step-1794640589028
+- 2026-11-14T07:17:01Z **F086** [pass] UI probe evidence archived under checks/ui-probe/ (13 screenshots + result.json)
+- 2026-11-14T07:17:18.697Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:26:29.788Z **F088** [pass] step log self test selftest-step-1794641189788
+- 2026-11-14T07:26:34.498Z **F088** [pass] step log self test selftest-step-1794641194498
+- 2026-11-14T07:29:26.207Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:52:40.065Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:54:47.199Z **F088** [pass] step log self test selftest-step-1794642887199
+- 2026-11-14T07:54:51.960Z **F088** [pass] step log self test selftest-step-1794642891960
+- 2026-11-14T07:55:53.435Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T07:56:51.916Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:29:36.626Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:30:12.679Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:30:13.688Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:30:14.130Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:31:31.304Z **F088** [pass] step log self test selftest-step-1794645091303
+- 2026-11-14T08:31:36.277Z **F088** [pass] step log self test selftest-step-1794645096277
+- 2026-11-14T08:31:55.680Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:35:01.101Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:35:09.187Z **UI** [done] renderer booted with the Claude-style workspace shell
+
+## Desktop shell modules (2026-11-14)
+
+- Added shell-only searchable selects, usage ledger/dashboard, panel resizing, Ctrl+K search palette, incognito mode, browser dock, and extended settings; registry remains exactly 89 feature modules.
+- Added Electron IPC/preload bridges for floating/inspecting browser windows and provider connectivity tests; preserved `{ok, value}` invoke response handling.
+- Fixed renderer integration discovered by Electron probes: settings value unwrapping, model-menu search/list rendering, dynamic settings refresh, skill/plugin dialogs, and module initialization.
+- Focused Electron probe: 0 renderer/runtime errors; 89/89 loaded; 21 settings tabs; usage totals and breakdown; browser tabs/navigation controls; search palette/filter; incognito entry/exit; three resize handles; model menu filtering. Captures: `/tmp/opencode/probe8/`.
+- Screenshot review found and fixed incognito welcome overlap and clipped top-bar model menu; searchable menu now uses viewport positioning above/below the trigger. Incognito now uses the selected model and explains that local history is not saved while provider data policies still apply.
+- Searchable-select enhancement now covers native and dynamically inserted selects; menu options can be selected by click and keyboard. Provider setup copy accurately separates saving a provider from its optional endpoint test.
+- Documented shell feature surfaces and limitations in `SPEC.md`, `Capabilities.md`, `Features.md`, and `Failures.md`.
+- `node tools/verify.js`: 89 passed, 0 failed, 0 load errors; CHECKLIST.md regenerated.
+- Electron self-check still has the known environment-dependent F061 native-notification assertion (and F089 cascade); see Failures.md.
+
+### Chat actions, Groups and menu fixes (2026-11-14)
+
+- Fixed the Appearance settings tab: `js/appearance.js` ships a fixed 8-tab nav, so the renderer now replaces it with the full `renderSettingsTabNav` strip; all 21 tabs (General…Desktop app) stay visible on the Appearance tab.
+- Fixed the profile/username menu: `showPopover` now flips above its trigger when there is not enough room below, clamps horizontally to the viewport, and caps its height with scrolling — footer menus no longer clip off-screen.
+- Added a Groups sidebar section (`#u-groups`) separate from Projects, persisted via `F078.saveSetting('groups', ...)`, hidden while empty, with choose-or-create pickers.
+- Added full per-chat actions via a hover `⋯` button and a right-click context menu: Pin/Unpin, Rename, Add/Move to project (choose or create), Add to group (choose or create), Open in new window, Export, Open changes, Delete.
+- Added `ultron:open-session-window` IPC plus the `window.ultron.openSessionWindow` preload bridge; the new window boots `index.html?session=<id>` and resumes that chat.
+- The active chat now appears in Recents (and Pinned/Projects/Groups) before its first message is saved; `resolveSession` resolves the draft and `loadSession` tolerates re-selecting the active draft.
+- Added CSS for `.session-row-actions` and `.groups-list`; groups reuse the `.project-group` look.
+- Focused Electron probe (`/tmp/opencode/probe.js`, output `/tmp/opencode/probe-out/`): 0 renderer console errors; profile popover flips upward and stays fully visible; Appearance tab keeps 21 tabs; chat `⋯`/context menus list all eight actions; group create + membership; new-window IPC returns `{ok:true}` and opens a second window. Screenshots include the sidebar with Groups and row actions.
+- `node tools/verify.js`: 89 passed, 0 failed, 0 load errors; CHECKLIST.md regenerated after the in-app self-check.
+- 2026-11-14T08:55:44.506Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:56:03.255Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:56:50.501Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:57:04.635Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:58:00.929Z **F088** [pass] step log self test selftest-step-1794646680929
+- 2026-11-14T08:58:05.736Z **F088** [pass] step log self test selftest-step-1794646685736
+- 2026-11-14T08:58:13.843Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:58:22.715Z **F088** [pass] step log self test selftest-step-1794646702715
+- 2026-11-14T08:58:30.782Z **F088** [pass] step log self test selftest-step-1794646710782
+- 2026-11-14T08:58:33.790Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T08:58:42.731Z **F088** [pass] step log self test selftest-step-1794646722731
+- 2026-11-14T08:58:47.536Z **F088** [pass] step log self test selftest-step-1794646727536
+- 2026-11-14T08:59:30.551Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T09:01:38.703Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T09:03:07.803Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T09:04:10.906Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T09:04:50.220Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T09:04:58.624Z **F088** [pass] step log self test selftest-step-1794647098623
+- 2026-11-14T09:05:06.128Z **F088** [pass] step log self test selftest-step-1794647106128
+- 2026-11-14T09:05:20.025Z **F088** [pass] step log self test selftest-step-1794647120025
+- 2026-11-14T09:05:24.697Z **F088** [pass] step log self test selftest-step-1794647124697
+- 2026-11-14T10:36:16.095Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:40:28.543Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:41:31.691Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:45:25.288Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:46:31.004Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:46:49.776Z **F088** [pass] step log self test selftest-step-1794653209776
+- 2026-11-14T10:46:56.695Z **F088** [pass] step log self test selftest-step-1794653216695
+- 2026-11-14T10:47:13.812Z **F088** [pass] step log self test selftest-step-1794653233812
+- 2026-11-14T10:47:20.610Z **F088** [pass] step log self test selftest-step-1794653240610
+- 2026-11-14T10:48:36.028Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:48:43.719Z **F088** [pass] step log self test selftest-step-1794653323718
+- 2026-11-14T10:48:48.441Z **F088** [pass] step log self test selftest-step-1794653328441
+- 2026-11-14T10:50:05.766Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:50:12.754Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:51:41.546Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:52:22.706Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:52:36.731Z **F088** [pass] step log self test selftest-step-1794653556731
+- 2026-11-14T10:52:41.315Z **F088** [pass] step log self test selftest-step-1794653561314
+- 2026-11-14T10:52:50.278Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:52:57.323Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:53:13.927Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:53:20.949Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:53:57.991Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:54:05.022Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:54:25.530Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:54:33.379Z **F088** [pass] step log self test selftest-step-1794653673379
+- 2026-11-14T10:54:40.459Z **F088** [pass] step log self test selftest-step-1794653680459
+- 2026-11-14T10:55:07.522Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T10:55:11.577Z **F088** [pass] step log self test selftest-step-1794653711577
+- 2026-11-14T10:55:16.148Z **F088** [pass] step log self test selftest-step-1794653716148
+- 2026-11-14T10:57:10.404Z **F088** [pass] step log self test selftest-step-1794653830403
+- 2026-11-14T10:57:14.977Z **F088** [pass] step log self test selftest-step-1794653834977
+- 2026-11-14T10:57:39.692Z **F088** [pass] step log self test selftest-step-1794653859692
+- 2026-11-14T10:57:44.219Z **F088** [pass] step log self test selftest-step-1794653864219
+- 2026-11-14T11:01:06.135Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:01:17.521Z **F088** [pass] step log self test selftest-step-1794654077521
+- 2026-11-14T11:01:24.203Z **F088** [pass] step log self test selftest-step-1794654084203
+- 2026-11-14T11:06:07.792Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:09:42.410Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:09:48.137Z **F088** [pass] step log self test selftest-step-1794654588137
+- 2026-11-14T11:09:52.549Z **F088** [pass] step log self test selftest-step-1794654592549
+- 2026-11-14T11:11:52.595Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:12:15.148Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:13:45.042Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:14:03.651Z **F088** [pass] step log self test selftest-step-1794654843650
+- 2026-11-14T11:14:08.136Z **F088** [pass] step log self test selftest-step-1794654848136
+- 2026-11-14T11:14:46.639Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:15:37.342Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:15:38.720Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:15:47.145Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:15:50.376Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:16:25.941Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:16:33.534Z **F088** [pass] step log self test selftest-step-1794654993534
+- 2026-11-14T11:16:40.202Z **F088** [pass] step log self test selftest-step-1794655000202
+- 2026-11-14T11:21:01.660Z **F088** [pass] step log self test selftest-step-1794655261660
+- 2026-11-14T11:21:06.253Z **F088** [pass] step log self test selftest-step-1794655266253
+- 2026-11-14T11:23:10.268Z **F088** [pass] step log self test selftest-step-1794655390268
+- 2026-11-14T11:23:14.740Z **F088** [pass] step log self test selftest-step-1794655394740
+- 2026-11-14T11:23:22.012Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:23:31.803Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:24:57.344Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:25:18.088Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:30:20.520Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:38:50.025Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:39:07.454Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:39:55.926Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:39:57.006Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:40:45.310Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:42:50.889Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:45:31.344Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:50:19.606Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:50:26.370Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:50:27.493Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:50:40.123Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:51:14.875Z **F088** [pass] step log self test selftest-step-1794657074875
+- 2026-11-14T11:51:19.322Z **F088** [pass] step log self test selftest-step-1794657079322
+- 2026-11-14T11:51:50.176Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:52:00.584Z **F088** [pass] step log self test selftest-step-1794657120584
+- 2026-11-14T11:52:00.789Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:52:07.695Z **F088** [pass] step log self test selftest-step-1794657127695
+- 2026-11-14T11:52:24.131Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:54:34.518Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:55:26.946Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:55:37.581Z **F088** [pass] step log self test selftest-step-1794657337581
+- 2026-11-14T11:55:38.370Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:55:44.924Z **F088** [pass] step log self test selftest-step-1794657344924
+- 2026-11-14T11:56:20.149Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:56:30.043Z **F088** [pass] step log self test selftest-step-1794657390043
+- 2026-11-14T11:56:37.313Z **F088** [pass] step log self test selftest-step-1794657397313
+- 2026-11-14T11:56:53.080Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:56:55.060Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:57:04.867Z **F088** [pass] step log self test selftest-step-1794657424867
+- 2026-11-14T11:57:11.900Z **F088** [pass] step log self test selftest-step-1794657431900
+- 2026-11-14T11:57:44.605Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:57:54.518Z **F088** [pass] step log self test selftest-step-1794657474518
+- 2026-11-14T11:58:01.537Z **F088** [pass] step log self test selftest-step-1794657481537
+- 2026-11-14T11:58:14.817Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:58:24.590Z **F088** [pass] step log self test selftest-step-1794657504590
+- 2026-11-14T11:58:31.597Z **F088** [pass] step log self test selftest-step-1794657511597
+- 2026-11-14T11:59:14.353Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T11:59:57.715Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:00:07.025Z **F088** [pass] step log self test selftest-step-1794657607025
+- 2026-11-14T12:00:13.796Z **F088** [pass] step log self test selftest-step-1794657613796
+- 2026-11-14T12:00:23.883Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:01:14.274Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:02:27.480Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:04:02.269Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:06:48.570Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:09:01.574Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:10:55.984Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:12:57.890Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:14:07.873Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:15:32.066Z **F088** [pass] step log self test selftest-step-1794658532066
+- 2026-11-14T12:15:36.536Z **F088** [pass] step log self test selftest-step-1794658536536
+- 2026-11-14T12:15:53.296Z **F088** [pass] step log self test selftest-step-1794658553296
+- 2026-11-14T12:15:57.793Z **F088** [pass] step log self test selftest-step-1794658557793
+- 2026-11-14T12:17:58.177Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:27:38.915Z **F088** [pass] step log self test selftest-step-1794659258915
+- 2026-11-14T12:27:43.312Z **F088** [pass] step log self test selftest-step-1794659263312
+- 2026-11-14T12:39:28.816Z **F088** [pass] step log self test selftest-step-1794659968815
+- 2026-11-14T12:39:33.185Z **F088** [pass] step log self test selftest-step-1794659973185
+- 2026-11-14T12:41:34.717Z **F088** [pass] step log self test selftest-step-1794660094717
+- 2026-11-14T12:41:39.046Z **F088** [pass] step log self test selftest-step-1794660099046
+- 2026-11-14T12:44:26.122Z **F088** [pass] step log self test selftest-step-1794660266122
+- 2026-11-14T12:44:30.417Z **F088** [pass] step log self test selftest-step-1794660270417
+- 2026-11-14T12:44:53.458Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:45:15.808Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:47:00.554Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:47:25.168Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:48:15.616Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:55:30.969Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T12:58:54.668Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:06:37.313Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:07:49.786Z **F088** [pass] step log self test selftest-step-1794661669786
+- 2026-11-14T13:07:54.484Z **F088** [pass] step log self test selftest-step-1794661674484
+- 2026-11-14T13:13:01.731Z **F088** [pass] step log self test selftest-step-1794661981730
+- 2026-11-14T13:13:06.303Z **F088** [pass] step log self test selftest-step-1794661986303
+- 2026-11-14T13:13:40.497Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:13:41.651Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:14:08.037Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:15:38.355Z **F088** [pass] step log self test selftest-step-1794662138355
+- 2026-11-14T13:15:42.654Z **F088** [pass] step log self test selftest-step-1794662142654
+- 2026-11-14T13:15:50.722Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:15:52.623Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:16:00.640Z **F088** [pass] step log self test selftest-step-1794662160640
+- 2026-11-14T13:16:07.613Z **F088** [pass] step log self test selftest-step-1794662167613
+- 2026-11-14 **UI** [pass] FigCraft MCP verified: `figcraft --control 7979` control channel alive; `figcraft-cli mcp --attach 7979` MCP handshake OK (server v0.18.1, 19 tools); server registered in `~/.config/opencode/opencode.json` under `mcp.servers.figcraft`; dead `opencode-figcraft-plugin` entry removed (npm 404).
+- 2026-11-14 **UI** [fix] settings nav no longer overlaps content on small windows (compact scrollable nav grid + `.settings-pane > .settings-screen{display:block}`).
+- 2026-11-14 **UI** [fix] global shortcuts ignore auto-repeat and keystrokes typed in inputs; Escape closes the Ctrl+K palette anywhere.
+- 2026-11-14 **F066** [pass] multi-protocol custom providers (openai/anthropic/gemini) shaping+parsing selftest `protocols=true`.
+- 2026-11-14 **F001** [pass] custom-provider routing (`providerId:model` → F066.chatWithProvider) and strict provider errors (no silent local fallback); missing-key checks for NVIDIA/custom providers.
+- 2026-11-14 **UI** [pass] user memory: `~/.ultron/memory.json`, `window.ultron.memory` IPC, Settings → User memory pane, `/remember` `/memory` `/forget`, preamble injected every turn (omitted in incognito).
+- 2026-11-14 **UI** [pass] live in-app NVIDIA turn with dropped text attachment answered "The answer is 42… I remember you work on Ultron…" (memory + upload + chat verified end-to-end, 907 tok).
+- 2026-11-14 **verify** [pass] node tools/verify.js 89 passed, 0 failed, 0 load errors; in-app self-check 88/88.
+- 2026-11-14T13:17:58.398Z **F088** [pass] step log self test selftest-step-1794662278398
+- 2026-11-14T13:18:02.911Z **F088** [pass] step log self test selftest-step-1794662282911
+- 2026-11-14T13:33:24.379Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:34:39.171Z **F088** [pass] step log self test selftest-step-1794663279171
+- 2026-11-14T13:34:43.604Z **F088** [pass] step log self test selftest-step-1794663283604
+- 2026-11-14T13:35:02.452Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:38:31.299Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:41:04.459Z **F088** [pass] step log self test selftest-step-1794663664459
+- 2026-11-14T13:41:08.860Z **F088** [pass] step log self test selftest-step-1794663668860
+- 2026-11-14T13:41:12.968Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:41:42.894Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:41:50.816Z **F088** [pass] step log self test selftest-step-1794663710816
+- 2026-11-14T13:41:57.826Z **F088** [pass] step log self test selftest-step-1794663717826
+- 2026-11-14 **F066** [pass] probe11: anthropic + gemini protocol paths verified live in-app against local fake servers — anthropic reply carried the memory preamble (system=…) and x-api-key header (headers=yes); gemini reply carried model in the URL and systemInstruction (sysParts=1); status bars showed `fake-claude:claude-fake` / `fake-gemini:gemini-fake` with real token/cost figures. Screenshots `p11-anthropic-reply.png`, `p11-gemini-reply.png`, `p11-error-state.png`.
+- 2026-11-14 **F001** [pass] strict-provider error bubble verified in-app: closed endpoint (`broken-endpoint`, port 9) produced a red `Error: connect ECONNREFUSED 127.0.0.1:9` transcript note with no simulated fallback reply.
+- 2026-11-14 **UI** [fix] model picker now refreshes with `refresh:true` when `providers:changed` fires (F007's 15-min catalogue cache used to hide newly added `provider:model` options until TTL expiry); `removeProvider` also emits `providers:changed`.
+- 2026-11-14T13:42:19.523Z **F088** [pass] step log self test selftest-step-1794663739523
+- 2026-11-14T13:42:23.921Z **F088** [pass] step log self test selftest-step-1794663743921
+- 2026-11-14T13:46:39.684Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:48:17.615Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:49:31.773Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:50:38.179Z **F088** [pass] step log self test selftest-step-1794664238179
+- 2026-11-14T13:50:42.576Z **F088** [pass] step log self test selftest-step-1794664242576
+- 2026-11-14T13:50:48.140Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:51:17.046Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:51:25.111Z **F088** [pass] step log self test selftest-step-1794664285111
+- 2026-11-14T13:51:32.226Z **F088** [pass] step log self test selftest-step-1794664292226
+- 2026-11-14 **UI** [fix] Ctrl+K palette picks were dead: search.js choose() called close() first, which nulled onPick before dispatch — no palette action ever fired. Fixed by capturing onPick before close(). Found by probe12 (the 'Incognito chat' palette item did nothing).
+- 2026-11-14 **UI** [pass] probe12: memory composer commands verified in-app — `/remember` saved a fact ("Remembered. Every model now sees this fact."), `/memory` listed all facts numbered, `/forget 6` removed exactly the added fact. Screenshots p12-memory-commands.png, p12-forget.png.
+- 2026-11-14 **UI** [pass] probe12: memory preamble A/B via a fake anthropic server — normal turn carried the preamble (sysMem=yes, system 551 chars), incognito turn omitted it entirely (sysMem=no, system 0 chars). Screenshot p12-incognito.png.
+- 2026-11-14 **verify** [pass] node tools/verify.js 89/89; in-app self-check 88/88.
+- 2026-11-14T13:51:47.954Z **F088** [pass] step log self test selftest-step-1794664307953
+- 2026-11-14T13:51:52.360Z **F088** [pass] step log self test selftest-step-1794664312360
+- 2026-11-14T13:55:41.669Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:56:04.281Z **F088** [pass] step log self test selftest-step-1794664564281
+- 2026-11-14T13:56:08.728Z **F088** [pass] step log self test selftest-step-1794664568728
+- 2026-11-14T13:56:09.521Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-14T13:56:17.350Z **F088** [pass] step log self test selftest-step-1794664577350
+- 2026-11-14T13:56:24.324Z **F088** [pass] step log self test selftest-step-1794664584324
+- 2026-11-14 **UI** [fix] incognito persistence leak: turns sent through the main composer while incognito were saved — `persistSession` wrote them to the real session via F055 and `F071.pushPrompt` added the prompts to prompt-history.json, breaking the "nothing is saved" promise (probe-data session file contained the incognito turns). Both calls are now guarded with `state.incognito`; incognito's own composer also passes `strictProvider` so a broken provider errors instead of falling back to the simulation.
+- 2026-11-14 **UI** [pass] probe14: entered incognito via the palette, sent a marker prompt ("INCognito-secret-marker-42") through the main composer — reply answered with the preamble omitted (sysMem=no), and afterwards: zero new session files, prompt-history.json byte-identical, marker absent from every session file and from prompt-history. Screenshot p14-incognito-nosave.png.
+- 2026-11-14 **verify** [pass] node tools/verify.js 89/89; in-app self-check 88/88.
+- 2026-11-14T13:56:40.884Z **F088** [pass] step log self test selftest-step-1794664600883
+- 2026-11-14T13:56:45.396Z **F088** [pass] step log self test selftest-step-1794664605396
+- 2026-11-16T08:53:05.201Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T08:53:43.959Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T08:54:29.841Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16 **UI** [pass] probe15: live chat with Ultron against the real app data (~/.ultron, NVIDIA key) — turn 1: "I am an AI assistant, and the code word is pine-apple-42." (439 tok, \$0.0023); turn 2 recalled the code word unprompted ("pine-apple-42", 590 tok, \$0.0035) — multi-turn context retention proven with the live NVIDIA model. Screenshots p15-chat-turn1.png, p15-chat-turn2.png.
+- 2026-11-16 **env** [note] the /tmp/opencode/probe-data sandbox was wiped by the server restart (keys/memory gone — a probe correctly fell back to ultron-local because the NVIDIA key gate failed); restored keys.json + .keysalt from ~/.ultron for future sandboxed probes.
+- 2026-11-16T08:55:25.397Z **F088** [pass] step log self test selftest-step-1794819325397
+- 2026-11-16T08:55:30.035Z **F088** [pass] step log self test selftest-step-1794819330035
+- 2026-11-16T09:10:13.593Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:11:41.153Z **F088** [pass] step log self test selftest-step-1794820301153
+- 2026-11-16T09:11:45.712Z **F088** [pass] step log self test selftest-step-1794820305712
+- 2026-11-16T09:11:56.122Z **F088** [pass] step log self test selftest-step-1794820316122
+- 2026-11-16T09:12:02.962Z **F088** [pass] step log self test selftest-step-1794820322962
+- 2026-11-16T09:12:25.693Z **F088** [pass] step log self test selftest-step-1794820345692
+- 2026-11-16T09:12:30.341Z **F088** [pass] step log self test selftest-step-1794820350341
+- 2026-11-16T09:13:10.394Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:15:41.846Z **F088** [pass] step log self test selftest-step-1794820541846
+- 2026-11-16T09:15:46.430Z **F088** [pass] step log self test selftest-step-1794820546430
+- 2026-11-16T09:15:59.685Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:17:33.030Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:23:03.408Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:23:19.835Z **F088** [pass] step log self test selftest-step-1794820999834
+- 2026-11-16T09:23:24.367Z **F088** [pass] step log self test selftest-step-1794821004367
+- 2026-11-16T09:23:25.083Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:23:50.742Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:24:05.652Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:25:43.779Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:28:30.696Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:28:35.777Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:29:32.202Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:30:17.288Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:31:43.767Z **F088** [pass] step log self test selftest-step-1794821503767
+- 2026-11-16T09:31:48.445Z **F088** [pass] step log self test selftest-step-1794821508445
+- 2026-11-16T09:32:00.669Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:36:38.700Z **F088** [pass] step log self test selftest-step-1794821798700
+- 2026-11-16T09:36:43.311Z **F088** [pass] step log self test selftest-step-1794821803311
+- 2026-11-16T09:36:52.798Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:37:56.115Z **F088** [pass] step log self test selftest-step-1794821876114
+- 2026-11-16T09:38:00.727Z **F088** [pass] step log self test selftest-step-1794821880727
+- 2026-11-16T09:39:40.469Z **F088** [pass] step log self test selftest-step-1794821980469
+- 2026-11-16T09:39:45.099Z **F088** [pass] step log self test selftest-step-1794821985099
+- 2026-11-16T09:39:45.798Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:41:38.170Z **F088** [pass] step log self test selftest-step-1794822098170
+- 2026-11-16T09:41:42.867Z **F088** [pass] step log self test selftest-step-1794822102867
+- 2026-11-16T09:41:43.638Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:42:44.877Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:44:45.228Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:45:51.162Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:47:59.980Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:49:04.176Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:50:45.432Z **F088** [pass] step log self test selftest-step-1794822645432
+- 2026-11-16T09:50:50.049Z **F088** [pass] step log self test selftest-step-1794822650049
+- 2026-11-16T09:50:50.757Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:52:40.270Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T09:53:31.668Z **F088** [pass] step log self test selftest-step-1794822811668
+- 2026-11-16T09:53:36.359Z **F088** [pass] step log self test selftest-step-1794822816359
+- 2026-11-16T09:53:47.572Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T11:20:00.000Z **UI** [done] project options: pencil edit button on project rows, popover header (chat count + folder), "Edit project" label — probe16 verified via the real #u-add-project dialog
+- 2026-11-16T11:20:00.000Z **UI** [done] chat extras shell module js/chat-extras.js: collapsible tool-run groups, per-file download buttons + Download all, hover action bars (time/copy/speak/vote/retry/edit), Show more/less, floating scroll-to-bottom
+- 2026-11-16T11:20:00.000Z **UI** [done] renderer startTurn extracted from submitPrompt; edit-resend (resendFrom), regenerate and usage-limit Continue share one turn path; timestamps on user/assistant entries
+- 2026-11-16T11:20:00.000Z **F001** [done] simulatedModel scan branch (glob + 2 reads) exercises multi-step tool runs; strict-provider errors surface HTTP status + provider detail (was generic "unavailable")
+- 2026-11-16T11:20:00.000Z **UI** [done] usage-limit pause card (429/402/quota detection) with Continue re-running the prompt; probe16: 429 → pause card → Continue → "resumed after the pause, all good"
+- 2026-11-16T11:20:00.000Z **UI** [done] ultron:download-file IPC restricted to the workspace root; probe guard check /etc/hostname refused
+- 2026-11-16T11:20:00.000Z **UI** [note] bugs fixed during probe16: chat-extras bind/initScrollButton lost by a scripted edit (re-added), insertBefore "contains the parent" (insert group before moving children), Show more missing data-idx, assistant entries missing timestamps (makeEntry at)
+- 2026-11-16T11:20:00.000Z **verify** [pass] node tools/verify.js 89 passed, 0 failed, 0 load errors; ULTRON_SELFCHECK=1 self-check 88/88
+- 2026-11-16T09:54:52.161Z **F088** [pass] step log self test selftest-step-1794822892161
+- 2026-11-16T09:54:56.778Z **F088** [pass] step log self test selftest-step-1794822896778
+- 2026-11-16T09:55:59.180Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T10:06:05.766Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T10:34:51.265Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T15:43:02.060Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T15:45:27.140Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T15:57:23.723Z **F088** [pass] step log self test selftest-step-1794844643723
+- 2026-11-16T15:57:28.107Z **F088** [pass] step log self test selftest-step-1794844648107
+- 2026-11-16T15:57:56.620Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:01:01.875Z **F088** [pass] step log self test selftest-step-1794844861874
+- 2026-11-16T16:01:06.366Z **F088** [pass] step log self test selftest-step-1794844866366
+- 2026-11-16T16:02:06.830Z **F088** [pass] step log self test selftest-step-1794844926829
+- 2026-11-16T16:02:11.552Z **F088** [pass] step log self test selftest-step-1794844931552
+- 2026-11-16T16:02:55.882Z **F088** [pass] step log self test selftest-step-1794844975882
+- 2026-11-16T16:03:00.496Z **F088** [pass] step log self test selftest-step-1794844980496
+- 2026-11-16T16:03:45.395Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:04:02.137Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:04:51.366Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:05:42.396Z **F088** [pass] step log self test selftest-step-1794845142396
+- 2026-11-16T16:05:46.978Z **F088** [pass] step log self test selftest-step-1794845146978
+- 2026-11-16T16:06:00.860Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:06:29.316Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:09:01.382Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:09:08.736Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:11:06.492Z **F088** [pass] step log self test selftest-step-1794845466492
+- 2026-11-16T16:11:11.385Z **F088** [pass] step log self test selftest-step-1794845471385
+- 2026-11-16T16:12:35.376Z **F088** [pass] step log self test selftest-step-1794845555376
+- 2026-11-16T16:12:39.947Z **F088** [pass] step log self test selftest-step-1794845559947
+- 2026-11-16T16:13:18.259Z **F088** [pass] step log self test selftest-step-1794845598258
+- 2026-11-16T16:13:22.998Z **F088** [pass] step log self test selftest-step-1794845602998
+- 2026-11-16T16:14:56.741Z **F088** [pass] step log self test selftest-step-1794845696741
+- 2026-11-16T16:15:01.345Z **F088** [pass] step log self test selftest-step-1794845701345
+- 2026-11-16T16:15:42.721Z **F088** [pass] step log self test selftest-step-1794845742721
+- 2026-11-16T16:15:47.165Z **F088** [pass] step log self test selftest-step-1794845747165
+- 2026-11-16T16:16:46.077Z **F088** [pass] step log self test selftest-step-1794845806077
+- 2026-11-16T16:16:50.604Z **F088** [pass] step log self test selftest-step-1794845810604
+- 2026-11-16T16:19:57.994Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:20:34.452Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:20:50.530Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:20:51.992Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:21:45.623Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:22:28.591Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:23:16.291Z **F088** [pass] step log self test selftest-step-1794846196291
+- 2026-11-16T16:23:20.667Z **F088** [pass] step log self test selftest-step-1794846200667
+- 2026-11-16T16:23:51.579Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:24:14.390Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:24:15.478Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:24:16.478Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:24:38.489Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:24:59.924Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:25:40.924Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:26:58.925Z **F088** [pass] step log self test selftest-step-1794846418925
+- 2026-11-16T16:27:03.494Z **F088** [pass] step log self test selftest-step-1794846423494
+- 2026-11-16T16:27:10.084Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:27:28.354Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:28:09.174Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:28:23.416Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:28:28.235Z **F088** [pass] step log self test selftest-step-1794846508235
+- 2026-11-16T16:28:32.690Z **F088** [pass] step log self test selftest-step-1794846512690
+- 2026-11-16T16:32:47.366Z **F088** [pass] step log self test selftest-step-1794846767366
+- 2026-11-16T16:32:51.906Z **F088** [pass] step log self test selftest-step-1794846771906
+- 2026-11-16T16:34:05.471Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:34:45.559Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:34:58.219Z **F088** [pass] step log self test selftest-step-1794846898219
+- 2026-11-16T16:35:05.111Z **F088** [pass] step log self test selftest-step-1794846905111
+- 2026-11-16T16:38:26.270Z **F088** [pass] step log self test selftest-step-1794847106269
+- 2026-11-16T16:38:30.775Z **F088** [pass] step log self test selftest-step-1794847110775
+- 2026-11-16T16:39:03.198Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:39:45.965Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:40:05.183Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:40:22.325Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:41:03.844Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:41:37.859Z **F088** [pass] step log self test selftest-step-1794847297859
+- 2026-11-16T16:41:42.360Z **F088** [pass] step log self test selftest-step-1794847302360
+- 2026-11-16T16:42:07.230Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:44:50.343Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:45:00.597Z **F088** [pass] step log self test selftest-step-1794847500597
+- 2026-11-16T16:45:03.937Z **F088** [pass] step log self test selftest-step-1794847503937
+- 2026-11-16T16:45:07.840Z **F088** [pass] step log self test selftest-step-1794847507840
+- 2026-11-16T16:45:09.220Z **F088** [pass] step log self test selftest-step-1794847509220
+- 2026-11-16T16:45:33.984Z **CLI** [done] ultron version exited 0
+- 2026-11-16T16:45:34.051Z **CLI** [done] ultron help exited 0
+- 2026-11-16T16:45:34.124Z **CLI** [done] ultron -p hello from pipe exited 0
+- 2026-11-16T16:46:32.892Z **F088** [pass] step log self test selftest-step-1794847592892
+- 2026-11-16T16:46:37.495Z **F088** [pass] step log self test selftest-step-1794847597495
+- 2026-11-16T16:48:31.087Z **F088** [pass] step log self test selftest-step-1794847711087
+- 2026-11-16T16:48:35.562Z **F088** [pass] step log self test selftest-step-1794847715562
+- 2026-11-16T16:50:19.048Z **F088** [pass] step log self test selftest-step-1794847819048
+- 2026-11-16T16:50:23.532Z **F088** [pass] step log self test selftest-step-1794847823532
+- 2026-11-16T16:50:45.242Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:50:57.861Z **F088** [pass] step log self test selftest-step-1794847857861
+- 2026-11-16T16:51:05.228Z **F088** [pass] step log self test selftest-step-1794847865228
+- 2026-11-16T16:51:29.898Z **F088** [pass] step log self test selftest-step-1794847889898
+- 2026-11-16T16:51:36.975Z **F088** [pass] step log self test selftest-step-1794847896975
+- 2026-11-16T16:54:27.514Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:55:33.728Z **F088** [pass] step log self test selftest-step-1794848133728
+- 2026-11-16T16:55:38.639Z **F088** [pass] step log self test selftest-step-1794848138639
+- 2026-11-16T16:56:54.247Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:57:24.885Z **CLI** [done] ultron version exited 0
+- 2026-11-16T16:57:25.059Z **CLI** [done] ultron help exited 0
+- 2026-11-16T16:57:44.738Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T16:57:54.694Z **F088** [pass] step log self test selftest-step-1794848274694
+- 2026-11-16T16:58:01.919Z **F088** [pass] step log self test selftest-step-1794848281919
+- 2026-11-16T16:58:52.442Z **F088** [pass] step log self test selftest-step-1794848332441
+- 2026-11-16T16:58:57.048Z **F088** [pass] step log self test selftest-step-1794848337048
+- 2026-11-16T17:03:36.016Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T17:03:42.163Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T17:04:49.431Z **F088** [pass] step log self test selftest-step-1794848689431
+- 2026-11-16T17:04:53.903Z **F088** [pass] step log self test selftest-step-1794848693903
+- 2026-11-16T17:05:27.520Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T17:05:43.762Z **F088** [pass] step log self test selftest-step-1794848743761
+- 2026-11-16T17:05:48.370Z **F088** [pass] step log self test selftest-step-1794848748370
+- 2026-11-16T17:07:06.399Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T17:07:42.612Z **F088** [pass] step log self test selftest-step-1794848862612
+- 2026-11-16T17:07:47.190Z **F088** [pass] step log self test selftest-step-1794848867190
+- 2026-11-16T17:10:53.150Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T17:14:07.600Z **F088** [pass] step log self test selftest-step-1794849247600
+- 2026-11-16T17:14:12.081Z **F088** [pass] step log self test selftest-step-1794849252081
+- 2026-11-16T17:14:26.477Z **CLI** [done] ultron -p say hi exited 0
+- 2026-11-16T17:14:53.517Z **F088** [pass] step log self test selftest-step-1794849293517
+- 2026-11-16T17:14:57.928Z **F088** [pass] step log self test selftest-step-1794849297928
+- 2026-11-16T17:20:26.329Z **UI** [done] renderer booted with the Claude-style workspace shell
+- 2026-11-16T17:24:09.039Z **F088** [pass] step log self test selftest-step-1794849849039
+- 2026-11-16T17:24:13.560Z **F088** [pass] step log self test selftest-step-1794849853560
+- 2026-11-16T17:25:22.092Z **F088** [pass] step log self test selftest-step-1794849922092
+- 2026-11-16T17:25:27.395Z **F088** [pass] step log self test selftest-step-1794849927395
+- 2026-11-16T17:27:04.783Z **F088** [pass] step log self test selftest-step-1794850024783
+- 2026-11-16T17:27:09.182Z **F088** [pass] step log self test selftest-step-1794850029182
+- 2026-11-16T17:28:51.537Z **F088** [pass] step log self test selftest-step-1794850131537
+- 2026-11-16T17:28:56.098Z **F088** [pass] step log self test selftest-step-1794850136098
+- 2026-11-16T17:30:08.931Z **F088** [pass] step log self test selftest-step-1794850208931
+- 2026-11-16T17:30:13.547Z **F088** [pass] step log self test selftest-step-1794850213547
+- 2026-11-16T17:31:41.053Z **F088** [pass] step log self test selftest-step-1794850301052
+- 2026-11-16T17:31:46.324Z **F088** [pass] step log self test selftest-step-1794850306324
+- 2026-11-16T17:43:12.559Z **F088** [pass] step log self test selftest-step-1794850992559
+- 2026-11-16T17:43:17.433Z **F088** [pass] step log self test selftest-step-1794850997433
+- 2026-11-16T17:43:50.212Z **F088** [pass] step log self test selftest-step-1794851030212
+- 2026-11-16T17:43:54.708Z **F088** [pass] step log self test selftest-step-1794851034708
+- 2026-11-16T17:47:32.915Z **F088** [pass] step log self test selftest-step-1794851252915
+- 2026-11-16T17:47:37.329Z **F088** [pass] step log self test selftest-step-1794851257329
+- 2026-11-16T17:49:39.263Z **F088** [pass] step log self test selftest-step-1794851379263
+- 2026-11-16T17:49:44.011Z **F088** [pass] step log self test selftest-step-1794851384011
+- 2026-11-16T17:50:44.080Z **F088** [pass] step log self test selftest-step-1794851444080
+- 2026-11-16T17:50:48.572Z **F088** [pass] step log self test selftest-step-1794851448572
+- 2026-11-16T17:51:35.235Z **CLI** [done] ultron version exited 0
+- 2026-11-16T17:51:35.250Z **CLI** [done] ultron doctor exited 0
+- 2026-11-16T17:51:35.317Z **CLI** [done] ultron --help exited 0
+- 2026-11-16T17:51:35.320Z **CLI** [done] ultron -p say hi exited 0
+- 2026-11-16T17:51:42.908Z **CLI** [done] ultron -p hi --output-format json exited 0
+- 2026-11-16T17:51:42.983Z **CLI** [done] ultron -p hi --output-format stream-json exited 0
+- 2026-11-16T17:51:43.058Z **CLI** [done] ultron --stdin exited 0
+- 2026-11-16T17:51:43.127Z **CLI** [failed] ultron -p hi --output-format json -m nvidia/nemotron-3-nano-omni-30b-a3b-reasoning exited 1
+- 2026-11-16T17:52:16.329Z **CLI** [failed] ultron -p hi --output-format json -m nvidia/nemotron-3-nano-omni-30b-a3b-reasoning exited 1
+- 2026-11-16T17:54:04.176Z **CLI** [failed] ultron --stdin exited 1
+- 2026-11-16T17:54:04.238Z **CLI** [failed] ultron -p hi --output-format json -m nvidia/nemotron-3-nano-omni-30b-a3b-reasoning exited 1
+- 2026-11-16T17:54:39.326Z **CLI** [done] ultron -p hi exited 0
+- 2026-11-16T17:54:39.492Z **CLI** [failed] ultron -p hi -m nvidia/nemotron-3-nano-omni-30b-a3b-reasoning --output-format json exited 1
+- 2026-11-16T17:54:39.555Z **CLI** [done] ultron -p still local? exited 0
+- 2026-11-16T17:54:39.620Z **CLI** [done] ultron --stdin exited 0
+- 2026-11-16T17:54:51.941Z **F088** [pass] step log self test selftest-step-1794851691941
+- 2026-11-16T17:54:54.187Z **F088** [pass] step log self test selftest-step-1794851694187
+- 2026-11-16T17:54:56.807Z **F088** [pass] step log self test selftest-step-1794851696807
+- 2026-11-16T17:54:58.918Z **F088** [pass] step log self test selftest-step-1794851698918
+- 2026-11-16T18:11:56.468Z **F088** [pass] step log self test selftest-step-1794852716468
+- 2026-11-16T18:12:01.379Z **F088** [pass] step log self test selftest-step-1794852721379
+- 2026-11-16T18:13:00.190Z **F088** [pass] step log self test selftest-step-1794852780190
+- 2026-11-16T18:13:04.761Z **F088** [pass] step log self test selftest-step-1794852784761
+- 2026-11-16T18:16:27.763Z **F088** [pass] step log self test selftest-step-1794852987763
+- 2026-11-16T18:16:32.314Z **F088** [pass] step log self test selftest-step-1794852992314
+- 2026-11-16T18:17:07.871Z **F088** [pass] step log self test selftest-step-1794853027871
+- 2026-11-16T18:17:12.496Z **F088** [pass] step log self test selftest-step-1794853032496
+- 2026-11-16T18:18:02.706Z **F088** [pass] step log self test selftest-step-1794853082706
+- 2026-11-16T18:18:03.111Z **F088** [pass] step log self test selftest-step-1794853083111
+- 2026-11-16T18:18:07.398Z **F088** [pass] step log self test selftest-step-1794853087398
+- 2026-11-16T18:18:07.700Z **F088** [pass] step log self test selftest-step-1794853087700
+- 2026-11-16T18:18:51.454Z **F088** [pass] step log self test selftest-step-1794853131454
+- 2026-11-16T18:18:56.133Z **F088** [pass] step log self test selftest-step-1794853136133
+- 2026-11-16T18:19:21.189Z **F088** [pass] step log self test selftest-step-1794853161189
+- 2026-11-16T18:19:25.958Z **F088** [pass] step log self test selftest-step-1794853165958
+- 2026-11-16T18:19:45.331Z **F088** [pass] step log self test selftest-step-1794853185331
+- 2026-11-16T18:19:50.408Z **F088** [pass] step log self test selftest-step-1794853190408
+- 2026-11-16T18:19:58.620Z **F088** [pass] step log self test selftest-step-1794853198620
+- 2026-11-16T18:20:03.087Z **F088** [pass] step log self test selftest-step-1794853203087
+- 2026-11-16T18:20:56.387Z **CLI** [done] ultron --resume chat-1 -p and now? --offline --output-format json exited 0
+- 2026-11-16T18:20:56.698Z **CLI** [failed] ultron --resume nope -p hi --offline exited 1
+- 2026-11-16T18:20:56.771Z **CLI** [failed] ultron -p hi --max-turns abc --offline exited 2
+- 2026-11-16T18:21:46.014Z **F088** [pass] step log self test selftest-step-1794853306013
+- 2026-11-16T18:21:52.623Z **F088** [pass] step log self test selftest-step-1794853312623
+- 2026-11-16T18:22:26.123Z **F088** [pass] step log self test selftest-step-1794853346122
+- 2026-11-16T18:22:31.597Z **F088** [pass] step log self test selftest-step-1794853351597
+- 2026-11-16T18:24:31.637Z **F088** [pass] step log self test selftest-step-1794853471637
+- 2026-11-16T18:24:36.394Z **F088** [pass] step log self test selftest-step-1794853476394
+- 2026-11-16T18:53:52.164Z **F088** [pass] step log self test selftest-step-1794855232164
+- 2026-11-16T18:53:57.160Z **F088** [pass] step log self test selftest-step-1794855237160
+- 2026-11-16T19:12:56.755Z **F088** [pass] step log self test selftest-step-1794856376755
+- 2026-11-16T19:13:01.528Z **F088** [pass] step log self test selftest-step-1794856381528
+- 2026-11-16T19:14:45.097Z **F088** [pass] step log self test selftest-step-1794856485097
+- 2026-11-16T19:14:49.688Z **F088** [pass] step log self test selftest-step-1794856489688
+- 2026-11-16T19:22:49.463Z **F088** [pass] step log self test selftest-step-1794856969462
+- 2026-11-16T19:22:49.463Z **F088** [pass] step log self test selftest-step-1794856969463
+- 2026-11-16T19:22:54.492Z **F088** [pass] step log self test selftest-step-1794856974492
+- 2026-11-16T19:22:54.495Z **F088** [pass] step log self test selftest-step-1794856974495
+- 2026-11-16T19:23:04.564Z **F088** [pass] step log self test selftest-step-1794856984564
+- 2026-11-16T19:23:04.853Z **F088** [pass] step log self test selftest-step-1794856984853
+- 2026-11-16T19:23:09.520Z **F088** [pass] step log self test selftest-step-1794856989520
+- 2026-11-16T19:23:09.839Z **F088** [pass] step log self test selftest-step-1794856989839
+- 2026-11-16T19:23:19.833Z **F088** [pass] step log self test selftest-step-1794856999833
+- 2026-11-16T19:23:21.020Z **F088** [pass] step log self test selftest-step-1794857001019
+- 2026-11-16T19:23:25.826Z **F088** [pass] step log self test selftest-step-1794857005826
+- 2026-11-16T19:23:26.841Z **F088** [pass] step log self test selftest-step-1794857006841
+- 2026-11-16T19:23:37.844Z **F088** [pass] step log self test selftest-step-1794857017844
+- 2026-11-16T19:23:42.650Z **F088** [pass] step log self test selftest-step-1794857022650
+- 2026-11-16T19:33:58.345Z **F088** [pass] step log self test selftest-step-1794857638345
+- 2026-11-16T19:34:03.282Z **F088** [pass] step log self test selftest-step-1794857643282
+- 2026-11-16T19:48:57.400Z **F088** [pass] step log self test selftest-step-1794858537399
+- 2026-11-16T19:49:06.412Z **F088** [pass] step log self test selftest-step-1794858546412
+- 2026-11-16T19:50:43.663Z **F088** [pass] step log self test selftest-step-1794858643663
+- 2026-11-16T19:50:52.730Z **F088** [pass] step log self test selftest-step-1794858652730
+- 2026-11-16T19:54:47.889Z **F088** [pass] step log self test selftest-step-1794858887889
+- 2026-11-16T19:54:55.374Z **F088** [pass] step log self test selftest-step-1794858895374
+- 2026-11-16T20:01:02.600Z **F088** [pass] step log self test selftest-step-1794859262600
+- 2026-11-16T20:01:12.824Z **F088** [pass] step log self test selftest-step-1794859272824
+- 2026-11-16T20:02:17.858Z **F088** [pass] step log self test selftest-step-1794859337858
+- 2026-11-16T20:02:25.314Z **F088** [pass] step log self test selftest-step-1794859345314
+- 2026-11-16T20:02:53.025Z **F088** [pass] step log self test selftest-step-1794859373025
+- 2026-11-16T20:03:00.520Z **F088** [pass] step log self test selftest-step-1794859380520
+- 2026-11-16T20:06:18.820Z **F088** [pass] step log self test selftest-step-1794859578820
+- 2026-11-16T20:06:26.380Z **F088** [pass] step log self test selftest-step-1794859586380
+- 2026-11-16T20:08:30.298Z **F088** [pass] step log self test selftest-step-1794859710298
+- 2026-11-16T20:08:37.808Z **F088** [pass] step log self test selftest-step-1794859717808
+- 2026-11-16T20:10:42.966Z **F088** [pass] step log self test selftest-step-1794859842966
+- 2026-11-16T20:10:49.714Z **F088** [pass] step log self test selftest-step-1794859849714
+- 2026-11-16T20:10:51.864Z **F088** [pass] step log self test selftest-step-1794859851864
+- 2026-11-16T20:10:58.867Z **F088** [pass] step log self test selftest-step-1794859858867
+- 2026-11-16T20:11:13.979Z **F088** [pass] step log self test selftest-step-1794859873979
+- 2026-11-16T20:11:21.603Z **F088** [pass] step log self test selftest-step-1794859881603
+- 2026-11-16T20:11:37.361Z **F088** [pass] step log self test selftest-step-1794859897361
+- 2026-11-16T20:11:45.870Z **F088** [pass] step log self test selftest-step-1794859905870
+- 2026-11-16T20:11:54.180Z **F088** [pass] step log self test selftest-step-1794859914180
+- 2026-11-16T20:12:02.826Z **F088** [pass] step log self test selftest-step-1794859922826
+- 2026-11-16T20:12:10.498Z **F088** [pass] step log self test selftest-step-1794859930498
+- 2026-11-16T20:12:11.969Z **F088** [pass] step log self test selftest-step-1794859931968
+- 2026-11-16T20:12:19.546Z **F088** [pass] step log self test selftest-step-1794859939546
+- 2026-11-16T20:12:21.162Z **F088** [pass] step log self test selftest-step-1794859941162
+- 2026-11-16T20:12:28.693Z **F088** [pass] step log self test selftest-step-1794859948693
+- 2026-11-16T20:12:35.942Z **F088** [pass] step log self test selftest-step-1794859955942
+- 2026-11-16T20:14:01.518Z **F088** [pass] step log self test selftest-step-1794860041518
+- 2026-11-16T20:14:08.799Z **F088** [pass] step log self test selftest-step-1794860048799
+- 2026-11-16T20:15:35.753Z **F088** [pass] step log self test selftest-step-1794860135753
+- 2026-11-16T20:15:43.522Z **F088** [pass] step log self test selftest-step-1794860143522
+- 2026-11-16T20:27:37.322Z **F088** [pass] step log self test selftest-step-1794860857322
+- 2026-11-16T20:27:46.456Z **F088** [pass] step log self test selftest-step-1794860866456
+- 2026-11-16T20:35:06.569Z **F088** [pass] step log self test selftest-step-1794861306569
+- 2026-11-16T20:35:24.011Z **F088** [pass] step log self test selftest-step-1794861324011
+- 2026-11-16T20:36:26.485Z **F088** [pass] step log self test selftest-step-1794861386485
+- 2026-11-16T20:36:43.797Z **F088** [pass] step log self test selftest-step-1794861403797
+- 2026-11-16T20:37:16.795Z **F088** [pass] step log self test selftest-step-1794861436795
+- 2026-11-16T20:37:34.089Z **F088** [pass] step log self test selftest-step-1794861454089
+- 2026-11-16T20:40:35.334Z **F088** [pass] step log self test selftest-step-1794861635334
+- 2026-11-16T20:41:16.738Z **F088** [pass] step log self test selftest-step-1794861676738
+- 2026-11-16T20:41:54.425Z **F088** [pass] step log self test selftest-step-1794861714425
+- 2026-11-16T20:42:11.956Z **F088** [pass] step log self test selftest-step-1794861731956
+- 2026-11-16T20:55:32.998Z **F088** [pass] step log self test selftest-step-1794862532997
+- 2026-11-16T20:55:50.093Z **F088** [pass] step log self test selftest-step-1794862550093
+- 2026-11-16T20:56:16.795Z **F088** [pass] step log self test selftest-step-1794862576795
+- 2026-11-16T20:56:34.670Z **F088** [pass] step log self test selftest-step-1794862594670
+- 2026-11-16T20:57:03.758Z **F088** [pass] step log self test selftest-step-1794862623758
+- 2026-11-16T20:57:22.945Z **F088** [pass] step log self test selftest-step-1794862642945
+- 2026-11-16T21:05:02.427Z **F088** [pass] step log self test selftest-step-1794863102427
+- 2026-11-16T21:05:19.373Z **F088** [pass] step log self test selftest-step-1794863119373
+- 2026-11-16T21:05:25.350Z **CLI** [done] ultron --help exited 0
+- 2026-11-16T21:05:25.435Z **CLI** [done] ultron projects --json exited 0
+- 2026-11-16T21:05:25.503Z **CLI** [done] ultron checkpoints exited 0
+- 2026-11-16T21:05:25.571Z **CLI** [done] ultron cache exited 0
+- 2026-11-16T21:05:25.641Z **CLI** [done] ultron instructions exited 0
+- 2026-11-16T21:05:31.941Z **CLI** [done] ultron diagnose js/core --json exited 0
+- 2026-11-16T21:05:32.014Z **CLI** [failed] ultron export --json exited 1
+- 2026-11-16T21:05:32.089Z **CLI** [failed] ultron worktrees exited 1
+- 2026-11-16T21:05:32.166Z **CLI** [done] ultron memory exited 0
+- 2026-11-16T21:10:46.834Z **F088** [pass] step log self test selftest-step-1794863446834
+- 2026-11-16T21:11:03.341Z **F088** [pass] step log self test selftest-step-1794863463341
+- 2026-11-16T21:11:08.974Z **CLI** [done] ultron -p say hi --offline --output-format json exited 0
+- 2026-11-16T21:11:09.053Z **CLI** [failed] ultron export --format md --json exited 1
+- 2026-11-16T21:12:30.478Z **F088** [pass] step log self test selftest-step-1794863550478
+- 2026-11-16T21:12:46.807Z **F088** [pass] step log self test selftest-step-1794863566807
+- 2026-11-16T21:18:44.788Z **F088** [pass] step log self test selftest-step-1794863924788
+- 2026-11-16T21:19:01.163Z **F088** [pass] step log self test selftest-step-1794863941163
+- 2026-11-16T21:33:32.060Z **F088** [pass] step log self test selftest-step-1794864812059
+- 2026-11-16T21:33:48.300Z **F088** [pass] step log self test selftest-step-1794864828299
+- 2026-11-16T21:40:30.769Z **F088** [pass] step log self test selftest-step-1794865230769
+- 2026-11-16T21:40:47.480Z **F088** [pass] step log self test selftest-step-1794865247480
+- 2026-11-16T21:43:01.009Z **F088** [pass] step log self test selftest-step-1794865381008
+- 2026-11-16T21:43:17.675Z **F088** [pass] step log self test selftest-step-1794865397675
+- 2026-11-16T22:01:52.661Z **F088** [pass] step log self test selftest-step-1794866512661
+- 2026-11-16T22:02:09.784Z **F088** [pass] step log self test selftest-step-1794866529784
+- 2026-11-16T22:02:32.544Z **F088** [pass] step log self test selftest-step-1794866552543
+- 2026-11-16T22:02:48.909Z **F088** [pass] step log self test selftest-step-1794866568909
+- 2026-11-16T22:03:28.083Z **F088** [pass] step log self test selftest-step-1794866608083
+- 2026-11-16T22:03:50.340Z **F088** [pass] step log self test selftest-step-1794866630340
+- 2026-11-16T22:04:07.084Z **F088** [pass] step log self test selftest-step-1794866647084
+- 2026-11-16T22:17:47.854Z **F088** [pass] step log self test selftest-step-1794867467854
+- 2026-11-16T22:18:04.494Z **F088** [pass] step log self test selftest-step-1794867484494
+- 2026-11-16T22:22:28.423Z **F088** [pass] step log self test selftest-step-1794867748423
+- 2026-11-16T22:22:44.593Z **F088** [pass] step log self test selftest-step-1794867764593
+- 2026-11-16T22:24:56.120Z **F088** [pass] step log self test selftest-step-1794867896120
+- 2026-11-16T22:25:12.837Z **F088** [pass] step log self test selftest-step-1794867912837
+- 2026-11-16T22:30:27.671Z **CLI** [done] ultron providers list exited 0
+- 2026-11-16T22:30:27.919Z **CLI** [done] ultron providers add --name Acme Gateway --base-url https://api.acme.test/v1 --key sk-acme-123456 --protocol openai --models gpt-acme-1,gpt-acme-2 exited 0
+- 2026-11-16T22:30:27.995Z **CLI** [done] ultron providers list exited 0
+- 2026-11-16T22:30:32.685Z **CLI** [done] ultron models add acme-gateway gpt-acme-3 --default exited 0
+- 2026-11-16T22:30:32.804Z **CLI** [done] ultron models edit acme-gateway gpt-acme-3 gpt-acme-3-turbo exited 0
+- 2026-11-16T22:30:32.883Z **CLI** [done] ultron models default acme-gateway gpt-acme-1 exited 0
+- 2026-11-16T22:30:32.953Z **CLI** [done] ultron models remove acme-gateway gpt-acme-3-turbo exited 0
+- 2026-11-16T22:30:33.026Z **CLI** [done] ultron providers edit acme-gateway --name Acme Prod --protocol anthropic exited 0
+- 2026-11-16T22:30:33.180Z **CLI** [done] ultron providers list exited 0
+- 2026-11-16T22:30:33.254Z **CLI** [done] ultron models --provider acme-gateway exited 0
+- 2026-11-16T22:30:40.839Z **CLI** [done] ultron providers add --name JsonProbe --base-url http://127.0.0.1:9/v1 --models m1,m2 --json exited 0
+- 2026-11-16T22:30:40.915Z **CLI** [done] ultron providers list --json exited 0
+- 2026-11-16T22:30:40.988Z **CLI** [done] ultron models list exited 0
+- 2026-11-16T22:30:41.058Z **CLI** [failed] ultron providers add --name Broken exited 2
+- 2026-11-16T22:30:41.132Z **CLI** [failed] ultron providers remove nope exited 1
+- 2026-11-16T22:30:47.240Z **CLI** [done] ultron providers add --name Discovery Probe --base-url http://127.0.0.1:18431/v1 --key sk-discovery-987654 exited 0
+- 2026-11-16T22:30:47.647Z **CLI** [done] ultron providers list exited 0
+- 2026-11-16T22:30:47.758Z **CLI** [done] ultron providers edit discovery-probe --key sk-rotated-111111 exited 0
+- 2026-11-16T22:32:06.948Z **CLI** [done] ultron help exited 0
+- 2026-11-16T22:32:34.277Z **CLI** [done] ultron help exited 0
+- 2026-11-16T22:32:55.869Z **CLI** [done] ultron help exited 0
+- 2026-11-16T22:32:59.883Z **CLI** [done] ultron providers list exited 0
+- 2026-11-16T22:33:03.918Z **CLI** [done] ultron providers add --name Acme Gateway --base-url https://api.acme.test/v1 --key sk-acme-123456 --models gpt-acme-1,gpt-acme-2 exited 0
+- 2026-11-16T22:33:03.993Z **CLI** [done] ultron providers list exited 0
+- 2026-11-16T22:33:23.943Z **CLI** [done] ultron providers edit acme-gateway --name Acme Production --protocol anthropic exited 0
+- 2026-11-16T22:33:27.993Z **CLI** [done] ultron models add acme-gateway gpt-acme-3 --default exited 0
+- 2026-11-16T22:33:31.992Z **CLI** [done] ultron models edit acme-gateway gpt-acme-3 gpt-acme-3-turbo exited 0
+- 2026-11-16T22:33:36.004Z **CLI** [done] ultron models remove acme-gateway gpt-acme-3-turbo exited 0
+- 2026-11-16T22:33:36.084Z **CLI** [done] ultron models --provider acme-gateway exited 0
+- 2026-11-16T22:34:05.563Z **CLI** [done] ultron providers add --name Live Discovery --base-url http://127.0.0.1:18431/v1 --key sk-live-123456 exited 0
+- 2026-11-16T22:34:05.849Z **CLI** [done] ultron providers list exited 0
+- 2026-11-16T22:34:08.708Z **CLI** [done] ultron providers remove acme-gateway exited 0
+- 2026-11-16T22:34:09.029Z **CLI** [done] ultron providers remove live-discovery exited 0
+- 2026-11-16T22:34:09.162Z **CLI** [done] ultron providers list exited 0
+- 2026-11-16T22:34:54.826Z **F088** [pass] step log self test selftest-step-1794868494826
+- 2026-11-16T22:35:11.828Z **F088** [pass] step log self test selftest-step-1794868511828
+- 2026-11-16T22:36:22.072Z **CLI** [done] ultron help exited 0
+- 2026-11-16T22:36:26.187Z **CLI** [failed] ultron models add nvidia llama-3.1-405b exited 1
+- 2026-11-16T22:38:21.650Z **F088** [pass] step log self test selftest-step-1794868701649
+- 2026-11-16T22:38:39.076Z **F088** [pass] step log self test selftest-step-1794868719076
+- 2026-11-16T22:39:28.867Z **F088** [pass] step log self test selftest-step-1794868768867
+- 2026-11-16T22:39:45.713Z **F088** [pass] step log self test selftest-step-1794868785713
+- 2026-11-16T22:49:14.628Z **CLI** [done] ultron providers add --name Acme Gateway --base-url https://api.acme.test/v1 --models gpt-acme-1,gpt-acme-2 exited 0
+- 2026-11-16T22:50:34.129Z **CLI** [done] ultron models --provider acme-gateway exited 0
+- 2026-11-16T22:51:17.898Z **CLI** [done] ultron providers add --name Acme Gateway --base-url https://api.acme.test/v1 --models gpt-acme-1,gpt-acme-2 exited 0
+- 2026-11-16T22:54:34.484Z **F088** [pass] step log self test selftest-step-1794869674484
+- 2026-11-16T22:54:51.735Z **F088** [pass] step log self test selftest-step-1794869691735
+- 2026-11-16T22:57:23.722Z **F088** [pass] step log self test selftest-step-1794869843721
+- 2026-11-16T22:57:40.468Z **F088** [pass] step log self test selftest-step-1794869860468
+- 2026-11-16T22:58:36.859Z **F088** [pass] step log self test selftest-step-1794869916859
+- 2026-11-16T22:58:52.791Z **F088** [pass] step log self test selftest-step-1794869932791
+- 2026-11-16T22:59:24.922Z **F088** [pass] step log self test selftest-step-1794869964922
+- 2026-11-16T22:59:40.823Z **F088** [pass] step log self test selftest-step-1794869980823
+- 2026-11-16T23:02:21.751Z **F088** [pass] step log self test selftest-step-1794870141751
+- 2026-11-16T23:02:38.923Z **F088** [pass] step log self test selftest-step-1794870158923
+- 2026-11-16T23:10:33.920Z **CLI** [done] ultron --version exited 0
+- 2026-11-16T23:10:34.307Z **CLI** [done] ultron features exited 0
+- 2026-11-16T23:14:36.041Z **CLI** [done] ultron --version exited 0
+- 2026-11-16T23:14:36.914Z **CLI** [done] ultron --version exited 0
+- 2026-11-16T23:14:37.625Z **CLI** [done] ultron features exited 0
+- 2026-11-16T23:20:15.493Z **F088** [pass] step log self test selftest-step-1794871215493
+- 2026-11-16T23:20:23.681Z **F088** [pass] step log self test selftest-step-1794871223681
+- 2026-11-16T23:21:23.718Z **CLI** [done] ultron --version exited 0
+- 2026-11-16T23:21:23.800Z **CLI** [done] ultron features exited 0
+- 2026-11-17T00:22:18.408Z **F088** [pass] step log self test selftest-step-1794874938408
+- 2026-11-17T00:22:24.237Z **F088** [pass] step log self test selftest-step-1794874944237
+- 2026-11-17T00:24:26.871Z **F088** [pass] step log self test selftest-step-1794875066870
+- 2026-11-17T00:24:32.975Z **F088** [pass] step log self test selftest-step-1794875072975
+- 2026-11-17T00:48:39.695Z **CLI** [done] ultron --help exited 0
+- 2026-11-17T00:52:09.678Z **F088** [pass] step log self test selftest-step-1794876729677
+- 2026-11-17T00:52:15.270Z **F088** [pass] step log self test selftest-step-1794876735270
+- 2026-11-17T01:06:31.845Z **F088** [pass] step log self test selftest-step-1794877591845
+- 2026-11-17T01:06:37.591Z **F088** [pass] step log self test selftest-step-1794877597591
+- 2026-11-17T01:17:31.534Z **F088** [pass] step log self test selftest-step-1794878251534
+- 2026-11-17T01:17:37.143Z **F088** [pass] step log self test selftest-step-1794878257143
+- 2026-11-17T06:58:27.108Z **F088** [pass] step log self test selftest-step-1794898707108
+- 2026-11-17T06:58:33.017Z **F088** [pass] step log self test selftest-step-1794898713017
+- 2026-11-17T07:02:24.257Z **F088** [pass] step log self test selftest-step-1794898944257
+- 2026-11-17T07:02:30.676Z **F088** [pass] step log self test selftest-step-1794898950676
+- 2026-11-17T07:06:15.995Z **F088** [pass] step log self test selftest-step-1794899175995
+- 2026-11-17T07:06:21.317Z **F088** [pass] step log self test selftest-step-1794899181317
+- 2026-11-17T07:07:52.503Z **F088** [pass] step log self test selftest-step-1794899272503
+- 2026-11-17T07:07:58.591Z **F088** [pass] step log self test selftest-step-1794899278591
+- 2026-11-17T07:16:44.284Z **F088** [pass] step log self test selftest-step-1794899804284
+- 2026-11-17T07:16:50.842Z **F088** [pass] step log self test selftest-step-1794899810842
+- 2026-11-17T07:18:47.292Z **F088** [pass] step log self test selftest-step-1794899927291
+- 2026-11-17T07:18:53.041Z **F088** [pass] step log self test selftest-step-1794899933041
+- 2026-11-17T07:21:30.433Z **F088** [pass] step log self test selftest-step-1794900090433
+- 2026-11-17T07:21:36.663Z **F088** [pass] step log self test selftest-step-1794900096663
+- 2026-11-17T07:26:06.629Z **F088** [pass] step log self test selftest-step-1794900366629
+- 2026-11-17T07:26:12.067Z **F088** [pass] step log self test selftest-step-1794900372067
+- 2026-11-17T07:29:51.837Z **F088** [pass] step log self test selftest-step-1794900591837
+- 2026-11-17T07:30:00.143Z **F088** [pass] step log self test selftest-step-1794900600143
+- 2026-11-17T10:43:19.513Z **F088** [pass] step log self test selftest-step-1794912199513
+- 2026-11-17T10:43:25.291Z **F088** [pass] step log self test selftest-step-1794912205291
+- 2026-11-17T10:45:08.432Z **F088** [pass] step log self test selftest-step-1794912308432
+- 2026-11-17T10:45:13.919Z **F088** [pass] step log self test selftest-step-1794912313919
+- 2026-11-17T10:47:57.559Z **CLI** [done] ultron help exited 0
+- 2026-11-17T10:48:24.760Z **CLI** [done] ultron version exited 0
+- 2026-11-17T10:48:24.913Z **CLI** [done] ultron features exited 0
+- 2026-11-17T10:48:25.060Z **CLI** [done] ultron capabilities exited 0
+- 2026-11-17T10:48:25.198Z **CLI** [done] ultron doctor exited 0
+- 2026-11-17T10:48:25.327Z **CLI** [done] ultron sessions exited 0
+- 2026-11-17T10:48:25.460Z **CLI** [done] ultron providers exited 0
+- 2026-11-17T10:48:25.598Z **CLI** [done] ultron keys exited 0
+- 2026-11-17T10:48:25.755Z **CLI** [done] ultron usage exited 0
+- 2026-11-17T10:48:25.885Z **CLI** [done] ultron cache exited 0
+- 2026-11-17T10:48:26.078Z **CLI** [done] ultron models exited 0
+- 2026-11-17T10:48:26.248Z **CLI** [done] ultron config exited 0
+- 2026-11-17T10:50:47.289Z **F088** [pass] step log self test selftest-step-1794912647289
+- 2026-11-17T10:50:52.631Z **F088** [pass] step log self test selftest-step-1794912652631
+- 2026-11-17T10:51:16.429Z **CLI** [done] ultron skills exited 0
+- 2026-11-17T10:51:16.503Z **CLI** [done] ultron agents exited 0
+- 2026-11-17T10:51:16.576Z **CLI** [done] ultron mcp exited 0
+- 2026-11-17T10:51:16.650Z **CLI** [failed] ultron worktrees exited 1
+- 2026-11-17T10:51:16.724Z **CLI** [done] ultron projects exited 0
+- 2026-11-17T10:51:16.795Z **CLI** [done] ultron agents --json exited 0
+- 2026-11-17T10:51:32.507Z **F088** [pass] step log self test selftest-step-1794912692506
+- 2026-11-17T10:51:41.418Z **F088** [pass] step log self test selftest-step-1794912701418
+- 2026-11-17T10:52:42.835Z **F088** [pass] step log self test selftest-step-1794912762835
+- 2026-11-17T10:52:48.500Z **F088** [pass] step log self test selftest-step-1794912768500
+- 2026-11-17T10:53:21.912Z **F088** [pass] step log self test selftest-step-1794912801912
+- 2026-11-17T10:53:32.395Z **F088** [pass] step log self test selftest-step-1794912812394
+- 2026-11-17T10:54:17.889Z **F088** [pass] step log self test selftest-step-1794912857889
+- 2026-11-17T10:56:06.279Z **CLI** [done] ultron skills exited 0
+- 2026-11-17T10:56:06.583Z **CLI** [done] ultron agents exited 0
+- 2026-11-17T10:56:06.711Z **CLI** [done] ultron mcp exited 0
+- 2026-11-17T10:56:06.840Z **CLI** [failed] ultron worktrees exited 1
+- 2026-11-17T10:56:06.966Z **CLI** [done] ultron projects exited 0
+- 2026-11-17T10:56:10.923Z **CLI** [done] ultron agents --json exited 0
+- 2026-11-17T10:56:11.764Z **F088** [pass] step log self test selftest-step-1794912971764
+- 2026-11-17T10:56:19.046Z **CLI** [done] ultron skills --json exited 0
+- 2026-11-17T10:56:19.138Z **CLI** [done] ultron mcp --json exited 0
+- 2026-11-17T10:56:19.284Z **CLI** [done] ultron projects --json exited 0
+- 2026-11-17T10:56:19.391Z **CLI** [failed] ultron worktrees --json exited 1
+- 2026-11-17T10:56:21.763Z **F088** [pass] step log self test selftest-step-1794912981763
+- 2026-11-17T10:56:31.520Z **F088** [pass] step log self test selftest-step-1794912991520
+- 2026-11-17T10:56:40.877Z **F088** [pass] step log self test selftest-step-1794913000877
+- 2026-11-17T10:57:36.693Z **F088** [pass] step log self test selftest-step-1794913056693
+- 2026-11-17T10:57:42.995Z **F088** [pass] step log self test selftest-step-1794913062995
+- 2026-11-17T10:57:58.640Z **CLI** [done] ultron agents --json exited 0
+- 2026-11-17T10:57:58.720Z **CLI** [done] ultron skills --json exited 0
+- 2026-11-17T10:57:58.806Z **CLI** [done] ultron mcp --json exited 0
+- 2026-11-17T10:57:58.895Z **CLI** [failed] ultron worktrees --json exited 1
+- 2026-11-17T10:57:58.981Z **CLI** [done] ultron projects --json exited 0
+- 2026-11-17T10:58:05.466Z **CLI** [done] ultron agents --json exited 0
+- 2026-11-17T10:59:37.809Z **CLI** [done] ultron agents --json exited 0
+- 2026-11-17T10:59:37.926Z **CLI** [done] ultron skills --json exited 0
+- 2026-11-17T10:59:38.012Z **CLI** [done] ultron mcp --json exited 0
+- 2026-11-17T10:59:38.637Z **CLI** [failed] ultron worktrees --json exited 1
+- 2026-11-17T10:59:38.764Z **CLI** [done] ultron projects --json exited 0
+- 2026-11-17T10:59:50.623Z **F088** [pass] step log self test selftest-step-1794913190623
+- 2026-11-17T10:59:56.228Z **F088** [pass] step log self test selftest-step-1794913196228
+- 2026-11-17T11:04:09.535Z **F088** [pass] step log self test selftest-step-1794913449535
+- 2026-11-17T11:04:14.852Z **F088** [pass] step log self test selftest-step-1794913454852
+- 2026-11-17T11:04:47.483Z **F088** [pass] step log self test selftest-step-1794913487483
+- 2026-11-17T11:04:53.125Z **F088** [pass] step log self test selftest-step-1794913493125
+- 2026-11-17T11:09:51.947Z **F088** [pass] step log self test selftest-step-1794913791947
+- 2026-11-17T11:09:57.740Z **F088** [pass] step log self test selftest-step-1794913797740
+- 2026-11-19T13:15:38.109Z **CLI** [done] ultron features exited 0
+- 2026-11-19T13:15:38.204Z **CLI** [done] ultron capabilities exited 0
+- 2026-11-19T13:16:40.214Z **F088** [pass] step log self test selftest-step-1795094200214
+- 2026-11-19T13:16:48.458Z **F088** [pass] step log self test selftest-step-1795094208458
+- 2026-11-19T13:24:45.224Z **F088** [pass] step log self test selftest-step-1795094685224
+- 2026-11-19T13:24:51.841Z **F088** [pass] step log self test selftest-step-1795094691841
+- 2026-11-19T13:26:44.680Z **F088** [pass] step log self test selftest-step-1795094804680
+- 2026-11-19T13:26:50.287Z **F088** [pass] step log self test selftest-step-1795094810287
+- 2026-11-19T13:28:10.223Z **F088** [pass] step log self test selftest-step-1795094890223
+- 2026-11-19T13:28:34.064Z **F088** [pass] step log self test selftest-step-1795094914064
+- 2026-11-19T13:28:51.392Z **F088** [pass] step log self test selftest-step-1795094931391
+- 2026-11-19T13:29:08.517Z **F088** [pass] step log self test selftest-step-1795094948517
+- 2026-11-19T13:29:14.229Z **F088** [pass] step log self test selftest-step-1795094954229
+- 2026-11-19T13:33:15.532Z **F088** [pass] step log self test selftest-step-1795095195532
+- 2026-11-19T13:33:21.045Z **F088** [pass] step log self test selftest-step-1795095201045
+- 2026-11-19T13:34:16.986Z **F088** [pass] step log self test selftest-step-1795095256986
+- 2026-11-19T13:34:22.794Z **F088** [pass] step log self test selftest-step-1795095262794
+- 2026-11-19T13:40:02.271Z **F088** [pass] step log self test selftest-step-1795095602271
+- 2026-11-19T13:40:07.797Z **F088** [pass] step log self test selftest-step-1795095607797
+- 2026-11-19T13:54:03.265Z **F088** [pass] step log self test selftest-step-1795096443265
+- 2026-11-19T13:54:09.680Z **F088** [pass] step log self test selftest-step-1795096449680
+- 2026-11-19T14:29:41.697Z **F088** [pass] step log self test selftest-step-1795098581697
+- 2026-11-19T14:29:47.246Z **F088** [pass] step log self test selftest-step-1795098587246
+- 2026-11-19T14:31:27.687Z **F088** [pass] step log self test selftest-step-1795098687687
+- 2026-11-19T14:31:33.540Z **F088** [pass] step log self test selftest-step-1795098693539
+- 2026-11-19T14:47:43.904Z **F088** [pass] step log self test selftest-step-1795099663904
+- 2026-11-19T14:47:46.603Z **F088** [pass] step log self test selftest-step-1795099666603
+- 2026-11-19T14:48:00.664Z **F088** [pass] step log self test selftest-step-1795099680664
+- 2026-11-19T14:48:03.051Z **F088** [pass] step log self test selftest-step-1795099683051
+- 2026-11-19T15:16:31.377Z **F088** [pass] step log self test selftest-step-1795101391377
+- 2026-11-19T15:16:33.971Z **F088** [pass] step log self test selftest-step-1795101393971
+- 2026-11-19T15:16:50.974Z **F088** [pass] step log self test selftest-step-1795101410974
+- 2026-11-19T15:16:53.340Z **F088** [pass] step log self test selftest-step-1795101413340
+- 2026-11-19T16:22:11.863Z **F088** [pass] step log self test selftest-step-1795105331863
+- 2026-11-19T16:22:17.844Z **F088** [pass] step log self test selftest-step-1795105337844
+- 2026-11-19T16:46:02.169Z **F088** [pass] step log self test selftest-step-1795106762168
+- 2026-11-19T16:46:08.191Z **F088** [pass] step log self test selftest-step-1795106768191
+- 2026-11-19T16:52:50.437Z **F088** [pass] step log self test selftest-step-1795107170437
+- 2026-11-19T16:52:56.256Z **F088** [pass] step log self test selftest-step-1795107176256
+- 2026-11-19T17:18:39.654Z **F088** [pass] step log self test selftest-step-1795108719654
+- 2026-11-19T17:18:45.362Z **F088** [pass] step log self test selftest-step-1795108725362
+- 2026-11-19T17:58:29.219Z **F088** [pass] step log self test selftest-step-1795111109219
+- 2026-11-19T17:58:35.332Z **F088** [pass] step log self test selftest-step-1795111115332
+- 2026-11-20T01:31:03.369Z **F088** [pass] step log self test selftest-step-1795138263369
+- 2026-11-20T01:31:09.358Z **F088** [pass] step log self test selftest-step-1795138269358
+- 2026-11-20T01:34:21.211Z **F088** [pass] step log self test selftest-step-1795138461211
+- 2026-11-20T01:34:26.879Z **F088** [pass] step log self test selftest-step-1795138466879
+- 2026-11-20T01:48:56.475Z **CLI** [done] ultron sessions --help exited 0
+- 2026-11-20T01:48:56.794Z **CLI** [done] ultron -p hello from options --offline --session-id cli-manual --title Manual option test --verbose exited 0
+- 2026-11-20T01:49:02.337Z **CLI** [done] ultron sessions show cli-manual exited 0
+- 2026-11-20T01:49:02.607Z **CLI** [done] ultron sessions --limit 1 exited 0
+- 2026-11-20T01:49:02.685Z **CLI** [done] ultron -c -p second turn --offline --json exited 0
+- 2026-11-20T01:49:02.758Z **CLI** [done] ultron sessions remove cli-manual exited 0
+- 2026-11-20T01:49:02.834Z **CLI** [done] ultron help export exited 0
+- 2026-11-20T01:49:09.263Z **CLI** [done] ultron -p file run --offline --file /tmp/opencode/attach.txt --add-dir /tmp/opencode --allowed-tools read,grep --system-prompt Custom system --session-id cli-fork --verbose exited 0
+- 2026-11-20T01:49:09.345Z **CLI** [done] ultron --resume cli-fork --fork-session -p fork run --offline --json exited 0
+- 2026-11-20T01:49:09.421Z **CLI** [done] ultron -p nothing saved --offline --no-session-persistence --verbose exited 0
+- 2026-11-20T01:49:09.503Z **CLI** [done] ultron sessions exited 0
+- 2026-11-20T01:51:03.930Z **F088** [pass] step log self test selftest-step-1795139463930
+- 2026-11-20T01:51:09.468Z **F088** [pass] step log self test selftest-step-1795139469468
+- 2026-11-20T01:52:24.779Z **CLI** [done] ultron --offline --session-id cli-noprompt say hi from positional --verbose exited 0
+- 2026-11-20T01:52:25.132Z **CLI** [done] ultron sessions exited 0
+- 2026-11-20T01:52:25.228Z **CLI** [done] ultron --offline tell me a short thing --no-session-persistence exited 0
+- 2026-11-20T01:52:48.960Z **F088** [pass] step log self test selftest-step-1795139568959
+- 2026-11-20T01:52:55.200Z **F088** [pass] step log self test selftest-step-1795139575200
+- 2026-11-20T01:53:30.397Z **CLI** [done] ultron --help exited 0
+- 2026-11-20T01:53:37.252Z **CLI** [done] ultron test --feature F034 exited 0
+- 2026-11-20T01:53:51.333Z **F088** [pass] step log self test selftest-step-1795139631333
+- 2026-11-20T01:53:57.681Z **F088** [pass] step log self test selftest-step-1795139637681
+- 2026-11-20T02:09:06.327Z **F088** [pass] step log self test selftest-step-1795140546327
+- 2026-11-20T02:09:12.305Z **F088** [pass] step log self test selftest-step-1795140552305
+- 2026-11-20T02:23:39.495Z **F088** [pass] step log self test selftest-step-1795141419495
+- 2026-11-20T02:23:46.008Z **F088** [pass] step log self test selftest-step-1795141426008
+- 2026-11-20T02:47:46.041Z **F088** [pass] step log self test selftest-step-1795142866041
+- 2026-11-20T02:47:52.793Z **F088** [pass] step log self test selftest-step-1795142872793
+- 2026-11-20T02:53:26.606Z **F088** [pass] step log self test selftest-step-1795143206606
+- 2026-11-20T02:53:33.316Z **F088** [pass] step log self test selftest-step-1795143213316
+- 2026-11-20T02:55:31.424Z **F088** [pass] step log self test selftest-step-1795143331424
+- 2026-11-20T02:55:38.054Z **F088** [pass] step log self test selftest-step-1795143338054
+- 2026-11-20T02:55:39.168Z **CLI** [done] ultron test exited 0
+- 2026-11-20T02:56:24.376Z **F088** [pass] step log self test selftest-step-1795143384376
+- 2026-11-20T02:57:05.443Z **F088** [pass] step log self test selftest-step-1795143425443
+- 2026-11-20T02:57:12.148Z **F088** [pass] step log self test selftest-step-1795143432148
+- 2026-11-20T03:02:48.592Z **F088** [pass] step log self test selftest-step-1795143768592
+- 2026-11-20T03:02:54.528Z **F088** [pass] step log self test selftest-step-1795143774528
+- 2026-11-20T03:06:09.461Z **F088** [pass] step log self test selftest-step-1795143969461
+- 2026-11-20T03:06:15.820Z **F088** [pass] step log self test selftest-step-1795143975820
+- 2026-11-20T03:26:17.470Z **F088** [pass] step log self test selftest-step-1795145177470
+- 2026-11-20T03:26:23.837Z **F088** [pass] step log self test selftest-step-1795145183837
+- 2026-11-20T03:32:24.703Z **F088** [pass] step log self test selftest-step-1795145544703
+- 2026-11-20T03:32:31.299Z **F088** [pass] step log self test selftest-step-1795145551299
+- 2026-11-20T03:34:39.242Z **F088** [pass] step log self test selftest-step-1795145679242
+- 2026-11-20T03:34:45.146Z **F088** [pass] step log self test selftest-step-1795145685146
+- 2026-11-20T03:34:46.119Z **CLI** [done] ultron test exited 0
+- 2026-11-20T04:28:12.884Z **F088** [pass] step log self test selftest-step-1795148892884
+- 2026-11-20T04:28:18.844Z **F088** [pass] step log self test selftest-step-1795148898844
+- 2026-11-20T06:38:49.796Z **CLI** [done] ultron language exited 0
+- 2026-11-20T06:38:50.146Z **CLI** [done] ultron help language exited 0
+- 2026-11-20T07:18:38.384Z **CLI** [done] ultron --lang ar --help exited 0
+- 2026-11-20T07:27:52.900Z **F088** [pass] step log self test selftest-step-1795159672900
+- 2026-11-20T07:27:58.848Z **F088** [pass] step log self test selftest-step-1795159678848
+- 2026-11-20T07:31:37.967Z **F088** [pass] step log self test selftest-step-1795159897967
+- 2026-11-20T07:31:43.854Z **F088** [pass] step log self test selftest-step-1795159903854
+- 2026-11-20T07:40:01.279Z **CLI** [done] ultron skills presets exited 0
+- 2026-11-20T07:40:01.578Z **CLI** [done] ultron plugins presets exited 0
+- 2026-11-20T07:40:01.666Z **CLI** [done] ultron plugins list exited 0
+- 2026-11-20T07:40:01.758Z **CLI** [done] ultron skills exited 0
+- 2026-11-20T07:40:09.406Z **CLI** [done] ultron plugins import /tmp/opencode/pkg exited 0
+- 2026-11-20T07:40:09.493Z **CLI** [done] ultron plugins exited 0
+- 2026-11-20T07:40:09.576Z **CLI** [done] ultron skills exited 0
+- 2026-11-20T07:40:10.921Z **CLI** [done] ultron plugins install superpowers exited 0
+- 2026-11-20T07:40:12.161Z **CLI** [done] ultron plugins install https://github.com/obra/superpowers.git exited 0
+- 2026-11-20T07:40:28.829Z **CLI** [done] ultron plugins install agent-skills exited 0
+- 2026-11-20T07:40:28.959Z **CLI** [done] ultron plugins exited 0
+- 2026-11-20T07:40:29.056Z **CLI** [done] ultron skills exited 0
+- 2026-11-20T07:40:29.151Z **CLI** [done] ultron skills exited 0
+- 2026-11-20T07:42:21.951Z **F088** [pass] step log self test selftest-step-1795160541951
+- 2026-11-20T07:42:27.838Z **F088** [pass] step log self test selftest-step-1795160547838
+- 2026-11-20T07:51:52.932Z **F088** [pass] step log self test selftest-step-1795161112932
+- 2026-11-20T07:51:58.937Z **F088** [pass] step log self test selftest-step-1795161118937
+- 2026-11-20T08:08:47.797Z **F088** [pass] step log self test selftest-step-1795162127797
+- 2026-11-20T08:08:53.678Z **F088** [pass] step log self test selftest-step-1795162133678
+- 2026-11-20T08:10:53.045Z **CLI** [done] ultron plugins marketplace exited 0
+- 2026-11-20T08:10:57.684Z **CLI** [done] ultron plugins browse claude-plugins-community superpowers exited 0
+- 2026-11-20T08:11:02.476Z **CLI** [done] ultron plugins browse superpowers-marketplace exited 0
+- 2026-11-20T08:11:08.080Z **CLI** [done] ultron plugins install elements-of-style@superpowers-marketplace exited 0
+- 2026-11-20T08:11:08.182Z **CLI** [done] ultron plugins list exited 0
+- 2026-11-20T08:11:14.149Z **CLI** [done] ultron skills install elements-of-style@superpowers-marketplace exited 0
+- 2026-11-20T08:11:14.266Z **CLI** [done] ultron skills list exited 0
+- 2026-11-20T08:15:18.199Z **F088** [pass] step log self test selftest-step-1795162518199
+- 2026-11-20T08:15:24.135Z **F088** [pass] step log self test selftest-step-1795162524134
+- 2026-11-20T08:28:20.228Z **F088** [pass] step log self test selftest-step-1795163300228
+- 2026-11-20T08:28:26.230Z **F088** [pass] step log self test selftest-step-1795163306230
+- 2026-11-20T08:47:24.504Z **F088** [pass] step log self test selftest-step-1795164444504
+- 2026-11-20T08:47:30.563Z **F088** [pass] step log self test selftest-step-1795164450563
+- 2026-11-20T08:56:26.268Z **F088** [pass] step log self test selftest-step-1795164986268
+- 2026-11-20T08:56:32.389Z **F088** [pass] step log self test selftest-step-1795164992389
+- 2026-11-20T08:58:09.762Z **F088** [pass] step log self test selftest-step-1795165089762
+- 2026-11-20T08:58:16.057Z **F088** [pass] step log self test selftest-step-1795165096057
+- 2026-11-20T09:00:07.916Z **F088** [pass] step log self test selftest-step-1795165207915
+- 2026-11-20T09:00:13.938Z **F088** [pass] step log self test selftest-step-1795165213938
+- 2026-11-20T09:05:01.399Z **F088** [pass] step log self test selftest-step-1795165501399
+- 2026-11-20T09:05:07.390Z **F088** [pass] step log self test selftest-step-1795165507390
+- 2026-11-20T09:06:34.194Z **F088** [pass] step log self test selftest-step-1795165594194
+- 2026-11-20T09:06:40.189Z **F088** [pass] step log self test selftest-step-1795165600189
+- 2026-11-20T09:12:53.514Z **F088** [pass] step log self test selftest-step-1795165973514
+- 2026-11-20T09:12:59.524Z **F088** [pass] step log self test selftest-step-1795165979524
+- 2026-11-20T09:17:36.449Z **F088** [pass] step log self test selftest-step-1795166256448
+- 2026-11-20T09:17:42.286Z **F088** [pass] step log self test selftest-step-1795166262286
+- 2026-11-20T09:17:44.234Z **CLI** [failed] ultron test exited 1
+- 2026-11-20T09:18:04.068Z **F088** [pass] step log self test selftest-step-1795166284068
+- 2026-11-20T09:18:10.192Z **F088** [pass] step log self test selftest-step-1795166290191
+- 2026-11-20T09:18:11.951Z **CLI** [done] ultron test exited 0
+- 2026-11-20T09:18:32.614Z **F088** [pass] step log self test selftest-step-1795166312614
+- 2026-11-20T09:18:38.642Z **F088** [pass] step log self test selftest-step-1795166318642
+- 2026-11-20T09:18:40.426Z **CLI** [done] ultron test exited 0
+- 2026-11-20T09:20:50.889Z **F088** [pass] step log self test selftest-step-1795166450889
+- 2026-11-20T09:20:56.868Z **F088** [pass] step log self test selftest-step-1795166456868
+- 2026-11-20T09:22:59.444Z **F088** [pass] step log self test selftest-step-1795166579444
+- 2026-11-20T09:23:05.618Z **F088** [pass] step log self test selftest-step-1795166585618
+- 2026-11-20T09:28:02.865Z **F088** [pass] step log self test selftest-step-1795166882865
+- 2026-11-20T09:28:09.200Z **F088** [pass] step log self test selftest-step-1795166889200
+- 2026-11-20T09:29:36.079Z **F088** [pass] step log self test selftest-step-1795166976079
+- 2026-11-20T09:29:42.012Z **F088** [pass] step log self test selftest-step-1795166982012
+- 2026-11-20T09:29:54.295Z **F088** [pass] step log self test selftest-step-1795166994295
+- 2026-11-20T09:30:00.368Z **F088** [pass] step log self test selftest-step-1795167000368
+- 2026-11-20T09:30:02.145Z **CLI** [done] ultron test exited 0
+- 2026-11-20T09:45:38.209Z **F088** [pass] step log self test selftest-step-1795167938209
+- 2026-11-20T09:45:44.188Z **F088** [pass] step log self test selftest-step-1795167944188
+- 2026-11-20T09:54:54.824Z **F088** [pass] step log self test selftest-step-1795168494824
+- 2026-11-20T09:55:00.798Z **F088** [pass] step log self test selftest-step-1795168500798
+- 2026-11-20T09:59:25.631Z **F088** [pass] step log self test selftest-step-1795168765631
+- 2026-11-20T09:59:31.512Z **F088** [pass] step log self test selftest-step-1795168771512
+- 2026-11-20T10:07:49.644Z **F088** [pass] step log self test selftest-step-1795169269644
+- 2026-11-20T10:07:55.632Z **F088** [pass] step log self test selftest-step-1795169275632
+- 2026-11-20T10:10:19.764Z **F088** [pass] step log self test selftest-step-1795169419764
+- 2026-11-20T10:10:25.746Z **F088** [pass] step log self test selftest-step-1795169425746
+- 2026-11-20T10:19:18.519Z **F088** [pass] step log self test selftest-step-1795169958519
+- 2026-11-20T10:19:24.539Z **F088** [pass] step log self test selftest-step-1795169964539
+- 2026-11-20T10:24:17.039Z **F088** [pass] step log self test selftest-step-1795170257039
+- 2026-11-20T10:24:22.998Z **F088** [pass] step log self test selftest-step-1795170262998
+- 2026-11-20T10:27:17.087Z **F088** [pass] step log self test selftest-step-1795170437086
+- 2026-11-20T10:27:23.084Z **F088** [pass] step log self test selftest-step-1795170443084
+- 2026-11-20T10:29:47.236Z **F088** [pass] step log self test selftest-step-1795170587236
+- 2026-11-20T10:29:53.875Z **F088** [pass] step log self test selftest-step-1795170593875
+- 2026-11-20T10:42:46.202Z **F088** [pass] step log self test selftest-step-1795171366202
+- 2026-11-20T10:42:52.087Z **F088** [pass] step log self test selftest-step-1795171372087
+- 2026-11-20T14:14:32.881Z **F088** [pass] step log self test selftest-step-1795184072881
+- 2026-11-20T14:14:38.875Z **F088** [pass] step log self test selftest-step-1795184078875
+- 2026-11-20T14:16:24.056Z **F088** [pass] step log self test selftest-step-1795184184056
+- 2026-11-20T14:16:30.061Z **F088** [pass] step log self test selftest-step-1795184190061
+- 2026-11-20T14:53:12.853Z **F088** [pass] step log self test selftest-step-1795186392853
+- 2026-11-20T14:53:18.852Z **F088** [pass] step log self test selftest-step-1795186398852
+- 2026-11-20T15:14:48.911Z **F088** [pass] step log self test selftest-step-1795187688911
+- 2026-11-20T15:14:54.936Z **F088** [pass] step log self test selftest-step-1795187694936
+- 2026-11-20T15:16:23.473Z **F088** [pass] step log self test selftest-step-1795187783473
+- 2026-11-20T15:16:29.692Z **F088** [pass] step log self test selftest-step-1795187789692
+- 2026-11-20T15:17:54.080Z **F088** [pass] step log self test selftest-step-1795187874080
+- 2026-11-20T15:18:00.161Z **F088** [pass] step log self test selftest-step-1795187880161
+- 2026-11-20T15:19:33.060Z **CLI** [done] ultron features exited 0
+- 2026-11-20T15:19:39.480Z **F088** [pass] step log self test selftest-step-1795187979480
+- 2026-11-20T15:19:45.303Z **F088** [pass] step log self test selftest-step-1795187985303
+- 2026-11-20T15:33:40.046Z **F088** [pass] step log self test selftest-step-1795188820045
+- 2026-11-20T15:33:46.834Z **F088** [pass] step log self test selftest-step-1795188826834
+- 2026-11-20T15:34:31.182Z **F088** [pass] step log self test selftest-step-1795188871181
+- 2026-11-20T15:34:37.754Z **F088** [pass] step log self test selftest-step-1795188877754
+- 2026-11-20T15:41:27.211Z **F088** [pass] step log self test selftest-step-1795189287211
+- 2026-11-20T15:41:33.395Z **F088** [pass] step log self test selftest-step-1795189293395
+- 2026-11-20T15:51:10.820Z **F088** [pass] step log self test selftest-step-1795189870820
+- 2026-11-20T15:51:16.835Z **F088** [pass] step log self test selftest-step-1795189876835
+- 2026-11-20T15:51:51.827Z **F088** [pass] step log self test selftest-step-1795189911827
+- 2026-11-20T15:51:57.797Z **F088** [pass] step log self test selftest-step-1795189917797
+- 2026-11-20T15:52:11.506Z **F088** [pass] step log self test selftest-step-1795189931506
+- 2026-11-20T15:52:17.418Z **F088** [pass] step log self test selftest-step-1795189937418
+- 2026-11-20T15:57:39.728Z **F088** [pass] step log self test selftest-step-1795190259728
+- 2026-11-20T15:57:42.573Z **CLI** [done] ultron (interactive) exited 0
+- 2026-11-20T15:57:46.283Z **F088** [pass] step log self test selftest-step-1795190266283
+- 2026-11-20T15:57:57.206Z **F088** [pass] step log self test selftest-step-1795190277206
+- 2026-11-20T15:58:04.245Z **F088** [pass] step log self test selftest-step-1795190284245
+- 2026-11-20T15:58:54.059Z **CLI** [done] ultron language ar exited 0
+- 2026-11-20T15:59:02.051Z **CLI** [done] ultron -p hello cli session --offline --no-session-persistence exited 0
+- 2026-11-20T15:59:02.143Z **CLI** [done] ultron -p persisted cli chat --offline --title cli chat exited 0
+- 2026-11-20T15:59:23.788Z **F088** [pass] step log self test selftest-step-1795190363788
+- 2026-11-20T15:59:29.806Z **F088** [pass] step log self test selftest-step-1795190369806
+- 2026-11-20T16:03:14.687Z **F088** [pass] step log self test selftest-step-1795190594687
+- 2026-11-20T16:03:21.259Z **F088** [pass] step log self test selftest-step-1795190601259
+- 2026-11-20T16:03:29.433Z **CLI** [done] ultron language exited 0
+- 2026-11-20T16:03:29.528Z **CLI** [done] ultron language ar exited 0
+- 2026-11-20T16:03:29.628Z **CLI** [done] ultron /language exited 0
+- 2026-11-20T16:04:47.701Z **F088** [pass] step log self test selftest-step-1795190687701
+- 2026-11-20T16:04:53.705Z **F088** [pass] step log self test selftest-step-1795190693705
+- 2026-11-20T16:06:14.018Z **F088** [pass] step log self test selftest-step-1795190774018
+- 2026-11-20T16:06:21.683Z **F088** [pass] step log self test selftest-step-1795190781683
+- 2026-11-20T16:14:20.152Z **F088** [pass] step log self test selftest-step-1795191260152
+- 2026-11-20T16:14:26.494Z **F088** [pass] step log self test selftest-step-1795191266494
+- 2026-11-20T16:16:13.339Z **F088** [pass] step log self test selftest-step-1795191373339
+- 2026-11-20T16:16:20.375Z **F088** [pass] step log self test selftest-step-1795191380375
+- 2026-11-20T16:27:09.899Z **F088** [pass] step log self test selftest-step-1795192029899
+- 2026-11-20T16:27:16.027Z **F088** [pass] step log self test selftest-step-1795192036027
+- 2026-11-20T16:28:35.967Z **F088** [pass] step log self test selftest-step-1795192115967
+- 2026-11-20T16:28:42.575Z **F088** [pass] step log self test selftest-step-1795192122575
+- 2026-11-20T16:31:33.204Z **F088** [pass] step log self test selftest-step-1795192293203
+- 2026-11-20T16:31:39.235Z **F088** [pass] step log self test selftest-step-1795192299235
+- 2026-11-20T16:40:25.814Z **CLI** [done] ultron --help exited 0
+- 2026-11-20T16:49:29.597Z **F088** [pass] step log self test selftest-step-1795193369597
+- 2026-11-20T16:49:36.594Z **F088** [pass] step log self test selftest-step-1795193376594
+- 2026-11-20T16:52:14.346Z **F088** [pass] step log self test selftest-step-1795193534346
+- 2026-11-20T16:52:22.456Z **F088** [pass] step log self test selftest-step-1795193542456
+- 2026-11-20T17:04:18.456Z **F088** [pass] step log self test selftest-step-1795194258456
+- 2026-11-20T17:04:25.007Z **F088** [pass] step log self test selftest-step-1795194265007
+- 2026-11-20T17:13:29.357Z **F088** [pass] step log self test selftest-step-1795194809357
+- 2026-11-20T17:13:35.579Z **F088** [pass] step log self test selftest-step-1795194815579
+- 2026-11-20T17:20:05.692Z **F088** [pass] step log self test selftest-step-1795195205692
+- 2026-11-20T17:20:12.070Z **F088** [pass] step log self test selftest-step-1795195212070
+- 2026-11-20T17:33:04.566Z **F088** [pass] step log self test selftest-step-1795195984566
+- 2026-11-20T17:33:10.787Z **F088** [pass] step log self test selftest-step-1795195990787
+- 2026-11-20T22:42:25.083Z **F088** [pass] step log self test selftest-step-1795214545083
+- 2026-11-20T22:42:26.435Z **F088** [pass] step log self test selftest-step-1795214546435
+- 2026-11-20T22:42:31.116Z **F088** [pass] step log self test selftest-step-1795214551116
+- 2026-11-20T22:42:32.400Z **F088** [pass] step log self test selftest-step-1795214552400
+- 2026-11-20T22:47:14.012Z **F088** [pass] step log self test selftest-step-1795214834012
+- 2026-11-20T22:47:23.314Z **F088** [pass] step log self test selftest-step-1795214843314
+- 2026-11-20T22:49:10.703Z **F088** [pass] step log self test selftest-step-1795214950702
+- 2026-11-20T22:49:16.541Z **F088** [pass] step log self test selftest-step-1795214956541
+- 2026-11-20T22:49:41.239Z **F088** [pass] step log self test selftest-step-1795214981239
+- 2026-11-20T22:49:47.295Z **F088** [pass] step log self test selftest-step-1795214987295
+- 2026-11-20T22:49:58.758Z **F088** [pass] step log self test selftest-step-1795214998758
+- 2026-11-20T22:50:04.631Z **F088** [pass] step log self test selftest-step-1795215004631
+- 2026-11-20T22:52:47.129Z **F088** [pass] step log self test selftest-step-1795215167128
+- 2026-11-20T22:52:53.258Z **F088** [pass] step log self test selftest-step-1795215173257
+- 2026-11-20T22:53:04.496Z **F088** [pass] step log self test selftest-step-1795215184496
+- 2026-11-20T22:53:10.569Z **F088** [pass] step log self test selftest-step-1795215190569
+- 2026-11-20T22:58:29.013Z **F088** [pass] step log self test selftest-step-1795215509013
+- 2026-11-20T22:58:35.321Z **F088** [pass] step log self test selftest-step-1795215515321
+- 2026-11-20T23:00:01.127Z **F088** [pass] step log self test selftest-step-1795215601127
+- 2026-11-20T23:00:07.240Z **F088** [pass] step log self test selftest-step-1795215607240
+- 2026-11-20T23:01:34.398Z **F088** [pass] step log self test selftest-step-1795215694397
+- 2026-11-20T23:01:40.481Z **F088** [pass] step log self test selftest-step-1795215700481
+- 2026-11-20T23:04:16.293Z **F088** [pass] step log self test selftest-step-1795215856292
+- 2026-11-20T23:04:22.406Z **F088** [pass] step log self test selftest-step-1795215862406
+- 2026-11-20T23:05:57.519Z **F088** [pass] step log self test selftest-step-1795215957519
+- 2026-11-20T23:06:03.654Z **F088** [pass] step log self test selftest-step-1795215963654
+- 2026-11-20T23:07:33.892Z **F088** [pass] step log self test selftest-step-1795216053892
+- 2026-11-20T23:07:39.891Z **F088** [pass] step log self test selftest-step-1795216059891
+- 2026-11-20T23:08:43.733Z **F088** [pass] step log self test selftest-step-1795216123732
+- 2026-11-20T23:08:49.814Z **F088** [pass] step log self test selftest-step-1795216129814
+- 2026-11-20T23:13:25.813Z **F088** [pass] step log self test selftest-step-1795216405813
+- 2026-11-20T23:13:31.975Z **F088** [pass] step log self test selftest-step-1795216411975
+- 2026-11-20T23:14:28.893Z **F088** [pass] step log self test selftest-step-1795216468893
+- 2026-11-20T23:14:35.109Z **F088** [pass] step log self test selftest-step-1795216475109
+- 2026-11-20T23:16:02.263Z **F088** [pass] step log self test selftest-step-1795216562262
+- 2026-11-20T23:16:08.348Z **F088** [pass] step log self test selftest-step-1795216568348
+- 2026-11-20T23:17:52.044Z **F088** [pass] step log self test selftest-step-1795216672044
+- 2026-11-20T23:17:58.105Z **F088** [pass] step log self test selftest-step-1795216678105
+- 2026-11-20T23:20:47.555Z **F088** [pass] step log self test selftest-step-1795216847555
+- 2026-11-20T23:20:54.338Z **F088** [pass] step log self test selftest-step-1795216854338
+- 2026-11-20T23:25:50.934Z **F088** [pass] step log self test selftest-step-1795217150934
+- 2026-11-20T23:25:57.226Z **F088** [pass] step log self test selftest-step-1795217157226
+- 2026-11-20T23:42:02.031Z **F088** [pass] step log self test selftest-step-1795218122031
+- 2026-11-20T23:42:08.468Z **F088** [pass] step log self test selftest-step-1795218128468
+- 2026-11-20T23:43:56.668Z **F088** [pass] step log self test selftest-step-1795218236668
+- 2026-11-20T23:44:03.202Z **F088** [pass] step log self test selftest-step-1795218243202
+- 2026-11-20T23:55:55.012Z **F088** [pass] step log self test selftest-step-1795218955012
+- 2026-11-20T23:56:01.013Z **F088** [pass] step log self test selftest-step-1795218961013
+- 2026-11-20T23:56:36.833Z **F088** [pass] step log self test selftest-step-1795218996833
+- 2026-11-20T23:56:43.022Z **F088** [pass] step log self test selftest-step-1795219003022
+- 2026-11-20T23:57:37.197Z **F088** [pass] step log self test selftest-step-1795219057197
+- 2026-11-20T23:57:43.181Z **F088** [pass] step log self test selftest-step-1795219063181
+- 2026-11-21T00:27:07.588Z **F088** [pass] step log self test selftest-step-1795220827588
+- 2026-11-21T00:27:14.517Z **F088** [pass] step log self test selftest-step-1795220834517
+- 2026-11-21T00:29:26.013Z **F088** [pass] step log self test selftest-step-1795220966013
+- 2026-11-21T00:29:32.206Z **F088** [pass] step log self test selftest-step-1795220972206
+- 2026-11-21T00:33:15.155Z **F088** [pass] step log self test selftest-step-1795221195155
+- 2026-11-21T00:33:21.214Z **F088** [pass] step log self test selftest-step-1795221201214
+- 2026-11-21T00:33:56.609Z **F088** [pass] step log self test selftest-step-1795221236608
+- 2026-11-21T00:34:02.717Z **F088** [pass] step log self test selftest-step-1795221242717
+- 2026-11-21T00:40:23.498Z **F088** [pass] step log self test selftest-step-1795221623498
+- 2026-11-21T00:40:29.171Z **F088** [pass] step log self test selftest-step-1795221629171
+- 2026-11-21T00:41:23.116Z **F088** [pass] step log self test selftest-step-1795221683116
+- 2026-11-21T00:41:29.994Z **F088** [pass] step log self test selftest-step-1795221689994
+- 2026-11-21T00:53:29.526Z **F088** [pass] step log self test selftest-step-1795222409526
+- 2026-11-21T00:53:35.335Z **F088** [pass] step log self test selftest-step-1795222415335
+- 2026-11-21T01:01:02.441Z **F088** [pass] step log self test selftest-step-1795222862441
+- 2026-11-21T01:01:08.765Z **F088** [pass] step log self test selftest-step-1795222868765
+- 2026-11-21T01:01:56.741Z **F088** [pass] step log self test selftest-step-1795222916741
+- 2026-11-21T01:02:02.808Z **F088** [pass] step log self test selftest-step-1795222922808
+- 2026-11-24T17:39:03.591Z **F088** [pass] step log self test selftest-step-1795541943591
+- 2026-11-24T17:39:09.624Z **F088** [pass] step log self test selftest-step-1795541949624
+- 2026-11-24T17:55:59.806Z **F088** [pass] step log self test selftest-step-1795542959806
+- 2026-11-24T17:56:37.248Z **F088** [pass] step log self test selftest-step-1795542997248
+- 2026-11-24T17:57:12.118Z **F088** [pass] step log self test selftest-step-1795543032118
+- 2026-11-24T17:57:18.728Z **F088** [pass] step log self test selftest-step-1795543038728
+- 2026-11-24T17:57:35.258Z **F088** [pass] step log self test selftest-step-1795543055258
+- 2026-11-24T17:57:41.815Z **F088** [pass] step log self test selftest-step-1795543061815
+- 2026-11-28T23:19:52.531Z **F088** [pass] step log self test selftest-step-1795907992531
+- 2026-11-28T23:19:58.668Z **F088** [pass] step log self test selftest-step-1795907998668
+- 2026-11-28T23:48:04.032Z **F088** [pass] step log self test selftest-step-1795909684032
+- 2026-11-28T23:48:10.459Z **F088** [pass] step log self test selftest-step-1795909690459
+- 2026-11-28T23:48:22.153Z **F088** [pass] step log self test selftest-step-1795909702153
+- 2026-11-28T23:48:28.278Z **F088** [pass] step log self test selftest-step-1795909708278
+- 2026-11-28T23:49:26.372Z **F088** [pass] step log self test selftest-step-1795909766372
+- 2026-11-28T23:49:32.579Z **F088** [pass] step log self test selftest-step-1795909772579
+- 2026-11-28T23:52:32.130Z **F088** [pass] step log self test selftest-step-1795909952130
+- 2026-11-28T23:52:38.365Z **F088** [pass] step log self test selftest-step-1795909958365
+- 2026-11-29T00:14:48.799Z **F088** [pass] step log self test selftest-step-1795911288798
+- 2026-11-29T00:14:55.071Z **F088** [pass] step log self test selftest-step-1795911295071
+- 2026-11-29T00:16:08.911Z **F088** [pass] step log self test selftest-step-1795911368911
+- 2026-11-29T00:16:15.213Z **F088** [pass] step log self test selftest-step-1795911375213
+- 2026-11-29T00:18:00.407Z **F088** [pass] step log self test selftest-step-1795911480407
+- 2026-11-29T00:18:06.702Z **F088** [pass] step log self test selftest-step-1795911486702
+- 2026-11-29T00:18:56.194Z **F088** [pass] step log self test selftest-step-1795911536194
+- 2026-11-29T00:19:02.399Z **F088** [pass] step log self test selftest-step-1795911542399
+- 2026-11-29T00:20:26.445Z **F088** [pass] step log self test selftest-step-1795911626445
+- 2026-11-29T00:20:32.565Z **F088** [pass] step log self test selftest-step-1795911632565
+- 2026-11-29T00:25:00.468Z **F088** [pass] step log self test selftest-step-1795911900468
+- 2026-11-29T00:25:06.656Z **F088** [pass] step log self test selftest-step-1795911906656
+- 2026-11-29T00:27:06.769Z **F088** [pass] step log self test selftest-step-1795912026769
+- 2026-11-29T00:27:13.095Z **F088** [pass] step log self test selftest-step-1795912033095
+- 2026-11-29T00:28:23.253Z **F088** [pass] step log self test selftest-step-1795912103253
+- 2026-11-29T00:28:29.596Z **F088** [pass] step log self test selftest-step-1795912109596
+- 2026-11-29T00:29:02.990Z **F088** [pass] step log self test selftest-step-1795912142990
+- 2026-11-29T00:29:09.359Z **F088** [pass] step log self test selftest-step-1795912149359
+- 2026-11-29T00:30:28.669Z **F088** [pass] step log self test selftest-step-1795912228669
+- 2026-11-29T00:30:34.953Z **F088** [pass] step log self test selftest-step-1795912234953
+- 2026-11-29T00:30:50.554Z **F088** [pass] step log self test selftest-step-1795912250554
+- 2026-11-29T00:30:56.913Z **F088** [pass] step log self test selftest-step-1795912256913
+- 2026-11-29T00:31:15.566Z **F088** [pass] step log self test selftest-step-1795912275566
+- 2026-11-29T00:31:21.956Z **F088** [pass] step log self test selftest-step-1795912281956
+- 2026-11-29T00:36:28.963Z **F088** [pass] step log self test selftest-step-1795912588963
+- 2026-11-29T00:36:35.444Z **F088** [pass] step log self test selftest-step-1795912595444
+- 2026-11-29T00:37:38.947Z **F088** [pass] step log self test selftest-step-1795912658947
+- 2026-11-29T00:37:45.263Z **F088** [pass] step log self test selftest-step-1795912665263
+- 2026-11-29T00:45:32.138Z **F088** [pass] step log self test selftest-step-1795913132138
+- 2026-11-29T00:45:38.382Z **F088** [pass] step log self test selftest-step-1795913138382
+- 2026-11-29T00:46:47.501Z **F088** [pass] step log self test selftest-step-1795913207501
+- 2026-11-29T00:46:53.961Z **F088** [pass] step log self test selftest-step-1795913213961
+- 2026-11-29T00:47:35.290Z **F088** [pass] step log self test selftest-step-1795913255290
+- 2026-11-29T00:47:41.771Z **F088** [pass] step log self test selftest-step-1795913261771
+- 2026-11-29T00:52:04.979Z **F088** [pass] step log self test selftest-step-1795913524979
+- 2026-11-29T00:52:12.204Z **F088** [pass] step log self test selftest-step-1795913532204
+- 2026-11-29T00:52:35.691Z **CLI** [done] ultron --version exited 0
+- 2026-11-29T00:52:36.113Z **CLI** [done] ultron features exited 0
+- 2026-11-29T00:52:36.211Z **CLI** [done] ultron doctor exited 0
+- 2026-11-29T00:56:05.253Z **F088** [pass] step log self test selftest-step-1795913765253
+- 2026-11-29T00:56:11.523Z **F088** [pass] step log self test selftest-step-1795913771523
+- 2026-11-29T01:02:40.327Z **F088** [pass] step log self test selftest-step-1795914160327
+- 2026-11-29T01:02:46.675Z **F088** [pass] step log self test selftest-step-1795914166675
+- 2026-11-29T01:11:49.023Z **F088** [pass] step log self test selftest-step-1795914709023
+- 2026-11-29T01:11:55.788Z **F088** [pass] step log self test selftest-step-1795914715788
+- 2026-11-29T01:12:34.210Z **F088** [pass] step log self test selftest-step-1795914754210
+- 2026-11-29T01:12:40.799Z **F088** [pass] step log self test selftest-step-1795914760799
+- 2026-11-29T01:20:53.453Z **F088** [pass] step log self test selftest-step-1795915253453
+- 2026-11-29T01:21:00.167Z **F088** [pass] step log self test selftest-step-1795915260167
+- 2026-11-29T01:53:55.288Z **F088** [pass] step log self test selftest-step-1795917235288
+- 2026-11-29T01:54:02.427Z **F088** [pass] step log self test selftest-step-1795917242427
+- 2026-11-29T01:56:04.300Z **F088** [pass] step log self test selftest-step-1795917364300
+- 2026-11-29T01:56:11.438Z **F088** [pass] step log self test selftest-step-1795917371438
+- 2026-11-29T01:58:54.327Z **F088** [pass] step log self test selftest-step-1795917534327
+- 2026-11-29T01:59:03.938Z **F088** [pass] step log self test selftest-step-1795917543938
+- 2026-11-29T02:08:33.690Z **F088** [pass] step log self test selftest-step-1795918113690
+- 2026-11-29T02:08:41.081Z **F088** [pass] step log self test selftest-step-1795918121081
+- 2026-11-29T02:10:45.354Z **F088** [pass] step log self test selftest-step-1795918245354
+- 2026-11-29T02:10:53.424Z **F088** [pass] step log self test selftest-step-1795918253424
+- 2026-11-29T02:11:10.128Z **F088** [pass] step log self test selftest-step-1795918270127
+- 2026-11-29T02:11:17.386Z **F088** [pass] step log self test selftest-step-1795918277386
+- 2026-11-29T02:11:31.767Z **F088** [pass] step log self test selftest-step-1795918291767
+- 2026-11-29T02:11:39.216Z **F088** [pass] step log self test selftest-step-1795918299216
+- 2026-11-29T02:11:53.657Z **F088** [pass] step log self test selftest-step-1795918313657
+- 2026-11-29T02:12:00.860Z **F088** [pass] step log self test selftest-step-1795918320860
+- 2026-11-29T02:12:15.651Z **F088** [pass] step log self test selftest-step-1795918335651
+- 2026-11-29T02:12:22.623Z **F088** [pass] step log self test selftest-step-1795918342623

@@ -1,0 +1,3 @@
+#!/bin/sh
+# AppImage entry point: run the bundled CLI with the caller's arguments.
+exec "$APPDIR/usr/bin/ultron" "$@"

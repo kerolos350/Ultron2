@@ -1,0 +1,179 @@
+name: Website
+
+# Builds and publishes the deployable "website version" of Ultron:
+#   - a tarball + zip of the shell and web/server.js (artifacts on every run)
+#   - a Docker image, smoke-tested on every run and pushed to GHCR on v* tags
+#
+# The archive is the same code the desktop app runs; the server has no
+# production npm dependencies, so it needs only Node at runtime.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'web/**'
+      - 'assets/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tools/web-*.js'
+      - '.github/workflows/web.yml'
+  pull_request:
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'web/**'
+      - 'assets/**'
+      - 'index.html'
+      - 'package.json'
+      - 'tools/web-*.js'
+      - '.github/workflows/web.yml'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  site:
+    name: Website archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify the feature registry
+        run: node tools/verify.js
+
+      - name: Check the web server
+        run: node tools/web-check.js
+
+      - name: Build the archives
+        run: node tools/web-package.js
+
+      - name: Smoke-test the archive
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          TMP=$(mktemp -d)
+          tar -xzf "release-web/ultron-web-$VERSION.tar.gz" -C "$TMP"
+          SITE="$TMP/ultron-web-$VERSION"
+
+          # Only the shell and the server belong in the archive.
+          test -f "$SITE/index.html"
+          test -f "$SITE/web/server.js"
+          test ! -e "$SITE/mobile"
+          test ! -e "$SITE/node_modules"
+          test ! -e "$SITE/release"
+
+          ULTRON_DATA="$TMP/data" node "$SITE/web/server.js" --port 4795 --quiet &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4795/ -o "$TMP/index.html"; then break; fi
+            sleep 1
+          done
+          grep -q '__ULTRON_WEB__' "$TMP/index.html"
+          grep -q 'web-adapter.js' "$TMP/index.html"
+
+          TOKEN=$(grep -oE '"token":"[^"]+"' "$TMP/index.html" | head -1 | cut -d'"' -f4)
+          test -n "$TOKEN"
+          echo "served token: ${#TOKEN} chars"
+
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4795/api/health)" = "401"
+          curl -fsS -H "X-Ultron-Token: $TOKEN" http://127.0.0.1:4795/api/health | grep -q '"web":true'
+
+          kill "$SERVER"
+          trap - EXIT
+          echo "archive serves the shell and the API"
+
+      - name: List artifacts
+        run: ls -lh release-web
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-website
+          path: |
+            release-web/*.tar.gz
+            release-web/*.zip
+            release-web/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -f web/Dockerfile -t ultron-web:ci .
+
+      - name: The image must refuse to start without a password
+        run: |
+          set -euo pipefail
+          if docker run --rm ultron-web:ci > "$RUNNER_TEMP/nopass.log" 2>&1; then
+            echo "::error::expected the container to refuse to start without ULTRON_WEB_PASSWORD"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/nopass.log"
+          grep -qi 'password' "$RUNNER_TEMP/nopass.log"
+
+      - name: Smoke-test the container
+        run: |
+          set -euo pipefail
+          docker run -d --name ultron-web-ci -p 4791:4790 \
+            -e ULTRON_WEB_PASSWORD=ci-password ultron-web:ci
+          trap 'docker rm -f ultron-web-ci >/dev/null 2>&1 || true' EXIT
+
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4791/ -o "$RUNNER_TEMP/index.html"; then break; fi
+            sleep 1
+          done
+          grep -q '__ULTRON_WEB__' "$RUNNER_TEMP/index.html"
+
+          TOKEN=$(grep -oE '"token":"[^"]+"' "$RUNNER_TEMP/index.html" | head -1 | cut -d'"' -f4)
+          test -n "$TOKEN"
+
+          # No password and no token, password only, then both.
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4791/api/health)" = "401"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -u ultron:ci-password http://127.0.0.1:4791/api/health)" = "401"
+          curl -fsS -u ultron:ci-password -H "X-Ultron-Token: $TOKEN" \
+            http://127.0.0.1:4791/api/health | grep -q '"web":true'
+
+          echo "container serves the shell and enforces password + token"
+          docker rm -f ultron-web-ci >/dev/null
+          trap - EXIT
+
+      - name: Log in to GHCR
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Push the image
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          IMAGE: ghcr.io/${{ github.repository_owner }}/ultron-web
+        run: |
+          set -euo pipefail
+          IMAGE=$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          docker tag ultron-web:ci "$IMAGE:${GITHUB_REF_NAME}"
+          docker tag ultron-web:ci "$IMAGE:latest"
+          docker push "$IMAGE:${GITHUB_REF_NAME}"
+          docker push "$IMAGE:latest"
+          echo "pushed $IMAGE:${GITHUB_REF_NAME} and $IMAGE:latest"

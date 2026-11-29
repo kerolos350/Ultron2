@@ -1,0 +1,152 @@
+name: Desktop macOS
+
+# Builds the Ultron desktop app for macOS in two flavours:
+#   Electron  → .dmg and .zip for x64 and arm64
+#   Rust/Tauri → binary + .tar.gz for x64 and arm64
+#
+# Unsigned by default. Signing/notarization secrets:
+#   DESKTOP_CSC_LINK, DESKTOP_CSC_KEY_PASSWORD
+#   APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'web/**'
+      - 'assets/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tools/**'
+      - 'ultron-rust/Cargo.toml'
+      - 'ultron-rust/src/**'
+      - 'ultron-rust/build.rs'
+      - '.github/workflows/desktop-mac.yml'
+  pull_request:
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'web/**'
+      - 'assets/**'
+      - 'index.html'
+      - 'package.json'
+      - '.github/workflows/desktop-mac.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  # ---------------------------------------------------------------- Electron
+  macos-electron:
+    name: macOS Electron (dmg, zip)
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    env:
+      CSC_LINK: ${{ secrets.DESKTOP_CSC_LINK }}
+      CSC_KEY_PASSWORD: ${{ secrets.DESKTOP_CSC_KEY_PASSWORD }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify the feature registry
+        run: node tools/verify.js
+
+      - name: Check the web server
+        run: node tools/web-check.js
+
+      - name: Decide signing mode
+        id: signing
+        env:
+          CERT: ${{ secrets.DESKTOP_CSC_LINK }}
+        run: |
+          if [ -n "$CERT" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Code-signing certificate found — signing the build."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "No certificate secret — building unsigned artifacts."
+          fi
+
+      - name: Build macOS artifacts
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: ${{ steps.signing.outputs.enabled }}
+        run: npx electron-builder --mac --publish never
+
+      - name: List artifacts
+        run: ls -lh release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-desktop-macos-electron
+          path: |
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  # -------------------------------------------------------------------- Rust
+  macos-rust:
+    name: macOS Rust (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build the Rust binary
+        working-directory: ultron-rust
+        run: cargo build --release
+
+      - name: Smoke-test the binary
+        run: |
+          set -euo pipefail
+          ./ultron-rust/target/release/ultron --version
+          ./ultron-rust/target/release/ultron features | head -1
+
+      - name: Package the tarball
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          STAGE="release/ultron-$VERSION-macos-${{ matrix.arch }}-rust"
+          mkdir -p "$STAGE"
+          cp "ultron-rust/target/release/ultron" "$STAGE/ultron"
+          cp packaging/cli/README.md "$STAGE/README.md"
+          chmod 0755 "$STAGE/ultron"
+          tar -C release -czf "release/ultron-$VERSION-macos-${{ matrix.arch }}-rust.tar.gz" "$(basename "$STAGE")"
+          ls -lh release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-desktop-macos-rust-${{ matrix.arch }}
+          path: |
+            release/*macos-${{ matrix.arch }}-rust*
+          if-no-files-found: error
+          retention-days: 30

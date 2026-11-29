@@ -1,0 +1,21 @@
+# Keep the web image context to the shell + server. The mobile app, build
+# output, alternate shells, git metadata and the test/probe tooling are not
+# needed in the image.
+node_modules
+mobile
+release
+release-cli
+release-web
+dist
+ultron-rust
+.git
+.gitignore
+.gitattributes
+.github
+checks
+tools
+bin
+views
+.ultron
+*.md
+*.log

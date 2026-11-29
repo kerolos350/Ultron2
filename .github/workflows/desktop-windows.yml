@@ -1,0 +1,144 @@
+name: Desktop Windows
+
+# Builds the Ultron desktop app for Windows in two flavours:
+#   Electron  → NSIS installer (.exe), MSI (.msi), portable .zip
+#   Rust/Tauri → binary .exe + .zip (no Tauri CLI available for MSI on this runner)
+#
+# Unsigned by default. Add DESKTOP_CSC_LINK (base64 .p12) and
+# DESKTOP_CSC_KEY_PASSWORD as repository secrets to sign the Electron installers.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'web/**'
+      - 'assets/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tools/**'
+      - 'ultron-rust/Cargo.toml'
+      - 'ultron-rust/src/**'
+      - 'ultron-rust/build.rs'
+      - '.github/workflows/desktop-windows.yml'
+  pull_request:
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'web/**'
+      - 'assets/**'
+      - 'index.html'
+      - 'package.json'
+      - '.github/workflows/desktop-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  # ---------------------------------------------------------------- Electron
+  windows-electron:
+    name: Windows Electron (msi, exe)
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    env:
+      CSC_LINK: ${{ secrets.DESKTOP_CSC_LINK }}
+      CSC_KEY_PASSWORD: ${{ secrets.DESKTOP_CSC_KEY_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify the feature registry
+        run: node tools/verify.js
+
+      - name: Check the web server
+        run: node tools/web-check.js
+
+      - name: Decide signing mode
+        id: signing
+        shell: bash
+        env:
+          CERT: ${{ secrets.DESKTOP_CSC_LINK }}
+        run: |
+          if [ -n "$CERT" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Code-signing certificate found — signing the build."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "No certificate secret — building unsigned installers."
+          fi
+
+      - name: Build Windows installers
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: ${{ steps.signing.outputs.enabled }}
+        run: npx electron-builder --win --publish never
+
+      - name: List artifacts
+        shell: bash
+        run: ls -lh release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-desktop-windows-electron
+          path: |
+            release/*.exe
+            release/*.msi
+            release/*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  # -------------------------------------------------------------------- Rust
+  windows-rust:
+    name: Windows Rust (exe)
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build the Rust binary
+        working-directory: ultron-rust
+        run: cargo build --release
+
+      - name: Smoke-test the binary
+        shell: pwsh
+        run: |
+          & .\ultron-rust\target\release\ultron.exe --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\ultron-rust\target\release\ultron.exe features | Select-Object -First 1
+
+      - name: Package the zip
+        shell: pwsh
+        run: |
+          $version = (Get-Content "package.json" | ConvertFrom-Json).version
+          $stage = "release/ultron-$version-win-x64-rust"
+          New-Item -ItemType Directory -Force "$stage" | Out-Null
+          Copy-Item "ultron-rust\target\release\ultron.exe" "$stage/ultron.exe"
+          Copy-Item "packaging/cli/README.md" "$stage/README.md"
+          Compress-Archive -Path "$stage/*" -DestinationPath "release/ultron-$version-win-x64-rust.zip" -Force
+          Get-ChildItem release | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-desktop-windows-rust
+          path: |
+            release/*rust*.exe
+            release/*rust*.zip
+          if-no-files-found: error
+          retention-days: 30

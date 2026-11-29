@@ -1,0 +1,27 @@
+/* Ultron interface language: Russian (ru) — LTR */
+html[lang="ru"] {
+  direction: ltr;
+  --lang-dir: ltr;
+}
+
+html[lang="ru"] body {
+  direction: ltr;
+  text-align: start;
+}
+
+/* Script-appropriate typography; code keeps its own monospace stack. */
+html[lang="ru"] {
+  --font-sans: 'Noto Sans', 'Segoe UI', Roboto, ui-sans-serif, system-ui, sans-serif;
+}
+
+/* A taller line box keeps diacritics, ascenders and descenders from clipping. */
+html[lang="ru"] body {
+  line-height: 1.55;
+}
+
+html[lang="ru"] .md,
+html[lang="ru"] .welcome p,
+html[lang="ru"] .settings-body p,
+html[lang="ru"] .message {
+  line-height: 1.7;
+}

@@ -1,0 +1,27 @@
+/* Ultron interface language: English (en) — LTR */
+html[lang="en"] {
+  direction: ltr;
+  --lang-dir: ltr;
+}
+
+html[lang="en"] body {
+  direction: ltr;
+  text-align: start;
+}
+
+/* Script-appropriate typography; code keeps its own monospace stack. */
+html[lang="en"] {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* A taller line box keeps diacritics, ascenders and descenders from clipping. */
+html[lang="en"] body {
+  line-height: 1.55;
+}
+
+html[lang="en"] .md,
+html[lang="en"] .welcome p,
+html[lang="en"] .settings-body p,
+html[lang="en"] .message {
+  line-height: 1.7;
+}

@@ -1,0 +1,387 @@
+{
+  "errors": [],
+  "logs": [
+    {
+      "level": 2,
+      "message": "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged."
+    }
+  ],
+  "checks": {
+    "initial": {
+      "bootHidden": true,
+      "innerWidth": 661,
+      "dpr": 1,
+      "media760": true,
+      "grid": "661px",
+      "shellLayout": "sidebar",
+      "view": "code",
+      "skin": "charcoal",
+      "theme": "dark",
+      "sidebarWidth": 0,
+      "topbarHeight": 48,
+      "topViewsHidden": false,
+      "sessions": 0,
+      "welcome": true,
+      "composer": 645,
+      "models": 16,
+      "featureCount": "89/89",
+      "status": "ultron-local · ask · workspace · build/concise · 0 tok · $0.0000 · ."
+    },
+    "settings": {
+      "open": true,
+      "tabs": [
+        "general",
+        "models",
+        "rules",
+        "mcp",
+        "hooks",
+        "keys",
+        "about",
+        "appearance"
+      ],
+      "skins": 5,
+      "accents": 5,
+      "layouts": 4,
+      "preview": true
+    },
+    "applyAppearance": {
+      "skin": "alabaster",
+      "theme": "light",
+      "bg": "rgb(249, 248, 246)",
+      "accent": "#4a9eff",
+      "layout": "topbar",
+      "sidebarTransform": "none",
+      "topViewsHidden": false,
+      "swatchBg": "rgb(74, 158, 255)",
+      "swatchRadius": "50%",
+      "storedSkin": "alabaster",
+      "storedLayout": "topbar"
+    },
+    "resetAppearance": {
+      "skin": "charcoal",
+      "layout": "sidebar",
+      "modalHidden": true,
+      "sidebarWidth": 0
+    },
+    "views": {
+      "chat": "chat",
+      "chatVisible": true,
+      "code": "code"
+    },
+    "artifacts": {
+      "open": true,
+      "rows": 131,
+      "count": "131 files · 131 indexed",
+      "tabs": [
+        "artifacts",
+        "changes",
+        "preview",
+        "inbox"
+      ]
+    },
+    "openFile": {
+      "opened": true,
+      "title": "LOG.md",
+      "code": "# LOG.md\nAppend only: step | file or command | checked resul"
+    },
+    "inbox": {
+      "sections": 3,
+      "closed": true
+    },
+    "panels": {
+      "changesOpen": true,
+      "changesText": "Reset baseline\nRefresh\nAccept\nRevert\nBaseline 2026-11-14T07:14:29.148Z\nNo change",
+      "previewForm": true,
+      "featureRows": 89,
+      "modalOpen": true
+    },
+    "routines": {
+      "title": "Routines",
+      "visible": true
+    },
+    "customize": {
+      "cards": 5,
+      "title": "Customize"
+    },
+    "terminal": {
+      "open": true,
+      "closed": true
+    },
+    "composer": {
+      "menuOpen": true,
+      "items": 4,
+      "thinkingBefore": true,
+      "thinkingAfter": false,
+      "restored": true
+    },
+    "chat": {
+      "approved": true,
+      "users": 1,
+      "assistants": 2,
+      "tools": 1,
+      "artifacts": 1,
+      "running": false,
+      "status": "ultron-local · ask · workspace · build/concise · 252 tok · $0.0000 · ."
+    },
+    "narrow": {
+      "width": 700,
+      "sidebarVisible": false,
+      "collapsed": false,
+      "openButton": true,
+      "topbarWidth": 700,
+      "composer": 684,
+      "overflowX": false
+    },
+    "narrowSidebar": {
+      "open": true,
+      "width": 310
+    },
+    "wide": {
+      "width": 1280,
+      "sidebarWidth": 288,
+      "topViewsHidden": true,
+      "grid": "288px 992px 0px",
+      "overflowX": false
+    },
+    "layouts": {
+      "focus": {
+        "layout": "focus",
+        "sidebarHidden": true,
+        "panelOpen": false,
+        "topViews": true
+      },
+      "inbox": {
+        "layout": "inbox",
+        "sidebarHidden": false,
+        "panelOpen": true,
+        "topViews": false
+      }
+    },
+    "topbarLayout": {
+      "layout": "topbar",
+      "transform": "matrix(1, 0, 0, 1, -326.4, 0)",
+      "opened": true,
+      "topViews": true
+    },
+    "restoreLayout": {
+      "layout": "sidebar",
+      "sidebarWidth": 288,
+      "scrollLeft": 0,
+      "scrollWidth": 592,
+      "clientWidth": 592,
+      "innerRect": {
+        "left": 288,
+        "right": 880,
+        "width": 592
+      },
+      "bubbleRect": {
+        "left": 348,
+        "right": 856
+      },
+      "overflowXStyle": "hidden"
+    },
+    "sessionActions": {
+      "pinnedVisible": true,
+      "pinnedCount": "1",
+      "afterUnpin": false,
+      "menuItems": [
+        "Pin this chat",
+        "Rename chat…",
+        "Add to project…",
+        "Export chat…",
+        "Open changes",
+        "Delete chat…"
+      ],
+      "dialogOpen": true,
+      "heading": "Renamed chat",
+      "recents": [
+        "Renamed chat"
+      ]
+    },
+    "projects": {
+      "projects": [
+        "Storefront"
+      ],
+      "count": "1",
+      "expanded": false,
+      "subchats": 1
+    },
+    "newAndResume": {
+      "fresh": {
+        "heading": "New session",
+        "welcome": true,
+        "messages": 0
+      },
+      "resumedHeading": "Renamed chat",
+      "resumedMessages": 3
+    },
+    "searchAndSidebar": {
+      "searchOpen": true,
+      "filtered": 1,
+      "collapsed": true,
+      "openerVisible": true,
+      "reopened": 288,
+      "beforeClass": "app-shell right-open",
+      "afterClass": "app-shell right-open sidebar-collapsed",
+      "widthBefore": 1280,
+      "widthAfter": 1280,
+      "m760": false,
+      "m760After": false
+    },
+    "routinesCrud": {
+      "rowsAfterSave": 1,
+      "rowName": "Nightly audit",
+      "count": "1",
+      "rowsAfterDelete": 0
+    },
+    "customizeManage": {
+      "opened": true,
+      "activeTab": "appearance"
+    },
+    "autocomplete": {
+      "slashItems": 17,
+      "slashOpen": true,
+      "mentionItems": 10
+    },
+    "shortcuts": {
+      "settingsOpen": true,
+      "settingsClosed": true,
+      "panelOpen": false,
+      "themeBefore": "charcoal",
+      "themeAfter": "alabaster",
+      "themeRestored": "charcoal",
+      "exportToast": "Exported to /tmp/opencode/probe7-data/exports/session-20261114-091418-ndxy.md",
+      "features": 89
+    }
+  },
+  "shots": [
+    {
+      "name": "00-boot-splash",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/00-boot-splash.png",
+      "size": {
+        "width": 661,
+        "height": 740
+      }
+    },
+    {
+      "name": "01-boot-desktop",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/01-boot-desktop.png",
+      "size": {
+        "width": 661,
+        "height": 740
+      }
+    },
+    {
+      "name": "02-appearance",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/02-appearance.png",
+      "size": {
+        "width": 661,
+        "height": 740
+      }
+    },
+    {
+      "name": "03-topbar-light",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/03-topbar-light.png",
+      "size": {
+        "width": 661,
+        "height": 740
+      }
+    },
+    {
+      "name": "04-artifacts",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/04-artifacts.png",
+      "size": {
+        "width": 661,
+        "height": 740
+      }
+    },
+    {
+      "name": "05-file",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/05-file.png",
+      "size": {
+        "width": 661,
+        "height": 740
+      }
+    },
+    {
+      "name": "05b-chat",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/05b-chat.png",
+      "size": {
+        "width": 661,
+        "height": 740
+      }
+    },
+    {
+      "name": "06-narrow",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/06-narrow.png",
+      "size": {
+        "width": 700,
+        "height": 740
+      }
+    },
+    {
+      "name": "07-narrow-sidebar",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/07-narrow-sidebar.png",
+      "size": {
+        "width": 700,
+        "height": 740
+      }
+    },
+    {
+      "name": "08-wide",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/08-wide.png",
+      "size": {
+        "width": 1280,
+        "height": 860
+      }
+    },
+    {
+      "name": "09-inbox",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/09-inbox.png",
+      "size": {
+        "width": 1280,
+        "height": 860
+      }
+    },
+    {
+      "name": "10-topbar-open",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/10-topbar-open.png",
+      "size": {
+        "width": 1280,
+        "height": 860
+      }
+    },
+    {
+      "name": "11-wide-sidebar",
+      "ok": true,
+      "file": "/tmp/opencode/probe7/11-wide-sidebar.png",
+      "size": {
+        "width": 1280,
+        "height": 860
+      }
+    }
+  ],
+  "final": {
+    "shell": {
+      "theme": "dark",
+      "skin": "charcoal",
+      "view": "code",
+      "layout": "sidebar"
+    },
+    "bodyText": "New session\nRoutines\nCustomize\nProjects\n+\n▾\nStorefront\n1\nRecents\nRenamed chat\n📌\nAll features ready\n89/89\nU\nUltron\n· Local\nRenamed chat\n▾\nArtifacts\nbuild\nask\nUltron Local (offline)\nGemini 2.5 Pro\nGemi",
+    "featureCount": "89/89",
+    "bootVisible": false
+  }
+}

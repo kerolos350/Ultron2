@@ -1,0 +1,175 @@
+{
+  "name": "ultron",
+  "productName": "Ultron",
+  "version": "0.1.0",
+  "description": "Ultron — an agentic coding desktop and CLI with your own model keys",
+  "homepage": "https://example.com/ultron",
+  "desktopName": "ultron.desktop",
+  "main": "js/app/main.js",
+  "bin": {
+    "ultron": "bin/ultron.js"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "cli": "node bin/ultron.js",
+    "web": "node web/server.js",
+    "chat": "node bin/ultron.js chat",
+    "verify": "node tools/verify.js",
+    "test": "node tools/verify.js",
+    "web:check": "node tools/web-check.js",
+    "web:package": "node tools/web-package.js",
+    "selfcheck": "node bin/ultron.js selfcheck",
+    "sweep": "node bin/ultron.js test",
+    "install-app": "node bin/ultron.js install",
+    "doctor": "node bin/ultron.js doctor",
+    "cli:build": "node tools/cli-build.js",
+    "cli:package:linux": "bash packaging/cli/build-linux.sh",
+    "dist": "electron-builder --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "keywords": [
+    "ai",
+    "coding-agent",
+    "electron",
+    "cli",
+    "ultron"
+  ],
+  "author": "Ultron",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "pkg": {
+    "scripts": [
+      "js/features/**/*.js",
+      "js/core/**/*.js",
+      "js/app/registry.js"
+    ],
+    "assets": [
+      "index.html",
+      "css/**/*",
+      "assets/**/*",
+      "tools/fixtures/**/*.js",
+      "package.json"
+    ],
+    "targets": [
+      "node24-linux-x64"
+    ],
+    "outputPath": "release-cli"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.25.0",
+    "electron": "^44.9.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.ultron.desktop",
+    "productName": "Ultron",
+    "copyright": "Copyright © Ultron",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "js/**/*",
+      "css/**/*",
+      "assets/**/*",
+      "lang/**/*",
+      "web/**/*",
+      "index.html"
+    ],
+    "mac": {
+      "icon": "assets/Ultron.icns",
+      "category": "public.app-category.developer-tools",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "icon": "assets/Ultron.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": false,
+      "artifactName": "${productName}-${version}-${arch}.msi"
+    },
+    "linux": {
+      "icon": "assets/Ultron.png",
+      "category": "Development",
+      "maintainer": "Ultron <ultron@example.com>",
+      "synopsis": "Agentic coding desktop",
+      "syncDesktopName": true,
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "rpm",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.xz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  }
+}

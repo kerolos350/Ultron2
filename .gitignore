@@ -1,0 +1,43 @@
+# Dependencies and local state
+node_modules/
+.ultron/
+
+# Packaging output
+release/
+release-cli/
+release-web/
+
+# Mobile build output — the native projects carry their own .gitignore files
+mobile/node_modules/
+mobile/dist/
+mobile/builds/
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/ios/App/build/
+mobile/ios/App/DerivedData/
+mobile/ios/App/output/
+mobile/ios/App/App/public/
+
+# Signing material and keystores — never commit these
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.pfx
+*.key
+
+
+# Editor and OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and coverage
+*.log
+npm-debug.log*
+coverage/

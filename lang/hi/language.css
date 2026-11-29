@@ -1,0 +1,27 @@
+/* Ultron interface language: Hindi (hi) — LTR */
+html[lang="hi"] {
+  direction: ltr;
+  --lang-dir: ltr;
+}
+
+html[lang="hi"] body {
+  direction: ltr;
+  text-align: start;
+}
+
+/* Script-appropriate typography; code keeps its own monospace stack. */
+html[lang="hi"] {
+  --font-sans: 'Noto Sans Devanagari', 'Nirmala UI', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* A taller line box keeps diacritics, ascenders and descenders from clipping. */
+html[lang="hi"] body {
+  line-height: 1.65;
+}
+
+html[lang="hi"] .md,
+html[lang="hi"] .welcome p,
+html[lang="hi"] .settings-body p,
+html[lang="hi"] .message {
+  line-height: 1.85;
+}

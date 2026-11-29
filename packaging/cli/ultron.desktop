@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ultron CLI
+GenericName=Agentic coding CLI
+Comment=Agentic coding assistant in your terminal
+Exec=ultron
+Icon=ultron
+Terminal=true
+Categories=Development;
+Keywords=ai;coding;agent;cli;terminal;

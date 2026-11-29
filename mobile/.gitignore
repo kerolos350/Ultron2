@@ -1,0 +1,13 @@
+node_modules/
+dist/
+builds/
+.vite/
+
+# iOS build output
+ios/App/build/
+ios/App/DerivedData/
+ios/App/*.xcworkspace/xcuserdata/
+ios/App/*.xcodeproj/xcuserdata/
+ios/App/App/public/
+
+# Android build output is covered by android/.gitignore

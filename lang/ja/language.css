@@ -1,0 +1,27 @@
+/* Ultron interface language: Japanese (ja) — LTR */
+html[lang="ja"] {
+  direction: ltr;
+  --lang-dir: ltr;
+}
+
+html[lang="ja"] body {
+  direction: ltr;
+  text-align: start;
+}
+
+/* Script-appropriate typography; code keeps its own monospace stack. */
+html[lang="ja"] {
+  --font-sans: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* A taller line box keeps diacritics, ascenders and descenders from clipping. */
+html[lang="ja"] body {
+  line-height: 1.55;
+}
+
+html[lang="ja"] .md,
+html[lang="ja"] .welcome p,
+html[lang="ja"] .settings-body p,
+html[lang="ja"] .message {
+  line-height: 1.7;
+}

@@ -1,0 +1,459 @@
+name: CLI
+
+# Builds standalone `ultron` executables in two flavours:
+#   Electron (Node 24 via @yao-pkg/pkg) and Rust (cargo --release).
+#   Linux   → binary + .deb, .rpm, .AppImage, .tar.xz
+#   Windows → .exe + .zip
+#   macOS   → binary + .tar.gz
+#
+# The Electron binary embeds the runtime tree only (bin/, js/, assets/, css/,
+# index.html, tools/fixtures); it needs no Node install.
+# The Rust binary is the native Tauri CLI (same commands: prompt, chat,
+# features, doctor, selfcheck, …) and needs no runtime at all.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+    paths:
+      - 'bin/**'
+      - 'js/**'
+      - 'css/**'
+      - 'assets/**'
+      - 'lang/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tools/cli-build.js'
+      - 'tools/fixtures/**'
+      - 'packaging/cli/**'
+      - 'ultron-rust/Cargo.toml'
+      - 'ultron-rust/Cargo.lock'
+      - 'ultron-rust/src/**'
+      - 'ultron-rust/build.rs'
+      - 'ultron-rust/tauri.conf.json'
+      - 'ultron-rust/capabilities/**'
+      - 'ultron-rust/ui/**'
+      - '.github/workflows/cli.yml'
+  pull_request:
+    paths:
+      - 'bin/**'
+      - 'js/**'
+      - 'css/**'
+      - 'assets/**'
+      - 'lang/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tools/cli-build.js'
+      - 'tools/fixtures/**'
+      - 'packaging/cli/**'
+      - 'ultron-rust/Cargo.toml'
+      - 'ultron-rust/Cargo.lock'
+      - 'ultron-rust/src/**'
+      - 'ultron-rust/build.rs'
+      - 'ultron-rust/tauri.conf.json'
+      - 'ultron-rust/capabilities/**'
+      - 'ultron-rust/ui/**'
+      - '.github/workflows/cli.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  # ------------------------------------------------------------------ Electron
+  electron-linux:
+    name: Electron CLI Linux (deb, rpm, AppImage, tar.xz)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify the feature registry
+        run: node tools/verify.js
+
+      - name: Build the Linux binary
+        run: node tools/cli-build.js --targets node24-linux-x64
+
+      - name: Smoke-test the binary
+        run: |
+          set -euo pipefail
+          ./release-cli/ultron-linux-x64 --version
+          ./release-cli/ultron-linux-x64 features > /tmp/ultron-features.txt
+          head -1 /tmp/ultron-features.txt
+          ./release-cli/ultron-linux-x64 --help >/dev/null
+
+      - name: Install packaging tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools desktop-file-utils rpm
+          curl -sSL -o /tmp/nfpm.tar.gz \
+            https://github.com/goreleaser/nfpm/releases/download/v2.49.0/nfpm_2.49.0_Linux_x86_64.tar.gz
+          tar -xzf /tmp/nfpm.tar.gz -C /tmp nfpm
+          sudo install -m 0755 /tmp/nfpm /usr/local/bin/nfpm
+          curl -sSL -o /tmp/appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          sudo install -m 0755 /tmp/appimagetool /usr/local/bin/appimagetool
+          nfpm --version
+          appimagetool --version
+
+      - name: Package Linux formats
+        run: bash packaging/cli/build-linux.sh
+
+      - name: Inspect the packages
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          dpkg-deb -I "release-cli/ultron-cli_${VERSION}_amd64.deb"
+          rpm -qip "release-cli/ultron-cli-${VERSION}.x86_64.rpm"
+          tar -tJf "release-cli/ultron-cli-${VERSION}-linux-x64.tar.xz"
+          ls -lh release-cli
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-cli-electron-linux
+          path: |
+            release-cli/*.tar.xz
+            release-cli/*.deb
+            release-cli/*.rpm
+            release-cli/*.AppImage
+            release-cli/SHA256SUMS-linux
+          if-no-files-found: error
+          retention-days: 30
+
+  electron-windows:
+    name: Electron CLI Windows (.exe, .zip)
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the Windows binary
+        run: node tools/cli-build.js --targets node24-win-x64
+
+      - name: Smoke-test the binary
+        shell: pwsh
+        run: |
+          & .\release-cli\ultron-win-x64.exe --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\release-cli\ultron-win-x64.exe features | Select-Object -First 1
+
+      - name: Package the zip
+        shell: pwsh
+        run: |
+          $version = node -p "require('./package.json').version"
+          $stage = "release-cli/ultron-cli-$version-win-x64"
+          New-Item -ItemType Directory -Force "$stage" | Out-Null
+          Copy-Item "release-cli/ultron-win-x64.exe" "$stage/ultron.exe"
+          Copy-Item "packaging/cli/README.md" "$stage/README.md"
+          Compress-Archive -Path "$stage/*" -DestinationPath "release-cli/ultron-cli-$version-win-x64.zip" -Force
+          $exe = "release-cli/ultron-win-x64.exe"
+          $zip = "release-cli/ultron-cli-$version-win-x64.zip"
+          $lines = @($exe, $zip) | ForEach-Object {
+            $hash = (Get-FileHash $_ -Algorithm SHA256).Hash.ToLower()
+            "$hash  $(Split-Path -Leaf $_)"
+          }
+          $lines | Set-Content "release-cli/SHA256SUMS-windows" -Encoding ascii
+          Get-Content "release-cli/SHA256SUMS-windows"
+          Get-ChildItem release-cli | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-cli-electron-windows
+          path: |
+            release-cli/*.exe
+            release-cli/*.zip
+            release-cli/SHA256SUMS-windows
+          if-no-files-found: error
+          retention-days: 30
+
+  electron-macos:
+    name: Electron CLI macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: arm64
+            target: node24-macos-arm64
+          - runner: macos-15-intel
+            arch: x64
+            target: node24-macos-x64
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the macOS binary
+        run: node tools/cli-build.js --targets ${{ matrix.target }}
+
+      - name: Smoke-test the binary
+        run: |
+          set -euo pipefail
+          ./release-cli/ultron-macos-${{ matrix.arch }} --version
+          ./release-cli/ultron-macos-${{ matrix.arch }} features > /tmp/ultron-features.txt
+          head -1 /tmp/ultron-features.txt
+
+      - name: Package the tarball
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          STAGE="release-cli/ultron-cli-$VERSION-macos-${{ matrix.arch }}"
+          mkdir -p "$STAGE"
+          cp "release-cli/ultron-macos-${{ matrix.arch }}" "$STAGE/ultron"
+          cp packaging/cli/README.md "$STAGE/README.md"
+          chmod 0755 "$STAGE/ultron"
+          tar -C release-cli -czf "release-cli/ultron-cli-$VERSION-macos-${{ matrix.arch }}.tar.gz" "$(basename "$STAGE")"
+          cd release-cli
+          shasum -a 256 "ultron-macos-${{ matrix.arch }}" \
+            "ultron-cli-$VERSION-macos-${{ matrix.arch }}.tar.gz" > "SHA256SUMS-macos-${{ matrix.arch }}"
+          ls -lh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-cli-electron-macos-${{ matrix.arch }}
+          path: |
+            release-cli/ultron-macos-${{ matrix.arch }}
+            release-cli/ultron-cli-*.tar.gz
+            release-cli/SHA256SUMS-macos-${{ matrix.arch }}
+          if-no-files-found: error
+          retention-days: 30
+
+# -------------------------------------------------------------------- Rust
+  rust-linux:
+    name: Rust CLI Linux (deb, rpm, AppImage, tar.xz)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libsoup-3.0-dev libgtk-3-dev squashfs-tools desktop-file-utils rpm
+
+      - name: Build the Rust binary
+        working-directory: ultron-rust
+        run: cargo build --release
+
+      - name: Smoke-test the binary
+        run: |
+          set -euo pipefail
+          ./ultron-rust/target/release/ultron --version
+          ./ultron-rust/target/release/ultron features > /tmp/ultron-features.txt
+          head -1 /tmp/ultron-features.txt
+          ./ultron-rust/target/release/ultron --help >/dev/null
+
+      - name: Install packaging tools
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/nfpm.tar.gz \
+            https://github.com/goreleaser/nfpm/releases/download/v2.49.0/nfpm_2.49.0_Linux_x86_64.tar.gz
+          tar -xzf /tmp/nfpm.tar.gz -C /tmp nfpm
+          sudo install -m 0755 /tmp/nfpm /usr/local/bin/nfpm
+          curl -sSL -o /tmp/appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          sudo install -m 0755 /tmp/appimagetool /usr/local/bin/appimagetool
+          nfpm --version
+          appimagetool --version
+
+      - name: Package Linux formats
+        env:
+          ULTRON_BINARY: ${{ github.workspace }}/ultron-rust/target/release/ultron
+          ULTRON_SUFFIX: -rust
+        run: bash packaging/cli/build-linux.sh
+
+      - name: Inspect the packages
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          dpkg-deb -I "release-cli/ultron-cli_${VERSION}_amd64-rust.deb"
+          rpm -qip "release-cli/ultron-cli-${VERSION}.x86_64-rust.rpm"
+          tar -tJf "release-cli/ultron-cli-${VERSION}-linux-x64-rust.tar.xz"
+          ls -lh release-cli
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-cli-rust-linux
+          path: |
+            release-cli/*-rust.tar.xz
+            release-cli/*_amd64-rust.deb
+            release-cli/*.x86_64-rust.rpm
+            release-cli/*-rust.AppImage
+            release-cli/SHA256SUMS-linux-rust
+          if-no-files-found: error
+          retention-days: 30
+
+  rust-windows:
+    name: Rust CLI Windows (.exe, .zip)
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build the Rust binary
+        working-directory: ultron-rust
+        run: cargo build --release
+
+      - name: Smoke-test the binary
+        shell: pwsh
+        run: |
+          & .\ultron-rust\target\release\ultron.exe --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\ultron-rust\target\release\ultron.exe features | Select-Object -First 1
+
+      - name: Package the zip
+        shell: pwsh
+        run: |
+          $version = node -p "require('./package.json').version"
+          $stage = "release-cli/ultron-cli-$version-win-x64-rust"
+          New-Item -ItemType Directory -Force "$stage" | Out-Null
+          Copy-Item "ultron-rust\target\release\ultron.exe" "$stage/ultron.exe"
+          Copy-Item "packaging/cli/README.md" "$stage/README.md"
+          Compress-Archive -Path "$stage/*" -DestinationPath "release-cli/ultron-cli-$version-win-x64-rust.zip" -Force
+          $exe = "ultron-rust\target\release\ultron.exe"
+          $zip = "release-cli/ultron-cli-$version-win-x64-rust.zip"
+          $lines = @($exe, $zip) | ForEach-Object {
+            $hash = (Get-FileHash $_ -Algorithm SHA256).Hash.ToLower()
+            "$hash  $(Split-Path -Leaf $_)"
+          }
+          $lines | Set-Content "release-cli/SHA256SUMS-windows-rust" -Encoding ascii
+          Get-Content "release-cli/SHA256SUMS-windows-rust"
+          Get-ChildItem release-cli | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-cli-rust-windows
+          path: |
+            release-cli/*.exe
+            release-cli/*.zip
+            release-cli/SHA256SUMS-windows-rust
+          if-no-files-found: error
+          retention-days: 30
+
+  rust-macos:
+    name: Rust CLI macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build the Rust binary
+        working-directory: ultron-rust
+        run: cargo build --release
+
+      - name: Smoke-test the binary
+        run: |
+          set -euo pipefail
+          ./ultron-rust/target/release/ultron --version
+          ./ultron-rust/target/release/ultron features > /tmp/ultron-features.txt
+          head -1 /tmp/ultron-features.txt
+
+      - name: Package the tarball
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          STAGE="release-cli/ultron-cli-$VERSION-macos-${{ matrix.arch }}-rust"
+          mkdir -p "$STAGE"
+          cp "ultron-rust/target/release/ultron" "$STAGE/ultron"
+          cp packaging/cli/README.md "$STAGE/README.md"
+          chmod 0755 "$STAGE/ultron"
+          tar -C release-cli -czf "release-cli/ultron-cli-$VERSION-macos-${{ matrix.arch }}-rust.tar.gz" "$(basename "$STAGE")"
+          cp "ultron-rust/target/release/ultron" "release-cli/ultron-macos-${{ matrix.arch }}-rust"
+          chmod 0755 "release-cli/ultron-macos-${{ matrix.arch }}-rust"
+          cd release-cli
+          shasum -a 256 "ultron-macos-${{ matrix.arch }}-rust" \
+            "ultron-cli-$VERSION-macos-${{ matrix.arch }}-rust.tar.gz" > "SHA256SUMS-macos-${{ matrix.arch }}-rust"
+          ls -lh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-cli-rust-macos-${{ matrix.arch }}
+          path: |
+            release-cli/ultron-macos-${{ matrix.arch }}-rust
+            release-cli/ultron-cli-*-rust.tar.gz
+            release-cli/SHA256SUMS-macos-*-rust
+          if-no-files-found: error
+          retention-days: 30
+
+  # ------------------------------------------------------------------ Release
+  # Attaches every artifact to a GitHub release when a `v*` tag is pushed.
+  release:
+    name: Publish GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs:
+      - electron-linux
+      - electron-windows
+      - electron-macos
+      - rust-linux
+      - rust-windows
+      - rust-macos
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: List release assets
+        run: find dist -type f | sort
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/**/*
+          generate_release_notes: true
+          fail_on_unmatched_files: false

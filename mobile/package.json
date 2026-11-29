@@ -1,0 +1,42 @@
+{
+  "name": "ultron-mobile",
+  "productName": "Ultron",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ultron mobile — Android and iOS client for Ultron desktop",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify": "node tools/verify.js",
+    "smoke": "node tools/smoke.js",
+    "test": "node tools/verify.js && node tools/smoke.js",
+    "sync": "npm run build && cap sync",
+    "open:android": "npm run build && cap open android",
+    "open:ios": "npm run build && cap open ios",
+    "icons": "capacitor-assets generate --android --ios"
+  },
+  "dependencies": {
+    "@aparajita/capacitor-secure-storage": "^8.0.1",
+    "@capacitor-community/sqlite": "^8.1.1",
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/camera": "^8.2.6",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.6.2",
+    "@capacitor/keyboard": "^8.0.6",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.2",
+    "playwright": "^1.65.1",
+    "vite": "^8.3.8"
+  }
+}

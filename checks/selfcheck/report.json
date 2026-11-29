@@ -1,0 +1,724 @@
+{
+  "generatedAt": "2026-11-17T10:56:40.880Z",
+  "startedAt": "2026-11-17T10:56:22.054Z",
+  "durationMs": 18826,
+  "node": "v24.22.2",
+  "platform": "linux-x64",
+  "root": "/home/dark/Documents/GitHub/Ultron2",
+  "total": 88,
+  "passed": 88,
+  "failed": 0,
+  "zeroErrors": true,
+  "memory": {
+    "rss": 370159616,
+    "heapUsed": 13108440,
+    "heapTotal": 88604672,
+    "external": 4910807
+  },
+  "results": [
+    {
+      "id": "F001",
+      "name": "Agent loop",
+      "ok": true,
+      "ms": 2,
+      "detail": "turns=2 toolResult=true system=true final=final answer",
+      "error": null
+    },
+    {
+      "id": "F002",
+      "name": "Streaming output",
+      "ok": true,
+      "ms": 2,
+      "detail": "chunks=24 firstPaint=0ms exact=true",
+      "error": null
+    },
+    {
+      "id": "F003",
+      "name": "Gemini adapter",
+      "ok": true,
+      "ms": 0,
+      "detail": "systemInstruction=true reply=Gemini (gemini-2.5-flash) simulated reply to: hi",
+      "error": null
+    },
+    {
+      "id": "F004",
+      "name": "OpenRouter adapter",
+      "ok": true,
+      "ms": 0,
+      "detail": "toolMapping=1 parsedArgs=a",
+      "error": null
+    },
+    {
+      "id": "F005",
+      "name": "NVIDIA adapter",
+      "ok": true,
+      "ms": 0,
+      "detail": "1 models (catalog), reply=NVIDIA (nvidia/nemotron-3-nano-omni-30b-a3b-reason",
+      "error": null
+    },
+    {
+      "id": "F006",
+      "name": "Real Claude Code option",
+      "ok": true,
+      "ms": 17,
+      "detail": "events=3 bin=/usr/bin/claude-desktop-unofficial systemFlag=true",
+      "error": null
+    },
+    {
+      "id": "F007",
+      "name": "Model picker",
+      "ok": true,
+      "ms": 2,
+      "detail": "models=1 connected=0 search=1",
+      "error": null
+    },
+    {
+      "id": "F008",
+      "name": "System prompt builder",
+      "ok": true,
+      "ms": 0,
+      "detail": "length=3736 sections=6 cwdIncluded=true",
+      "error": null
+    },
+    {
+      "id": "F009",
+      "name": "Context management",
+      "ok": true,
+      "ms": 1,
+      "detail": "before=2393 after=487 lastKept=true",
+      "error": null
+    },
+    {
+      "id": "F010",
+      "name": "Token and cost counter",
+      "ok": true,
+      "ms": 1,
+      "detail": "in=110 out=55 cost=0.0006875",
+      "error": null
+    },
+    {
+      "id": "F011",
+      "name": "Retry and backoff",
+      "ok": true,
+      "ms": 61,
+      "detail": "attempts=3 delays=20,40",
+      "error": null
+    },
+    {
+      "id": "F012",
+      "name": "Cancel turn",
+      "ok": true,
+      "ms": 33,
+      "detail": "stoppedAfter=3 steps",
+      "error": null
+    },
+    {
+      "id": "F013",
+      "name": "Read tool",
+      "ok": true,
+      "ms": 1,
+      "detail": "lines=3 first=\"# SPEC.md\" sandbox=true",
+      "error": null
+    },
+    {
+      "id": "F014",
+      "name": "Write tool",
+      "ok": true,
+      "ms": 3,
+      "detail": "created=false guarded=EREADFIRST added=2",
+      "error": null
+    },
+    {
+      "id": "F015",
+      "name": "Edit tool",
+      "ok": true,
+      "ms": 2,
+      "detail": "ambiguous=EAMBIGUOUS replaced=1",
+      "error": null
+    },
+    {
+      "id": "F016",
+      "name": "MultiEdit tool",
+      "ok": true,
+      "ms": 2,
+      "detail": "applied=2 rollback=ENOTFOUND",
+      "error": null
+    },
+    {
+      "id": "F017",
+      "name": "Glob tool",
+      "ok": true,
+      "ms": 285,
+      "detail": "js=500 md=11 sorted=true",
+      "error": null
+    },
+    {
+      "id": "F018",
+      "name": "Grep tool",
+      "ok": true,
+      "ms": 39,
+      "detail": "matches=5 files=5 count=22",
+      "error": null
+    },
+    {
+      "id": "F019",
+      "name": "Bash tool",
+      "ok": true,
+      "ms": 119,
+      "detail": "echo=\"hi\" timedOut=true",
+      "error": null
+    },
+    {
+      "id": "F020",
+      "name": "Background shell",
+      "ok": true,
+      "ms": 218,
+      "detail": "outputLines=3 killed=killed",
+      "error": null
+    },
+    {
+      "id": "F021",
+      "name": "WebFetch tool",
+      "ok": true,
+      "ms": 238,
+      "detail": "badUrl=EBADURL blocked=true live=ok title=\"Example Domain\"",
+      "error": null
+    },
+    {
+      "id": "F022",
+      "name": "WebSearch tool",
+      "ok": true,
+      "ms": 1,
+      "detail": "results=3 simulated=true",
+      "error": null
+    },
+    {
+      "id": "F023",
+      "name": "Todo tool",
+      "ok": true,
+      "ms": 2,
+      "detail": "total=3 completed=1",
+      "error": null
+    },
+    {
+      "id": "F024",
+      "name": "Subagent tool",
+      "ok": true,
+      "ms": 379,
+      "detail": "agent=explore tools=read,glob,grep escalated=read,glob,grep findings=2",
+      "error": null
+    },
+    {
+      "id": "F025",
+      "name": "Notebook edit tool",
+      "ok": true,
+      "ms": 1,
+      "detail": "cells=3 editedCell=# changed",
+      "error": null
+    },
+    {
+      "id": "F026",
+      "name": "Ask-question tool",
+      "ok": true,
+      "ms": 0,
+      "detail": "pending=1 answer=b",
+      "error": null
+    },
+    {
+      "id": "F027",
+      "name": "Plan-mode exit tool",
+      "ok": true,
+      "ms": 1,
+      "detail": "modeWhilePending=plan after=accept-edits",
+      "error": null
+    },
+    {
+      "id": "F028",
+      "name": "Image read",
+      "ok": true,
+      "ms": 0,
+      "detail": "64x32 bytes=32",
+      "error": null
+    },
+    {
+      "id": "F029",
+      "name": "PDF read",
+      "ok": true,
+      "ms": 1,
+      "detail": "pages=1 text=\"Hello Ultron PDF\"",
+      "error": null
+    },
+    {
+      "id": "F030",
+      "name": "MCP tools",
+      "ok": true,
+      "ms": 54,
+      "detail": "tools=2 add=42 echo=ultron",
+      "error": null
+    },
+    {
+      "id": "F031",
+      "name": "Skill tool",
+      "ok": true,
+      "ms": 0,
+      "detail": "loaded=demo-skill available=1",
+      "error": null
+    },
+    {
+      "id": "F032",
+      "name": "Worktree tool",
+      "ok": true,
+      "ms": 97,
+      "detail": "created=feature-x listed=2",
+      "error": null
+    },
+    {
+      "id": "F033",
+      "name": "Diagnostics tool",
+      "ok": true,
+      "ms": 119,
+      "detail": "good=0 bad=1 \"SyntaxError: Unexpected end of input\"",
+      "error": null
+    },
+    {
+      "id": "F034",
+      "name": "CLI mode",
+      "ok": true,
+      "ms": 2,
+      "detail": "parsed=hello world/3 features=89 promptResult=Ultron local model reply: say  manage=true",
+      "error": null
+    },
+    {
+      "id": "F035",
+      "name": "Piped input",
+      "ok": true,
+      "ms": 0,
+      "detail": "lines=4 bytes=18 piped=true",
+      "error": null
+    },
+    {
+      "id": "F036",
+      "name": "JSON output modes",
+      "ok": true,
+      "ms": 0,
+      "detail": "jsonResult=hello streamEvents=2",
+      "error": null
+    },
+    {
+      "id": "F037",
+      "name": "Keys store",
+      "ok": true,
+      "ms": 1,
+      "detail": "masked=sk-t...cdef rawLeaked=false",
+      "error": null
+    },
+    {
+      "id": "F038",
+      "name": "Basic window",
+      "ok": true,
+      "ms": 0,
+      "detail": "config=1200x800 restored=1111 markup=true",
+      "error": null
+    },
+    {
+      "id": "F039",
+      "name": "Permission modes",
+      "ok": true,
+      "ms": 1,
+      "detail": "{\"askWrite\":\"ask\",\"planWrite\":\"deny\",\"acceptEdit\":\"allow\",\"bypass\":\"allow\",\"autoRead\":\"allow\",\"autoRisky\":\"ask\",\"askRule\":\"ask\"}",
+      "error": null
+    },
+    {
+      "id": "F040",
+      "name": "Allow and deny rules",
+      "ok": true,
+      "ms": 0,
+      "detail": "deny=rule-mwkkui0s-39ddbebb allow=rule-mwkkui0s-c6f1b1e0 unmatched=null ask=ask edited=ok badTool=EBADTOOL badPattern=EBADPATTERN",
+      "error": null
+    },
+    {
+      "id": "F041",
+      "name": "Approval dialog",
+      "ok": true,
+      "ms": 1,
+      "detail": "decision=always persistedRules=1",
+      "error": null
+    },
+    {
+      "id": "F042",
+      "name": "Path sandbox",
+      "ok": true,
+      "ms": 0,
+      "detail": "inside=true traversal=ESANDBOX absolute=ESANDBOX explicit=ok symlinkBlocked=true",
+      "error": null
+    },
+    {
+      "id": "F043",
+      "name": "Slash commands built in",
+      "ok": true,
+      "ms": 6460,
+      "detail": "commands=67 checked=56 help=67 providers=ok",
+      "error": null
+    },
+    {
+      "id": "F044",
+      "name": "Custom slash commands",
+      "ok": true,
+      "ms": 2,
+      "detail": "commands=2 ns=rea:trace_crash renamed=selftest-renamed removed=ok missing=ENOENT",
+      "error": null
+    },
+    {
+      "id": "F045",
+      "name": "Skills",
+      "ok": true,
+      "ms": 1,
+      "detail": "builtin=3 after=4 builtinGuard=EBUILTIN removed=ok",
+      "error": null
+    },
+    {
+      "id": "F046",
+      "name": "Subagent definitions",
+      "ok": true,
+      "ms": 0,
+      "detail": "builtin=4 after=5 renamed=selftest-agent-2 builtinGuard=EBUILTIN removed=ok",
+      "error": null
+    },
+    {
+      "id": "F047",
+      "name": "Hooks",
+      "ok": true,
+      "ms": 149,
+      "detail": "ran=1 blocked=\"policy\" listed=2 empty=EEMPTY matcher=EBADMATCHER updated=true",
+      "error": null
+    },
+    {
+      "id": "F048",
+      "name": "MCP client setup",
+      "ok": true,
+      "ms": 59,
+      "detail": "added=fixture-server tools=2 status=ready stopped=stopped",
+      "error": null
+    },
+    {
+      "id": "F049",
+      "name": "Plugins",
+      "ok": true,
+      "ms": 2,
+      "detail": "installed=demo-plugin capabilities=commands,agents,skills,hooks,mcp listed=1",
+      "error": null
+    },
+    {
+      "id": "F050",
+      "name": "Layered settings",
+      "ok": true,
+      "ms": 0,
+      "detail": "model=local-model(local) theme=light(project)",
+      "error": null
+    },
+    {
+      "id": "F051",
+      "name": "Output styles",
+      "ok": true,
+      "ms": 1,
+      "detail": "styles=5 active=explanatory",
+      "error": null
+    },
+    {
+      "id": "F052",
+      "name": "Status line",
+      "ok": true,
+      "ms": 52,
+      "detail": "base=\"ultron-local · ask · workspace · build/concise · 1234 tok · $0.0567 · main · .\" custom=\"custom-status\"",
+      "error": null
+    },
+    {
+      "id": "F053",
+      "name": "Keybindings",
+      "ok": true,
+      "ms": 0,
+      "detail": "default=Escape rebound=Ctrl+. conflict=ECONFLICT",
+      "error": null
+    },
+    {
+      "id": "F054",
+      "name": "Project memory",
+      "ok": true,
+      "ms": 1,
+      "detail": "entries=2 chars=199",
+      "error": null
+    },
+    {
+      "id": "F055",
+      "name": "Saved chats and resume",
+      "ok": true,
+      "ms": 0,
+      "detail": "saved=2 listed=2 resumed=2 title=\"Selftest chat\" afterClear=0",
+      "error": null
+    },
+    {
+      "id": "F056",
+      "name": "Checkpoints and rewind",
+      "ok": true,
+      "ms": 2,
+      "detail": "snapshot=1 restored=1 content=\"original text\"",
+      "error": null
+    },
+    {
+      "id": "F057",
+      "name": "Export chat",
+      "ok": true,
+      "ms": 0,
+      "detail": "md=120b json=349b messages=2",
+      "error": null
+    },
+    {
+      "id": "F058",
+      "name": "Git integration",
+      "ok": true,
+      "ms": 94,
+      "detail": "commit=5415f58 changes=1 branch=master",
+      "error": null
+    },
+    {
+      "id": "F059",
+      "name": "Changes panel",
+      "ok": true,
+      "ms": 188,
+      "detail": "changes=663 diff=+1/-1 reverted=1 baselineIntact=true",
+      "error": null
+    },
+    {
+      "id": "F060",
+      "name": "Terminal panel",
+      "ok": true,
+      "ms": 56,
+      "detail": "output=\"ultron-terminal\"",
+      "error": null
+    },
+    {
+      "id": "F061",
+      "name": "Notifications",
+      "ok": true,
+      "ms": 5,
+      "detail": "shown=true native=true history=1 events=0",
+      "error": null
+    },
+    {
+      "id": "F062",
+      "name": "Codex-style sandbox levels",
+      "ok": true,
+      "ms": 1,
+      "detail": "roWrite=false roBash=false wsOutside=false fullOutside=true",
+      "error": null
+    },
+    {
+      "id": "F063",
+      "name": "Patch tool",
+      "ok": true,
+      "ms": 1,
+      "detail": "files=2 +2/-1 a=\"alpha|BETA|gamma\"",
+      "error": null
+    },
+    {
+      "id": "F064",
+      "name": "Agents.md reading",
+      "ok": true,
+      "ms": 0,
+      "detail": "files=3 rules=5 userScope=true",
+      "error": null
+    },
+    {
+      "id": "F065",
+      "name": "Build and Plan agents",
+      "ok": true,
+      "ms": 2,
+      "detail": "buildWrite=true planWrite=false writeGated=true renamed=selftest-agent-2 builtinGuard=EBUILTIN removed=ok",
+      "error": null
+    },
+    {
+      "id": "F066",
+      "name": "Custom providers",
+      "ok": true,
+      "ms": 9,
+      "detail": "provider=selftest-provider reply=\"custom-ok: ping\" maskedKey=sk-c...3456 protocols=true discovered=2 fallback=default-model manage=true",
+      "error": null
+    },
+    {
+      "id": "F067",
+      "name": "Reasoning display",
+      "ok": true,
+      "ms": 0,
+      "detail": "reasoning=2 chunks text=1 label=\"Thought for 2s\" collapsed=true",
+      "error": null
+    },
+    {
+      "id": "F068",
+      "name": "Cache-friendly prompts",
+      "ok": true,
+      "ms": 1,
+      "detail": "prefixEqual=true reused=true bytes=235 changedHash=true",
+      "error": null
+    },
+    {
+      "id": "F069",
+      "name": "Sidebar and sessions UI",
+      "ok": true,
+      "ms": 0,
+      "detail": "sessions=3 groups=2 searchHits=1 activeClass=true",
+      "error": null
+    },
+    {
+      "id": "F070",
+      "name": "Chat pane markdown",
+      "ok": true,
+      "ms": 0,
+      "detail": "blocks=1 copyButtons=1 escaped=true html=709b",
+      "error": null
+    },
+    {
+      "id": "F071",
+      "name": "Prompt box",
+      "ok": true,
+      "ms": 1,
+      "detail": "recalled=\"second prompt\" older=\"first prompt\" attachments=1 send=true",
+      "error": null
+    },
+    {
+      "id": "F072",
+      "name": "File mentions",
+      "ok": true,
+      "ms": 15,
+      "detail": "indexed=8002 specHits=12 f001Hits=1 query=\"spe\" inserted=\"please look at @SPEC.md \"",
+      "error": null
+    },
+    {
+      "id": "F073",
+      "name": "Image paste",
+      "ok": true,
+      "ms": 0,
+      "detail": "pasted=120x80 bytes=32 clipboard=1 rejected=EFORMAT",
+      "error": null
+    },
+    {
+      "id": "F074",
+      "name": "Tool call cards",
+      "ok": true,
+      "ms": 0,
+      "detail": "running=true done=done duration=0ms errorHtml=true",
+      "error": null
+    },
+    {
+      "id": "F075",
+      "name": "Todo display",
+      "ok": true,
+      "ms": 1,
+      "detail": "total=3 items=3 done=1 percent=33%",
+      "error": null
+    },
+    {
+      "id": "F076",
+      "name": "Slash autocomplete",
+      "ok": true,
+      "ms": 0,
+      "detail": "query=\"co\" matches=cost,config,compact,connect,context,commands inserted=\"/compact \" active=true",
+      "error": null
+    },
+    {
+      "id": "F077",
+      "name": "Preview panel",
+      "ok": true,
+      "ms": 1,
+      "detail": "kind=file title=\"preview.html\" iframe=true reload=ok",
+      "error": null
+    },
+    {
+      "id": "F078",
+      "name": "Settings screen",
+      "ok": true,
+      "ms": 0,
+      "detail": "tabs=5 fields=3 persisted=persisted-value about=true storeRecovered=true",
+      "error": null
+    },
+    {
+      "id": "F079",
+      "name": "Themes",
+      "ok": true,
+      "ms": 1,
+      "detail": "lightBg=#ffffff darkBg=#0f1115 toggled=light contrast=17.76",
+      "error": null
+    },
+    {
+      "id": "F080",
+      "name": "Layout CSS",
+      "ok": true,
+      "ms": 1,
+      "detail": "file=7721 lines missingVars=0 base=280px changed=true chatWidth=\"calc(100vw - 360px - 420px)\"",
+      "error": null
+    },
+    {
+      "id": "F081",
+      "name": "Fast start",
+      "ok": true,
+      "ms": 402,
+      "detail": "firstPaint=0ms boot=0ms deferred=2 deferredMs=401ms",
+      "error": null
+    },
+    {
+      "id": "F082",
+      "name": "Parallel tools",
+      "ok": true,
+      "ms": 120,
+      "detail": "wall=120ms elapsed=120ms sequential=240ms peak=3 ok=2 failed=1",
+      "error": null
+    },
+    {
+      "id": "F084",
+      "name": "Name and icon",
+      "ok": true,
+      "ms": 0,
+      "detail": "name=Ultron icon=1831b clean=true title=\"Ultron\" checks=5/5",
+      "error": null
+    },
+    {
+      "id": "F085",
+      "name": "Installer and shortcut",
+      "ok": true,
+      "ms": 2,
+      "detail": "file=ultron.desktop executable=true icon=true checks=5/5",
+      "error": null
+    },
+    {
+      "id": "F086",
+      "name": "Visual comparison",
+      "ok": true,
+      "ms": 2,
+      "detail": "identical=100 onePixelDiff=93.75% regions=1 sizeMismatch=false thresholdPass=true",
+      "error": null
+    },
+    {
+      "id": "F087",
+      "name": "Version saves",
+      "ok": true,
+      "ms": 146,
+      "detail": "tag=f087-v1.0.0 hash=279d268 tags=1 exists=true",
+      "error": null
+    },
+    {
+      "id": "F088",
+      "name": "Step log",
+      "ok": true,
+      "ms": 4,
+      "detail": "before=85541b after=85631b delta=90b tail=5 found=1",
+      "error": null
+    },
+    {
+      "id": "F089",
+      "name": "End-to-end sweep",
+      "ok": true,
+      "ms": 9357,
+      "detail": "ran=88 passed=88 failed=0 duration=9356ms checklistTicks=89 crosses=0",
+      "error": null
+    }
+  ]
+}

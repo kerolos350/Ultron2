@@ -1,0 +1,4 @@
+{
+  "available": false,
+  "reason": "Screenshot capture requires the Electron renderer; run npm run selfcheck from the desktop app."
+}

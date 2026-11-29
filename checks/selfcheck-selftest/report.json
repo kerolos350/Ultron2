@@ -1,0 +1,362 @@
+{
+  "generatedAt": "2026-11-29T02:12:22.514Z",
+  "startedAt": "2026-11-29T02:12:22.388Z",
+  "durationMs": 126,
+  "node": "v26.13.1",
+  "platform": "linux-x64",
+  "root": "/home/dark/Documents/GitHub/Ultron2",
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "zeroErrors": true,
+  "functions": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "declared": 9,
+    "helpers": 12,
+    "zeroErrors": true
+  },
+  "memory": {
+    "rss": 212578304,
+    "heapUsed": 36842248,
+    "heapTotal": 94773248,
+    "external": 11560730
+  },
+  "results": [
+    {
+      "id": "F001",
+      "name": "Agent loop",
+      "ok": true,
+      "ms": 2,
+      "detail": "turns=2 toolResult=true system=true final=final answer · functions 6/6",
+      "error": null,
+      "skipped": false,
+      "functions": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "declared": 4,
+        "helpers": 2
+      }
+    },
+    {
+      "id": "F014",
+      "name": "Write tool",
+      "ok": true,
+      "ms": 2,
+      "detail": "created=false guarded=EREADFIRST added=2 · functions 1/1",
+      "error": null,
+      "skipped": false,
+      "functions": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 0
+      }
+    },
+    {
+      "id": "F055",
+      "name": "Saved chats and resume",
+      "ok": true,
+      "ms": 1,
+      "detail": "saved=2 listed=3 resumed=2 title=\"Selftest chat\" afterClear=0 · functions 7/7",
+      "error": null,
+      "skipped": false,
+      "functions": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "declared": 2,
+        "helpers": 5
+      }
+    },
+    {
+      "id": "F070",
+      "name": "Chat pane markdown",
+      "ok": true,
+      "ms": 0,
+      "detail": "blocks=1 copyButtons=1 escaped=true colored=true html=917b · functions 4/4",
+      "error": null,
+      "skipped": false,
+      "functions": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 3
+      }
+    },
+    {
+      "id": "F082",
+      "name": "Parallel tools",
+      "ok": true,
+      "ms": 121,
+      "detail": "wall=121ms elapsed=120ms sequential=240ms peak=3 ok=2 failed=1 · functions 3/3",
+      "error": null,
+      "skipped": false,
+      "functions": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "declared": 1,
+        "helpers": 2
+      }
+    }
+  ],
+  "functionResults": [
+    {
+      "id": "F001.appendResult",
+      "feature": "F001",
+      "name": "appendResult",
+      "declared": true,
+      "helper": false,
+      "callable": true,
+      "duplicate": false,
+      "arity": 3,
+      "ok": true,
+      "detail": "callable(3 args)"
+    },
+    {
+      "id": "F001.callModel",
+      "feature": "F001",
+      "name": "callModel",
+      "declared": true,
+      "helper": false,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "callable(1 args)"
+    },
+    {
+      "id": "F001.defaultTools",
+      "feature": "F001",
+      "name": "defaultTools",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 0,
+      "ok": true,
+      "detail": "helper export · callable(0 args)"
+    },
+    {
+      "id": "F001.normalizeTools",
+      "feature": "F001",
+      "name": "normalizeTools",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "helper export · callable(1 args)"
+    },
+    {
+      "id": "F001.runTools",
+      "feature": "F001",
+      "name": "runTools",
+      "declared": true,
+      "helper": false,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "callable(1 args)"
+    },
+    {
+      "id": "F001.runTurn",
+      "feature": "F001",
+      "name": "runTurn",
+      "declared": true,
+      "helper": false,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "callable(1 args)"
+    },
+    {
+      "id": "F014.toolWrite",
+      "feature": "F014",
+      "name": "toolWrite",
+      "declared": true,
+      "helper": false,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "callable(1 args)"
+    },
+    {
+      "id": "F055.appendMessage",
+      "feature": "F055",
+      "name": "appendMessage",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "helper export · callable(1 args)"
+    },
+    {
+      "id": "F055.clearSession",
+      "feature": "F055",
+      "name": "clearSession",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "helper export · callable(1 args)"
+    },
+    {
+      "id": "F055.deleteSession",
+      "feature": "F055",
+      "name": "deleteSession",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "helper export · callable(1 args)"
+    },
+    {
+      "id": "F055.listSessions",
+      "feature": "F055",
+      "name": "listSessions",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "helper export · callable(1 args)"
+    },
+    {
+      "id": "F055.resumeSession",
+      "feature": "F055",
+      "name": "resumeSession",
+      "declared": true,
+      "helper": false,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "callable(1 args)"
+    },
+    {
+      "id": "F055.saveSession",
+      "feature": "F055",
+      "name": "saveSession",
+      "declared": true,
+      "helper": false,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "callable(1 args)"
+    },
+    {
+      "id": "F055.searchSessions",
+      "feature": "F055",
+      "name": "searchSessions",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "helper export · callable(1 args)"
+    },
+    {
+      "id": "F070.copyPayload",
+      "feature": "F070",
+      "name": "copyPayload",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "helper export · callable(1 args)"
+    },
+    {
+      "id": "F070.escapeHtml",
+      "feature": "F070",
+      "name": "escapeHtml",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "helper export · callable(1 args)"
+    },
+    {
+      "id": "F070.inline",
+      "feature": "F070",
+      "name": "inline",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "helper export · callable(1 args)"
+    },
+    {
+      "id": "F070.renderMarkdown",
+      "feature": "F070",
+      "name": "renderMarkdown",
+      "declared": true,
+      "helper": false,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "callable(1 args)"
+    },
+    {
+      "id": "F082.batchTools",
+      "feature": "F082",
+      "name": "batchTools",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "helper export · callable(1 args)"
+    },
+    {
+      "id": "F082.execute",
+      "feature": "F082",
+      "name": "execute",
+      "declared": false,
+      "helper": true,
+      "callable": true,
+      "duplicate": false,
+      "arity": 2,
+      "ok": true,
+      "detail": "helper export · callable(2 args)"
+    },
+    {
+      "id": "F082.runParallel",
+      "feature": "F082",
+      "name": "runParallel",
+      "declared": true,
+      "helper": false,
+      "callable": true,
+      "duplicate": false,
+      "arity": 1,
+      "ok": true,
+      "detail": "callable(1 args)"
+    }
+  ]
+}

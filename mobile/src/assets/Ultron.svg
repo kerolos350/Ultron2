@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="286" height="286" viewBox="0 0 286 286" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Ultron AI logo</title>
+  <desc id="desc">A futuristic crimson and graphite AI emblem.</desc>
+  <defs>
+    <linearGradient id="core" x1="57" y1="48" x2="216" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF5C63"/>
+      <stop offset="1" stop-color="#D91E38"/>
+    </linearGradient>
+    <linearGradient id="word" x1="301" y1="111" x2="830" y2="215" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#AEB8C7"/>
+    </linearGradient>
+    <filter id="glow" x="25" y="20" width="250" height="250" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <g transform="translate(0 0)">
+    <path d="M143 42 232 94v104l-89 52-89-52V94l89-52Z" stroke="#263140" stroke-width="2"/>
+    <path d="M143 63 214 104v84l-71 42-71-42v-84l71-41Z" stroke="#3A4657" stroke-width="1.5"/>
+    <path d="M143 68 208 106v76l-65 38-65-38v-76l65-38Z" fill="url(#core)" opacity=".16" filter="url(#glow)"/>
+    <path d="M143 76 201 110v68l-58 34-58-34v-68l58-34Z" stroke="url(#core)" stroke-width="3"/>
+    <path d="M143 97 183 120v48l-40 24-40-24v-48l40-23Z" fill="#111923" stroke="#F04452" stroke-width="2"/>
+    <path d="M111 151h64M143 119v64" stroke="#F04452" stroke-width="2" opacity=".7"/>
+    <path d="m143 117 30 18v38l-30 18-30-18v-38l30-18Z" stroke="#FF7078" stroke-width="1.5"/>
+    <circle cx="143" cy="153" r="8" fill="#FF5C63"/>
+    <circle cx="143" cy="153" r="3" fill="#FFF1F2"/>
+    <path d="M67 103h-13M232 103h-13M67 190h-13M232 190h-13M143 42V29M143 250v-13" stroke="#697587" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

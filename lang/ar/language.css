@@ -1,0 +1,61 @@
+/* Ultron interface language: Arabic (ar) — RTL */
+html[lang="ar"] {
+  direction: rtl;
+  --lang-dir: rtl;
+}
+
+html[lang="ar"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Script-appropriate typography; code keeps its own monospace stack. */
+html[lang="ar"] {
+  --font-sans: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, 'Geeza Pro', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* A taller line box keeps diacritics, ascenders and descenders from clipping. */
+html[lang="ar"] body {
+  line-height: 1.65;
+}
+
+html[lang="ar"] .md,
+html[lang="ar"] .welcome p,
+html[lang="ar"] .settings-body p,
+html[lang="ar"] .message {
+  line-height: 1.85;
+}
+
+/* Compact controls pin their line box to 1 so LTR labels sit tight. Arabic
+ * adds hamza marks above and descenders below the baseline, and the
+ * overflow:hidden used for ellipsis then crops the glyphs. Give the small
+ * labels a taller box so they stay complete. */
+html[lang="ar"] .control-chip,
+html[lang="ar"] .chip,
+html[lang="ar"] .chip-label,
+html[lang="ar"] .cc-badge,
+html[lang="ar"] .cc-chip,
+html[lang="ar"] .library-chip,
+html[lang="ar"] .popover-item,
+html[lang="ar"] .popover-header,
+html[lang="ar"] .popover-value,
+html[lang="ar"] .settings-tab,
+html[lang="ar"] .side-tab,
+html[lang="ar"] .btn,
+html[lang="ar"] .primary,
+html[lang="ar"] .ghost,
+html[lang="ar"] table th,
+html[lang="ar"] table td,
+html[lang="ar"] .muted,
+html[lang="ar"] .small {
+  line-height: 1.75;
+}
+
+/* Chat bubbles and the composer preview get extra leading: Naskh ascenders
+ * and descending tails are taller than the Latin faces the styles assume. */
+html[lang="ar"] .message .bubble,
+html[lang="ar"] .message.user .bubble,
+html[lang="ar"] .msg-text,
+html[lang="ar"] .preview-bubble {
+  line-height: 1.95;
+}

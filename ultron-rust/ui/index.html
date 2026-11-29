@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultron</title>
+  <!-- Browser adapter: no-op in Electron, provides window.ultron when the shell
+       is served by web/server.js. Must run before every other app script. -->
+  <script src="js/app/web-adapter.js"></script>
+  <script src="tauri-adapter.js"></script>
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <!-- Animated startup loader -->
+  <div id="u-boot" class="boot-screen" role="status" aria-live="polite">
+    <div class="boot-grid" aria-hidden="true"></div>
+    <div class="boot-mark">
+      <span class="boot-ring"></span>
+      <span class="boot-ring delay"></span>
+      <span class="boot-scan"></span>
+      <img src="assets/Ultron.svg" class="boot-logo" alt="Ultron" />
+    </div>
+    <div class="boot-word">ULTRON</div>
+    <div class="boot-status" id="u-boot-status">Booting the workspace…</div>
+    <div class="boot-track"><i id="u-boot-bar"></i></div>
+    <div class="boot-hint">Agentic coding desktop · your own keys</div>
+  </div>
+
+  <!-- Ultron desktop shell -->
+  <div id="ultron-shell" class="app-shell" data-theme="dark" data-skin="charcoal" data-view="chat" data-sidebar="chat" data-layout="sidebar">
+
+    <aside class="sidebar" id="u-sidebar" aria-label="Workspace">
+      <div class="sidebar-top-bar">
+        <div class="window-nav-group">
+          <button type="button" class="icon-btn" id="u-nav-menu" title="Main menu" aria-label="Main menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="u-toggle-sidebar" title="Collapse sidebar (Ctrl+B)" aria-label="Collapse sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="u-nav-back" title="Back" aria-label="Back">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn disabled" id="u-nav-forward" title="Forward" aria-label="Forward" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="mode-segmented-control" role="tablist" aria-label="Workspace view">
+          <button type="button" class="mode-seg-btn active" id="u-view-chat" role="tab" title="Chat view" aria-label="Chat view" aria-selected="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </button>
+          <button type="button" class="mode-seg-btn" id="u-view-code" role="tab" title="Code view" aria-label="Code view" aria-selected="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Code view side panel: agent sessions, routines, projects, recents. -->
+      <div class="sidebar-body" data-for="code">
+        <div class="sidebar-primary-actions">
+          <button type="button" class="sidebar-action-item" id="u-new-session">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>New session</span>
+          </button>
+          <button type="button" class="sidebar-action-item" id="u-open-routines">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <span>Routines</span>
+            <span class="nav-count" id="u-routines-count" hidden>0</span>
+          </button>
+          <button type="button" class="sidebar-action-item" id="u-open-customize">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <span data-i18n="nav.customize">Customize</span>
+          </button>
+        </div>
+
+        <div class="sidebar-scroll-area">
+          <section class="sidebar-section" id="u-projects-section">
+            <div class="sidebar-section-header clickable" id="u-projects-header" data-section-toggle="projects">
+              <span class="section-title-left"><span class="chevron-icon" id="u-projects-chevron">▾</span><span>Projects</span></span>
+              <button type="button" class="icon-btn sm" id="u-add-project" title="New project" aria-label="New project">+</button>
+            </div>
+            <div class="projects-list" id="u-projects"></div>
+          </section>
+
+          <section class="sidebar-section" id="u-pinned-section">
+            <div class="sidebar-section-header clickable" id="u-pinned-header" data-section-toggle="pinned">
+              <span class="section-title-left"><span class="chevron-icon" id="u-pinned-chevron">▾</span><span>Pinned</span></span>
+              <span class="sidebar-count" id="u-pinned-count">0</span>
+            </div>
+            <div class="pinned-list" id="u-pinned"></div>
+          </section>
+
+          <section class="sidebar-section" id="u-recents-section">
+            <div class="sidebar-section-header clickable" id="u-recents-header" data-section-toggle="recents">
+              <span class="section-title-left"><span class="chevron-icon" id="u-recents-chevron">▾</span><span id="u-recents-title">Recents</span></span>
+              <span class="section-header-actions">
+                <button type="button" class="icon-btn sm" id="u-recents-sort" title="Filter and sort recents" aria-label="Filter and sort recents" aria-haspopup="menu">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 5 21 5 14 13 14 20 10 18 10 13 3 5"/></svg>
+                </button>
+                <button type="button" class="icon-btn sm" id="u-search-toggle" title="Search recents" aria-label="Search recents">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+              </span>
+            </div>
+            <div class="recents-search-bar" id="u-search-bar">
+              <input type="text" class="recents-search-input" id="session-search" placeholder="Filter sessions…" autocomplete="off" />
+            </div>
+            <div class="recents-list" id="u-recents"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Chat view side panel: general assistant navigation. -->
+      <div class="sidebar-body" data-for="chat">
+        <div class="sidebar-primary-actions">
+          <button type="button" class="sidebar-action-item" id="u-chat-new">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="nav.new">New</span>
+          </button>
+          <button type="button" class="sidebar-action-item" id="u-chat-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span data-i18n="nav.search">Search</span>
+          </button>
+          <button type="button" class="sidebar-action-item" id="u-chat-projects">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <span data-i18n="nav.projects">Projects</span>
+          </button>
+          <button type="button" class="sidebar-action-item" id="u-chat-artifacts">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span data-i18n="nav.artifacts">Artifacts</span>
+          </button>
+          <button type="button" class="sidebar-action-item" id="u-chat-customize">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <span data-i18n="nav.customize">Customize</span>
+          </button>
+        </div>
+
+        <div class="sidebar-scroll-area">
+          <section class="sidebar-section" id="u-chat-projects-section">
+            <div class="sidebar-section-header clickable" id="u-chat-projects-header" data-section-toggle="chat-projects">
+              <span class="section-title-left"><span data-i18n="nav.projects">Projects</span><span class="chevron-icon section-chevron" id="u-chat-projects-chevron">›</span></span>
+              <button type="button" class="icon-btn sm" id="u-chat-add-project" title="New project" aria-label="New project">+</button>
+            </div>
+            <div class="projects-list" id="u-projects-chat"></div>
+          </section>
+
+          <section class="sidebar-section" id="u-chat-pinned-section">
+            <div class="sidebar-section-header clickable" id="u-chat-pinned-header" data-section-toggle="chat-pinned">
+              <span class="section-title-left"><span data-i18n="nav.pinned">Pinned</span><span class="chevron-icon section-chevron" id="u-chat-pinned-chevron">›</span></span>
+            </div>
+            <div class="pinned-list" id="u-pinned-chat"></div>
+          </section>
+
+          <section class="sidebar-section">
+            <div class="sidebar-section-header clickable" id="u-chat-tasks-header" data-section-toggle="chat-tasks">
+              <span class="section-title-left"><span data-i18n="nav.chats">Chats and tasks</span><span class="chevron-icon section-chevron" id="u-chat-tasks-chevron">›</span></span>
+              <span class="section-header-actions">
+                <button type="button" class="icon-btn sm" id="u-chat-sort" title="Filter and sort chats" aria-label="Filter and sort chats" aria-haspopup="menu">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 5 21 5 14 13 14 20 10 18 10 13 3 5"/></svg>
+                </button>
+                <button type="button" class="icon-btn sm" id="u-chat-filter" title="Search chats and tasks" aria-label="Search chats and tasks">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+              </span>
+            </div>
+            <div class="recents-search-bar" id="u-chat-search-bar">
+              <input type="text" class="recents-search-input" id="u-chat-search-input" placeholder="Filter chats and tasks…" autocomplete="off" />
+            </div>
+            <div class="recents-list" id="u-chats-tasks-list"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button type="button" class="update-banner" id="u-status-banner" title="Feature coverage">
+          <span class="update-left"><span class="status-dot on"></span><span id="u-banner-text">All features ready</span></span>
+          <span class="feature-pill" id="u-feature-count">89/89</span>
+        </button>
+        <div class="user-footer-row">
+          <button type="button" class="user-profile-pill" id="u-profile" title="Open profile">
+            <span class="user-avatar-blue">U</span>
+            <span class="user-name-plan"><span id="u-profile-name">Ultron</span><span class="user-plan-muted">· Local</span></span>
+          </button>
+          <span class="user-footer-actions">
+            <button type="button" class="icon-btn user-footer-btn" id="u-profile-settings" title="Settings (Ctrl+,)" aria-label="Settings">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+            </button>
+            <button type="button" class="icon-btn user-footer-btn" id="u-profile-incognito" title="Incognito chat" aria-label="Incognito chat" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 11h13l-1.6-4.4A2 2 0 0 0 15 5.2H9a2 2 0 0 0-1.9 1.4Z"/><path d="M3 11h18"/><circle cx="7.5" cy="16" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/><path d="M10.1 16h3.8"/></svg>
+            </button>
+          </span>
+        </div>
+      </div>
+      <div class="panel-resizer panel-resizer-sidebar" data-resize="sidebar" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" tabindex="0" title="Drag to resize · double-click to reset"></div>
+    </aside>
+
+    <header class="topbar" id="u-topbar">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn" id="u-open-sidebar" title="Expand sidebar (Ctrl+B)" aria-label="Expand sidebar" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+        <div class="mode-segmented-control topbar-views" id="u-topbar-views" hidden>
+          <button type="button" class="mode-seg-btn active" id="u-view-chat-top" title="Chat view" aria-label="Chat view">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </button>
+          <button type="button" class="mode-seg-btn" id="u-view-code-top" title="Code view" aria-label="Code view">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </button>
+        </div>
+        <button type="button" class="model-selector" id="u-session-heading" title="Session actions">
+          <span id="u-session-title">New session</span>
+          <span class="caret">▾</span>
+        </button>
+        <span class="branch-chip" id="u-branch" hidden></span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="tb-btn" id="u-terminal-toggle" title="Terminal (Ctrl+`)" aria-label="Terminal">&gt;_</button>
+        <button type="button" class="tb-btn" id="u-theme" title="Toggle light / dark (Ctrl+Shift+L)" aria-label="Toggle theme">☾</button>
+        <!-- The side panel opener sits directly beside the bell so both live
+             together at the right edge of the topbar. -->
+        <button type="button" class="tb-btn" id="u-panel-toggle" title="Side panel" aria-label="Side panel" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="15" y1="4" x2="15" y2="20"/></svg></button>
+        <button type="button" class="tb-btn" id="u-alerts-toggle" title="Alerts" aria-label="Alerts" aria-controls="u-alerts" aria-expanded="false"><span class="tb-bell" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="alert-count" id="u-alert-count" hidden>0</span></button>
+      </div>
+    </header>
+
+    <main class="main-pane" id="u-main-pane">
+      <section class="view-panel active" id="u-chat-view" data-view="chat">
+        <div class="chat-scroll" id="u-chat-scroll">
+          <div class="chat-inner">
+            <div class="repo-header-card" id="u-repo-header">
+              <div class="repo-path">
+                <span class="repo-folder" aria-hidden="true">▤</span>
+                <span id="u-repo-path">workspace</span>
+              </div>
+              <div class="repo-meta">
+                <span class="branch-badge" id="u-repo-branch">no branch</span>
+                <span class="repo-model" id="u-repo-model">ultron-local</span>
+              </div>
+            </div>
+
+            <div class="welcome" id="u-welcome">
+              <img src="assets/Ultron.svg" class="welcome-logo" alt="Ultron" />
+              <h1>Ultron</h1>
+              <p id="u-welcome-lead">Agentic coding with your own Gemini, OpenRouter, NVIDIA or custom keys.</p>
+              <div class="welcome-grid" id="u-welcome-cards">
+                <button type="button" class="welcome-card" data-prompt="Read SPEC.md and summarise the architecture of this repository."><strong>Build</strong><span>Read, edit and verify a repository.</span></button>
+                <button type="button" class="welcome-card" data-prompt="Make a plan for the next change, read-only, and wait for my approval."><strong>Plan</strong><span>Read-only analysis before you approve changes.</span></button>
+                <button type="button" class="welcome-card" data-settings-tab="keys"><strong>Keys</strong><span>Open Settings to store provider keys locally.</span></button>
+              </div>
+              <p class="welcome-capabilities" id="u-welcome-capabilities"></p>
+              <div class="welcome-hints" id="u-welcome-hints"><code>@</code> skills &amp; files · <code>!</code> shell command · <code>/</code> commands · <code>Ctrl+,</code> settings</div>
+            </div>
+
+            <div id="u-messages" class="messages" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="composer-region">
+          <div class="menu-host" id="u-slash"></div>
+          <div class="menu-host" id="u-mentions"></div>
+          <div class="shell-hint" id="u-shell-hint" hidden></div>
+          <div id="u-todos"></div>
+          <div id="u-choice-dock" class="choice-dock" hidden></div>
+          <div id="u-composer"></div>
+        </div>
+      </section>
+
+      <section class="view-panel subpage" id="u-routines-view" data-view="routines" hidden>
+        <div class="subpage-container" id="u-routines-body"></div>
+      </section>
+
+      <section class="view-panel subpage" id="u-customize-view" data-view="customize" hidden>
+        <div class="subpage-container" id="u-customize-body"></div>
+      </section>
+
+      <section class="view-panel subpage" id="u-artifacts-view" data-view="artifacts" hidden>
+        <div class="subpage-container">
+          <header class="cc-head">
+            <div class="cc-head-copy">
+              <h2 class="cc-title">Artifacts <span class="cc-badge">All chats</span></h2>
+              <p class="cc-sub">Files an agent writes or edits, grouped by chat. Open one to read it, or jump back to the chat that produced it.</p>
+            </div>
+            <button type="button" class="artifacts-view-close" id="u-artifacts-view-close" title="Close artifacts" aria-label="Close artifacts">×</button>
+          </header>
+          <div class="cc-toolbar">
+            <label class="cc-search"><span aria-hidden="true">⌕</span><input type="search" id="u-artifacts-search" placeholder="Search artifacts by name, path or chat" autocomplete="off" /></label>
+            <select id="u-artifacts-sort" class="cc-select" aria-label="Sort artifacts">
+              <option value="recent">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name A–Z</option>
+              <option value="size">Largest first</option>
+            </select>
+            <button type="button" class="primary library-new" id="u-artifacts-new">+ New artifact</button>
+          </div>
+          <div class="cc-chips library-chips" id="u-artifacts-chips" role="tablist" aria-label="Filter artifacts">
+            <button type="button" class="cc-chip library-chip active" data-artifact-filter="all">All</button>
+            <button type="button" class="cc-chip library-chip" data-artifact-filter="docs">Docs</button>
+            <button type="button" class="cc-chip library-chip" data-artifact-filter="code">Code</button>
+            <button type="button" class="cc-chip library-chip" data-artifact-filter="data">Data</button>
+            <button type="button" class="cc-chip library-chip" data-artifact-filter="media">Media</button>
+            <button type="button" class="cc-chip library-chip" data-artifact-filter="archived">Archived</button>
+          </div>
+          <div class="artifacts-lib-toolbar">
+            <label class="artifact-lib-selectall"><input type="checkbox" id="u-artifacts-select-all" /> Select all</label>
+            <span class="muted" id="u-artifacts-lib-summary">No files yet</span>
+            <div class="artifacts-lib-toolbar-actions">
+              <button type="button" class="danger" id="u-artifacts-delete-selected" disabled>Delete selected (0)</button>
+              <button type="button" id="u-artifacts-clear-all" disabled>Clear all</button>
+            </div>
+          </div>
+          <div class="cc-grid" id="u-artifacts-lib-list"></div>
+        </div>
+      </section>
+
+      <section class="view-panel subpage" id="u-design-view" data-view="design" hidden>
+        <div class="subpage-container">
+          <header class="cc-head">
+            <div class="cc-head-copy">
+              <h2 class="cc-title">Design systems <span class="cc-badge" id="u-design-view-badge">0</span></h2>
+              <p class="cc-sub">Reusable visual languages captured from your chats or authored by hand, applied to UI and artifact work.</p>
+            </div>
+            <button type="button" class="artifacts-view-close" id="u-design-view-close" title="Close design systems" aria-label="Close design systems">×</button>
+          </header>
+          <div class="cc-toolbar">
+            <label class="cc-search"><span aria-hidden="true">⌕</span><input type="search" id="u-design-search" placeholder="Search design systems by name, chat or description" autocomplete="off" /></label>
+            <select id="u-design-sort" class="cc-select" aria-label="Sort design systems">
+              <option value="recent">Newest first</option>
+              <option value="updated">Recently updated</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name A–Z</option>
+            </select>
+            <button type="button" class="primary library-new" id="u-design-new">+ New design system</button>
+          </div>
+          <div class="cc-chips library-chips" id="u-design-chips" role="tablist" aria-label="Filter design systems">
+            <button type="button" class="cc-chip library-chip active" data-design-filter="all">All</button>
+            <button type="button" class="cc-chip library-chip" data-design-filter="chats">From chats</button>
+            <button type="button" class="cc-chip library-chip" data-design-filter="manual">Manual</button>
+            <button type="button" class="cc-chip library-chip" data-design-filter="active">In use</button>
+          </div>
+          <div class="design-lib-summary" id="u-design-summary"></div>
+          <div class="cc-grid" id="u-design-lib-list"></div>
+        </div>
+      </section>
+
+      <section class="view-panel subpage" id="u-projects-view" data-view="projects" hidden>
+        <div class="subpage-container">
+          <header class="cc-head">
+            <div class="cc-head-copy">
+              <h2 class="cc-title">Projects <span class="cc-badge">Workspace</span></h2>
+              <p class="cc-sub">Projects group related chats and give them their own working folder and context.</p>
+            </div>
+            <button type="button" class="artifacts-view-close" id="u-projects-view-close" title="Close projects" aria-label="Close projects">×</button>
+          </header>
+          <div class="cc-toolbar">
+            <label class="cc-search"><span aria-hidden="true">⌕</span><input type="search" id="u-projects-search" placeholder="Search projects by name, folder or chat" autocomplete="off" /></label>
+            <select id="u-projects-sort" class="cc-select" aria-label="Sort projects">
+              <option value="recent">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name A–Z</option>
+              <option value="chats">Most chats</option>
+            </select>
+            <button type="button" class="primary library-new" id="u-projects-new">+ New project</button>
+          </div>
+          <div class="cc-chips library-chips" id="u-projects-chips" role="tablist" aria-label="Filter projects">
+            <button type="button" class="cc-chip library-chip active" data-project-filter="all">All</button>
+            <button type="button" class="cc-chip library-chip" data-project-filter="active">Active</button>
+            <button type="button" class="cc-chip library-chip" data-project-filter="archived">Archived</button>
+            <button type="button" class="cc-chip library-chip" data-project-filter="pinned">Pinned</button>
+          </div>
+          <div class="artifacts-lib-toolbar">
+            <label class="artifact-lib-selectall"><input type="checkbox" id="u-projects-select-all" /> Select all</label>
+            <span class="muted" id="u-projects-lib-summary"></span>
+            <div class="artifacts-lib-toolbar-actions">
+              <button type="button" class="danger" id="u-projects-delete-selected" disabled>Delete selected (0)</button>
+            </div>
+          </div>
+          <div class="cc-grid" id="u-projects-lib-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="right-panel" id="u-right-panel">
+      <div class="right-tabs" role="tablist">
+        <button type="button" class="right-tab active" data-panel="changes">Changes</button>
+        <button type="button" class="right-tab" data-panel="browser">Browser</button>
+        <button type="button" class="right-tab" data-panel="git">Git</button>
+        <button type="button" class="right-tab" data-panel="inbox">Inbox</button>
+        <button type="button" class="right-close" id="u-right-close" title="Close panel" aria-label="Close panel">×</button>
+      </div>
+      <div class="right-body" id="u-right-body"></div>
+      <div class="panel-resizer panel-resizer-left" data-resize="right" role="separator" aria-orientation="vertical" aria-label="Resize side panel" tabindex="0" title="Drag to resize · double-click to reset"></div>
+    </aside>
+
+    <!-- The bell owns this drawer. It is separate from the Changes/Browser
+         side panel so notifications never replace the work you were doing. -->
+    <aside class="notification-panel" id="u-notification-panel" hidden aria-label="Notifications">
+      <div class="notification-panel-head">
+        <span class="notification-panel-title" data-i18n="ui.notifications">Notifications</span>
+        <button type="button" class="notification-panel-close" id="u-notification-close" title="Close notifications" aria-label="Close notifications" data-i18n-title="ui.closeNotifications">×</button>
+      </div>
+      <div class="notification-panel-body" id="u-notification-body"></div>
+      <div class="panel-resizer panel-resizer-left" data-resize="notifications" role="separator" aria-orientation="vertical" aria-label="Resize notifications" tabindex="0" title="Drag to resize · double-click to reset"></div>
+    </aside>
+
+    <section class="terminal-panel" id="u-terminal-panel" hidden>
+      <div class="terminal-head">
+        <span>Terminal</span>
+        <span class="terminal-actions"><button type="button" id="u-terminal-clear">Clear</button><button type="button" id="u-terminal-close">×</button></span>
+      </div>
+      <pre id="u-terminal-output" class="terminal-output"></pre>
+      <form id="u-terminal-form" class="terminal-form" autocomplete="off">
+        <span class="term-prompt">$</span>
+        <input id="u-terminal-input" spellcheck="false" autocomplete="off" />
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="u-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="u-modal-close" title="Close" aria-label="Close">×</button>
+      <div class="modal-body" id="u-modal-body"></div>
+    </div>
+  </div>
+  <div class="notice-stack" id="u-notices">
+    <div class="toast" id="u-toast" hidden></div>
+    <div class="alert-stack" id="u-alerts" role="region" aria-label="Alerts" aria-live="polite"></div>
+  </div>
+
+  <script src="js/ui/appearance.js"></script>
+  <script src="js/ui/sound.js"></script>
+  <script src="js/ui/boot.js"></script>
+  <script src="js/ui/searchable-select.js"></script>
+  <script src="js/ui/usage.js"></script>
+  <script src="js/ui/panel-resize.js"></script>
+  <script src="js/ui/search.js"></script>
+  <script src="js/ui/incognito.js"></script>
+  <script src="js/ui/chat-extras.js"></script>
+  <script src="js/ui/browser.js"></script>
+  <script src="js/ui/settings-extra.js"></script>
+  <script src="js/ui/renderer.js"></script>
+</body>
+</html>
