@@ -40,7 +40,7 @@ function saveVersion(ctx, args = {}) {
   }
   const existing = git(cwd, ['tag', '--list', tag]);
   if (existing.stdout === tag) git(cwd, ['tag', '-d', tag]);
-  const tagged = git(cwd, ['tag', '-a', tag, '-m', `${feature}: ${label}`]);
+  const tagged = git(cwd, ['-c', 'user.email=ultron@local', '-c', 'user.name=Ultron', 'tag', '-a', tag, '-m', `${feature}: ${label}`]);
   if (!tagged.ok) return { status: 'error', code: 'EGIT', detail: tagged.stderr || 'git tag failed' };
   const hash = git(cwd, ['rev-parse', '--short', 'HEAD']).stdout;
   const entry = { feature, tag, label, hash, at: new Date().toISOString(), mode: 'git' };
