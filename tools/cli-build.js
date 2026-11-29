@@ -60,7 +60,13 @@ function buildOne(target) {
   const args = binary
     ? ['.', '--targets', target, '--out-path', tmpOut]
     : ['pkg', '.', '--targets', target, '--out-path', tmpOut];
-  const result = spawnSync(command, args, { cwd: stage, stdio: 'inherit' });
+  // On Windows, npm exposes pkg as a .cmd shim; it must be launched through
+  // cmd.exe rather than as a native executable.
+  const result = spawnSync(command, args, {
+    cwd: stage,
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
+  });
   if (result.status !== 0) throw new Error(`pkg failed for ${target} (exit ${result.status})`);
 
   const produced = fs.readdirSync(tmpOut).filter((name) => !name.endsWith('.map'));

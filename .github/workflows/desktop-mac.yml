@@ -126,10 +126,12 @@ jobs:
         run: cargo build --release
 
       - name: Smoke-test the binary
+        working-directory: ultron-rust
         run: |
           set -euo pipefail
-          ./ultron-rust/target/release/ultron --version
-          ./ultron-rust/target/release/ultron features
+          ./target/release/ultron --version
+          ./target/release/ultron --self-check
+          ./target/release/ultron features
 
       - name: Package the tarball
         run: |

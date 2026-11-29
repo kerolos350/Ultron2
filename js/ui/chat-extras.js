@@ -167,7 +167,7 @@
         decorateLong(bubble, entry.content, entry, i);
         bubble.insertAdjacentHTML('beforeend', actionBarHtml(i, entry, 'user'));
         el.classList.add('rendered-extras');
-      } else if ((entry.kind === 'assistant' || entry.kind === 'thought') && entry.at) {
+      } else if (entry.kind === 'assistant' && entry.at) {
         const bubble = $('.bubble', el);
         if (!bubble) continue;
         entry.voteKey = `${sessionId}:${i}`;

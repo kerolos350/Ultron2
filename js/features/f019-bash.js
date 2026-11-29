@@ -46,7 +46,10 @@ module.exports = {
   actions: { toolBash },
   async selftest(ctx) {
     const echo = await toolBash(ctx, { command: 'echo hi' });
-    const slow = await toolBash(ctx, { command: 'sleep 2', timeoutMs: 100, allowNonZero: true });
+    const slowCommand = process.platform === 'win32'
+      ? 'ping -n 5 127.0.0.1 >nul'
+      : 'sleep 2';
+    const slow = await toolBash(ctx, { command: slowCommand, timeoutMs: 100, allowNonZero: true });
     return { ok: echo.stdout.trim() === 'hi' && echo.exitCode === 0 && slow.timedOut === true, detail: `echo="${echo.stdout.trim()}" timedOut=${slow.timedOut}` };
   },
 };

@@ -124,16 +124,19 @@ module.exports = {
   actions: { runHooks, listHooks, saveHooks, addHook, updateHook, removeHook, EVENTS },
   async selftest(ctx) {
     saveHooks(ctx, { hooks: {} });
-    const echoCmd = process.platform === 'win32' ? 'node -e "console.log(JSON.stringify({seen:true}))"' : 'echo \'{"seen":true}\'';
+    const jsonCommand = (value) => process.platform === 'win32'
+      ? `node -e "console.log(Buffer.from('${Buffer.from(JSON.stringify(value)).toString('base64')}', 'base64').toString())"`
+      : `printf '%s' '${JSON.stringify(value)}'`;
+    const echoCmd = jsonCommand({ seen: true });
     addHook(ctx, { event: 'preTool', command: echoCmd, matcher: 'read' });
     const ok = runHooks(ctx, { event: 'preTool', tool: 'read', args: { path: 'a' } });
-    const blockCmd = process.platform === 'win32' ? 'node -e "console.log(JSON.stringify({block:true,reason:""policy"}))"' : 'echo \'{"block":true,"reason":"policy"}\'';
+    const blockCmd = jsonCommand({ block: true, reason: 'policy' });
     addHook(ctx, { event: 'preTool', command: blockCmd, matcher: 'write' });
     const blocked = runHooks(ctx, { event: 'preTool', tool: 'write', args: {} });
     const skipped = runHooks(ctx, { event: 'preTool', tool: 'read', args: {} });
     const listed = listHooks(ctx);
     const empty = addHook(ctx, { event: 'preTool', command: '   ' });
-    const badMatcher = addHook(ctx, { event: 'preTool', command: 'true', matcher: '(' });
+    const badMatcher = addHook(ctx, { event: 'preTool', command: process.platform === 'win32' ? 'node -e "process.exit(0)"' : 'true', matcher: '(' });
     const editable = listed.hooks.preTool[0];
     const updated = updateHook(ctx, { id: editable.id, event: 'postTool', command: 'echo updated', matcher: 'write', timeoutMs: 500 });
     const afterUpdate = listHooks(ctx);

@@ -116,7 +116,7 @@ module.exports = {
   actions: { bashBg, bashOutput, bashKill, bashList },
   async selftest(ctx) {
     const cmd = process.platform === 'win32'
-      ? 'for /l %i in (1,1,3) do @(echo line%i & node -e "setTimeout(()=>{},50)") & node -e "setTimeout(()=>{},2000)"'
+      ? 'echo line1 & echo line2 & echo line3 & ping -n 5 127.0.0.1 >nul'
       : 'for i in 1 2 3; do echo line$i; sleep 0.05; done; sleep 2';
     const started = bashBg(ctx, { command: cmd });
     let out = bashOutput(ctx, { id: started.id });

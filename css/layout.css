@@ -676,53 +676,76 @@ button {
 /* Opencode-style thought chain: compact collapsible blocks showing model
    reasoning interleaved with tool calls, appearing after the user prompt. */
 .thought-entry {
-  margin: 8px 0 4px;
+  margin: 9px 0 12px;
 }
 
 .thought-entry .bubble.thought {
   background: transparent;
   border: 0;
-  padding: 2px 8px;
+  padding: 0 8px;
   margin: 0;
+  max-width: 760px;
 }
 
 .thought-entry .bubble.thought details {
-  border: 0;
-  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--border) 74%, transparent);
+  background: color-mix(in srgb, var(--bg-elevated) 40%, transparent);
   padding: 0;
   margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color .16s ease, background .16s ease;
+}
+
+.thought-entry .bubble.thought details:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
 }
 
 .thought-entry .bubble.thought summary {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
+  gap: 9px;
+  min-height: 34px;
+  padding: 6px 11px;
   cursor: pointer;
   font-size: 12px;
-  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: var(--text-secondary, var(--text-muted));
   outline: none;
   list-style: none;
+  user-select: none;
 }
 
-/* Sparkle glyph + rotating chevron so the thought chain reads as a
-   collapsible disclosure, matching opencode. */
+.thought-entry .bubble.thought summary:hover,
+.thought-entry .bubble.thought summary:focus-visible {
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg-elevated) 72%, transparent);
+}
+
+/* A quiet sparkle and a true disclosure chevron make the reasoning control
+   distinct from a normal message without pulling focus from the answer. */
 .thought-entry .bubble.thought summary::before {
   content: '✳';
-  font-size: 11px;
-  opacity: 0.65;
+  font-size: 12px;
+  color: var(--accent);
+  opacity: .8;
 }
 
 .thought-entry .bubble.thought summary::after {
-  content: '▾';
+  content: '';
+  width: 6px;
+  height: 6px;
   margin-left: auto;
-  font-size: 10px;
-  opacity: 0.6;
-  transition: transform 120ms ease;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  opacity: .65;
+  transition: transform 140ms ease;
 }
 
 .thought-entry .bubble.thought details[open] summary::after {
-  transform: rotate(180deg);
+  transform: rotate(225deg) translate(-1px, -1px);
 }
 
 .thought-entry .bubble.thought summary::-webkit-details-marker {
@@ -735,23 +758,21 @@ button {
 
 .thought-entry .bubble.thought pre {
   margin: 0;
-  padding: 8px 12px;
+  padding: 11px 14px 13px;
   font-family: inherit;
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 12.5px;
+  line-height: 1.65;
   color: var(--text-secondary, var(--text-muted));
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-top: 0;
-  border-radius: 0 0 8px 8px;
+  background: color-mix(in srgb, var(--bg-elevated) 74%, transparent);
+  border-top: 1px solid var(--border);
   white-space: pre-wrap;
   word-break: break-word;
+  max-height: 320px;
+  overflow: auto;
 }
 
 .thought-entry .bubble.thought details[open] summary {
-  border-radius: 8px 8px 0 0;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 0;
+  color: var(--text);
 }
 
 .dots {

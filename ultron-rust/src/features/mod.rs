@@ -33,6 +33,7 @@ pub mod webtools;
 use crate::state::SharedState;
 use serde::Serialize;
 use serde_json::{json, Value};
+use std::path::Path;
 
 /// A single feature catalogue entry. Mirrors `registry.manifest()` in the JS app.
 #[derive(Debug, Clone, Serialize)]
@@ -465,6 +466,15 @@ fn save_window_state(state: &SharedState, args: &Value) -> Result<Value, String>
 
 /// A deterministic self-test that exercises the Rust core and reports results.
 fn self_check(state: &SharedState) -> Result<Value, String> {
+    // Feature probes intentionally use Cargo.toml and other relative paths. A
+    // packaged CLI may be launched from any directory, so anchor the test at
+    // the Rust project root rather than the caller's current working directory.
+    let original_dir = std::env::current_dir().ok();
+    let test_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if let Err(error) = std::env::set_current_dir(test_dir) {
+        return Err(format!("cannot enter Rust project directory {}: {error}", test_dir.display()));
+    }
+
     let mut results: Vec<Value> = Vec::new();
     let mut pass = |id: &str, name: &str, ok: bool, detail: String| {
         results.push(json!({ "id": id, "name": name, "ok": ok, "detail": detail }));
@@ -692,6 +702,9 @@ fn self_check(state: &SharedState) -> Result<Value, String> {
         .filter(|r| r.get("ok").and_then(Value::as_bool) == Some(true))
         .count();
     let total = results.len();
+    if let Some(original_dir) = original_dir {
+        let _ = std::env::set_current_dir(original_dir);
+    }
     Ok(json!({
         "status": "ok",
         "passed": passed,
