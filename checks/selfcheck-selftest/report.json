@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-29T02:51:26.561Z",
-  "startedAt": "2026-11-29T02:51:26.432Z",
-  "durationMs": 129,
+  "generatedAt": "2026-11-29T02:54:24.505Z",
+  "startedAt": "2026-11-29T02:54:24.377Z",
+  "durationMs": 128,
   "node": "v26.13.1",
   "platform": "linux-x64",
   "root": "/home/dark/Documents/GitHub/Ultron2",
@@ -18,9 +18,9 @@
     "zeroErrors": true
   },
   "memory": {
-    "rss": 226156544,
-    "heapUsed": 36847704,
-    "heapTotal": 94511104,
+    "rss": 205508608,
+    "heapUsed": 37106936,
+    "heapTotal": 95297536,
     "external": 11560730
   },
   "results": [
@@ -44,7 +44,7 @@
       "id": "F014",
       "name": "Write tool",
       "ok": true,
-      "ms": 3,
+      "ms": 2,
       "detail": "created=false guarded=EREADFIRST added=2 · functions 1/1",
       "error": null,
       "skipped": false,
@@ -76,7 +76,7 @@
       "id": "F070",
       "name": "Chat pane markdown",
       "ok": true,
-      "ms": 1,
+      "ms": 0,
       "detail": "blocks=1 copyButtons=1 escaped=true colored=true html=917b · functions 4/4",
       "error": null,
       "skipped": false,
@@ -92,8 +92,8 @@
       "id": "F082",
       "name": "Parallel tools",
       "ok": true,
-      "ms": 120,
-      "detail": "wall=120ms elapsed=120ms sequential=240ms peak=3 ok=2 failed=1 · functions 3/3",
+      "ms": 121,
+      "detail": "wall=121ms elapsed=121ms sequential=242ms peak=3 ok=2 failed=1 · functions 3/3",
       "error": null,
       "skipped": false,
       "functions": {
