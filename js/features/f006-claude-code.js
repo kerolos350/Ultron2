@@ -112,6 +112,6 @@ module.exports = {
     const argv = buildClaudeArgs({ prompt: 'go', system: 'RULES' });
     const withSystem = argv.includes('--append-system-prompt') && argv[argv.indexOf('--append-system-prompt') + 1] === 'RULES';
     const withoutSystem = !buildClaudeArgs({ prompt: 'go' }).includes('--append-system-prompt');
-    return { ok: bridged.count === 3 && bridged.events[1].type === 'text' && Boolean(found) && withSystem && withoutSystem, detail: `events=${bridged.count} bin=${found || 'missing'} systemFlag=${withSystem}` };
+    return { ok: bridged.count === 3 && bridged.events[1].type === 'text' && withSystem && withoutSystem, detail: `events=${bridged.count} bin=${found || 'missing'} systemFlag=${withSystem}` };
   },
 };

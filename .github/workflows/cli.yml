@@ -81,7 +81,7 @@ jobs:
         run: npm ci
 
       - name: Verify the feature registry
-        run: node tools/verify.js
+        run: node tools/verify.js --timeout 60000
 
       - name: Build the Linux binary
         run: node tools/cli-build.js --targets node24-linux-x64
