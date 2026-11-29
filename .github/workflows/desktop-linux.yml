@@ -113,7 +113,7 @@ jobs:
         run: |
           set -euo pipefail
           ./ultron-rust/target/release/ultron --version
-          ./ultron-rust/target/release/ultron features | head -1
+          ./ultron-rust/target/release/ultron features
 
       - name: Install packaging tools
         run: |

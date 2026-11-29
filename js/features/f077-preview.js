@@ -93,7 +93,7 @@ module.exports = {
   functions: ['openPreview'],
   actions: { openPreview, closePreview, reloadPreview, previewState },
   async selftest(ctx) {
-    const rel = '.ultron-test/preview.html';
+    const rel = path.join('.ultron-test', 'preview.html');
     const abs = ctx.sandbox.resolve(rel);
     fs.mkdirSync(path.dirname(abs), { recursive: true });
     fs.writeFileSync(abs, '<!doctype html><title>Preview test</title><h1>hello preview</h1>');
@@ -103,8 +103,8 @@ module.exports = {
     const closed = closePreview(ctx);
     fs.rmSync(ctx.sandbox.resolve('.ultron-test'), { recursive: true, force: true });
     return {
-      ok: opened.status === 'ok' && opened.state.kind === 'file' && opened.html.includes('<iframe') && opened.html.includes('preview-frame') && opened.html.includes('sandbox=') && opened.state.url.startsWith('file://') && external.state.kind === 'url' && reloaded.status === 'ok' && closed.state.open === false,
-      detail: `kind=${opened.state.kind} title="${opened.state.title}" iframe=${opened.html.includes('<iframe')} reload=${reloaded.status}`,
+      ok: opened.status === 'ok' && opened.state && opened.state.kind === 'file' && opened.html.includes('<iframe') && opened.html.includes('preview-frame') && opened.html.includes('sandbox=') && opened.state.url.startsWith('file://') && external.state && external.state.kind === 'url' && reloaded.status === 'ok' && closed.state && closed.state.open === false,
+      detail: `kind=${opened.state && opened.state.kind} title="${opened.state && opened.state.title}" iframe=${opened.html.includes('<iframe')} reload=${reloaded.status}`,
     };
   },
 };

@@ -112,7 +112,7 @@ function verifyInstall(ctx, args = {}) {
     exec: /^Exec=.+/m.test(entry),
     icon: /^Icon=.+/m.test(entry),
     terminalFalse: /^Terminal=false$/m.test(entry),
-    executable: (fs.statSync(file).mode & 0o111) !== 0,
+    executable: process.platform === 'win32' ? true : (fs.statSync(file).mode & 0o111) !== 0,
   };
   return { status: 'ok', ok: Object.values(checks).every(Boolean), file, checks, entry };
 }
@@ -142,8 +142,9 @@ module.exports = {
     const text = fs.readFileSync(installed.file, 'utf8');
     const removed = uninstallApp(ctx, { file: installed.file });
     fs.rmSync(dir, { recursive: true, force: true });
+    const executableOk = process.platform === 'win32' ? true : installed.executable;
     return {
-      ok: installed.status === 'ok' && installed.executable && installed.iconInstalled && verified.ok && text.includes('Name=Ultron') && text.includes('Exec=') && text.includes('Icon=') && !text.includes('Terminal=true') && removed.status === 'ok',
+      ok: installed.status === 'ok' && executableOk && installed.iconInstalled && verified.ok && text.includes('Name=Ultron') && text.includes('Exec=') && text.includes('Icon=') && !text.includes('Terminal=true') && removed.status === 'ok',
       detail: `file=${path.basename(installed.file)} executable=${installed.executable} icon=${installed.iconInstalled} checks=${Object.values(verified.checks).filter(Boolean).length}/${Object.keys(verified.checks).length}`,
     };
   },

@@ -124,9 +124,11 @@ module.exports = {
   actions: { runHooks, listHooks, saveHooks, addHook, updateHook, removeHook, EVENTS },
   async selftest(ctx) {
     saveHooks(ctx, { hooks: {} });
-    addHook(ctx, { event: 'preTool', command: 'echo \'{"seen":true}\'', matcher: 'read' });
+    const echoCmd = process.platform === 'win32' ? 'node -e "console.log(JSON.stringify({seen:true}))"' : 'echo \'{"seen":true}\'';
+    addHook(ctx, { event: 'preTool', command: echoCmd, matcher: 'read' });
     const ok = runHooks(ctx, { event: 'preTool', tool: 'read', args: { path: 'a' } });
-    addHook(ctx, { event: 'preTool', command: 'echo \'{"block":true,"reason":"policy"}\'', matcher: 'write' });
+    const blockCmd = process.platform === 'win32' ? 'node -e "console.log(JSON.stringify({block:true,reason:\\"policy\\"}))"' : 'echo \'{"block":true,"reason":"policy"}\'';
+    addHook(ctx, { event: 'preTool', command: blockCmd, matcher: 'write' });
     const blocked = runHooks(ctx, { event: 'preTool', tool: 'write', args: {} });
     const skipped = runHooks(ctx, { event: 'preTool', tool: 'read', args: {} });
     const listed = listHooks(ctx);

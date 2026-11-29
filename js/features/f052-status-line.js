@@ -47,7 +47,7 @@ module.exports = {
   actions: { renderStatus, setStatusCommand, gitBranch },
   async selftest(ctx) {
     const base = renderStatus(ctx, { tokens: 1234, cost: 0.0567, branch: 'main' });
-    setStatusCommand(ctx, { command: 'echo "custom-status"' });
+    setStatusCommand(ctx, { command: 'echo custom-status' });
     const custom = renderStatus(ctx);
     setStatusCommand(ctx, { command: null });
     return { ok: base.text.includes('1234 tok') && base.text.includes('0.0567') && base.text.includes('main') && custom.text === 'custom-status', detail: `base="${base.text.slice(0, 80)}" custom="${custom.text}"` };

@@ -115,7 +115,10 @@ module.exports = {
   functions: ['bashBg', 'bashOutput', 'bashKill'],
   actions: { bashBg, bashOutput, bashKill, bashList },
   async selftest(ctx) {
-    const started = bashBg(ctx, { command: 'for i in 1 2 3; do echo line$i; sleep 0.05; done; sleep 2' });
+    const cmd = process.platform === 'win32'
+      ? 'for /l %i in (1,1,3) do @(echo line%i & node -e "setTimeout(()=>{},50)") & node -e "setTimeout(()=>{},2000)"'
+      : 'for i in 1 2 3; do echo line$i; sleep 0.05; done; sleep 2';
+    const started = bashBg(ctx, { command: cmd });
     let out = bashOutput(ctx, { id: started.id });
     for (let i = 0; i < 40 && !out.output.includes('line3'); i++) {
       await new Promise((r) => setTimeout(r, 50));

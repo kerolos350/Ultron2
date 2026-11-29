@@ -151,7 +151,7 @@ module.exports = {
   functions: ['renderChanges'],
   actions: { markBaseline, renderChanges, acceptChanges, revertChanges },
   async selftest(ctx) {
-    const rel = '.ultron-test/changes.txt';
+    const rel = path.join('.ultron-test', 'changes.txt');
     const abs = ctx.sandbox.resolve(rel);
     /* Marking a baseline deletes the previous one, and "Run self-check" is
      * reachable from both the tray menu and Settings. A self-check therefore

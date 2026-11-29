@@ -1,13 +1,13 @@
 # CHECKLIST.md
 
-Generated: 2026-11-29T02:56:49.146Z
+Generated: 2026-11-29T03:09:57.564Z
 Sweep: 104/104 features passed · 0 failed (F089 writes its own row)
 Functions: 438/438 passed · 0 failed
 
 | ID | Feature | Functions | Result | Evidence |
 |---|---|---|---|---|
 | F001 | Agent loop | 6/6 | ✓ | turns=2 toolResult=true system=true final=final answer · functions 6/6 |
-| F002 | Streaming output | 3/3 | ✓ | chunks=24 firstPaint=1ms exact=true · functions 3/3 |
+| F002 | Streaming output | 3/3 | ✓ | chunks=24 firstPaint=0ms exact=true · functions 3/3 |
 | F003 | Gemini adapter | 4/4 | ✓ | systemInstruction=true reply=Gemini (gemini-2.5-flash) simulated repl models=5(catalog) fallback=gemini-2.5-flash · functions 4/4 |
 | F004 | OpenRouter adapter | 4/4 | ✓ | toolMapping=1 parsedArgs=a · functions 4/4 |
 | F005 | NVIDIA adapter | 3/3 | ✓ | 1 models (catalog), reply=NVIDIA (nvidia/nemotron-3-nano-omni-30b-a3b-reason, prefixed=deepseek-ai/deepseek-v4.1-flash · functions 3/3 |
@@ -45,7 +45,7 @@ Functions: 438/438 passed · 0 failed
 | F037 | Keys store | 6/6 | ✓ | masked=sk-t...cdef rawLeaked=false legacy=nvapi-legacy-plaintext · functions 6/6 |
 | F038 | Basic window | 3/3 | ✓ | config=1200x800 restored=1111 markup=true · functions 3/3 |
 | F039 | Permission modes | 4/4 | ✓ | {"askWrite":"ask","planWrite":"deny","acceptEdit":"allow","bypass":"allow","autoRead":"allow","autoRisky":"ask","askRule":"ask"} · functions 4/4 |
-| F040 | Allow and deny rules | 5/5 | ✓ | deny=rule-mx1900p4-057d563d allow=rule-mx1900p5-23959ba3 unmatched=null ask=ask edited=ok badTool=EBADTOOL badPattern=EBADPATTERN · functions 5/5 |
+| F040 | Allow and deny rules | 5/5 | ✓ | deny=rule-mx19gx2o-ef7a41a2 allow=rule-mx19gx2o-0393cdcb unmatched=null ask=ask edited=ok badTool=EBADTOOL badPattern=EBADPATTERN · functions 5/5 |
 | F041 | Approval dialog | 4/4 | ✓ | decision=always persistedRules=1 · functions 4/4 |
 | F042 | Path sandbox | 4/4 | ✓ | inside=true traversal=ESANDBOX absolute=ESANDBOX explicit=ok symlinkBlocked=true · functions 4/4 |
 | F043 | Slash commands built in | 2/2 | ✓ | commands=73 checked=59 help=73 providers=ok · functions 2/2 |
@@ -63,7 +63,7 @@ Functions: 438/438 passed · 0 failed
 | F055 | Saved chats and resume | 7/7 | ✓ | saved=2 listed=3 resumed=2 title="Selftest chat" afterClear=0 · functions 7/7 |
 | F056 | Checkpoints and rewind | 4/4 | ✓ | snapshot=1 restored=1 content="original text" · functions 4/4 |
 | F057 | Export chat | 2/2 | ✓ | md=120b json=349b messages=2 · functions 2/2 |
-| F058 | Git integration | 9/9 | ✓ | commit=d5a0e42 changes=2 branch=master snapshot=1 · functions 9/9 |
+| F058 | Git integration | 9/9 | ✓ | commit=9a7aa10 changes=2 branch=master snapshot=1 · functions 9/9 |
 | F059 | Changes panel | 4/4 | ✓ | changes=765 diff=+1/-1 reverted=1 baselineIntact=true · functions 4/4 |
 | F060 | Terminal panel | 5/5 | ✓ | output="ultron-terminal" · functions 5/5 |
 | F061 | Notifications | 4/4 | ✓ | shown=true native=false history=1 events=1 · functions 4/4 |
@@ -87,13 +87,13 @@ Functions: 438/438 passed · 0 failed
 | F079 | Themes | 6/6 | ✓ | lightBg=#ffffff darkBg=#0f1115 toggled=light contrast=17.76 · functions 6/6 |
 | F080 | Layout CSS | 5/5 | ✓ | file=12265 lines missingVars=0 base=280px changed=true chatWidth="calc(100vw - 360px - 420px)" · functions 5/5 |
 | F081 | Fast start | 7/7 | ✓ | firstPaint=0ms boot=0ms deferred=2 deferredMs=401ms · functions 7/7 |
-| F082 | Parallel tools | 3/3 | ✓ | wall=120ms elapsed=120ms sequential=240ms peak=3 ok=2 failed=1 · functions 3/3 |
-| F083 | Self-check harness | 1/1 | ✓ | ran=5 passed=5 failed=0 functions=21/21 duration=124ms artifacts=7 · functions 1/1 |
+| F082 | Parallel tools | 3/3 | ✓ | wall=120ms elapsed=119ms sequential=238ms peak=3 ok=2 failed=1 · functions 3/3 |
+| F083 | Self-check harness | 1/1 | ✓ | ran=5 passed=5 failed=0 functions=21/21 duration=128ms artifacts=7 · functions 1/1 |
 | F084 | Name and icon | 3/3 | ✓ | name=Ultron icon=1831b clean=true title="Ultron" checks=5/5 · functions 3/3 |
 | F085 | Installer and shortcut | 5/5 | ✓ | file=ultron.desktop executable=true icon=true checks=5/5 · functions 5/5 |
 | F086 | Visual comparison | 5/5 | ✓ | identical=100 onePixelDiff=93.75% regions=1 sizeMismatch=false thresholdPass=true · functions 5/5 |
-| F087 | Version saves | 3/3 | ✓ | tag=f087-v1.0.0 hash=0de5861 tags=1 exists=true mode=git · functions 3/3 |
-| F088 | Step log | 4/4 | ✓ | before=124804b after=124894b delta=90b tail=5 found=1 · functions 4/4 |
+| F087 | Version saves | 3/3 | ✓ | tag=f087-v1.0.0 hash=edda7bb tags=1 exists=true mode=git · functions 3/3 |
+| F088 | Step log | 4/4 | ✓ | before=124984b after=125074b delta=90b tail=5 found=1 · functions 4/4 |
 | F090 | Agentic workflows | 9/9 | ✓ | tasks=7 plan=planning:planning-model,coding:ultron-local,review:ultron-local parallel=ok/32ms models=planning-model+review-model seq=ok delegate=vision-model sa |
 | F091 | File viewer | 2/2 | ✓ | md=markdown/true html=html txt=3l image=image binary=EBINARY missing=ENOENT sandbox=EPATH · functions 2/2 |
 | F092 | Config file | 5/5 | ✓ | providers=1 models=2 key=config:acme setting=acme:free-model:free · functions 5/5 |
@@ -109,7 +109,7 @@ Functions: 438/438 passed · 0 failed
 | F103 | Web search skill | 4/4 | ✓ | skill=web-search page=https://duckduckgo.com/?q=ultron%20web%2 results=2 · functions 4/4 |
 | F104 | Markdown attachments | 4/4 | ✓ | md=markdown txt=text blocks=1 · functions 4/4 |
 | F105 | Live thinking | 5/5 | ✓ | reasoning=think calls=1 tool=read · functions 5/5 |
-| F089 | End-to-end sweep | 4/4 | ✓ | full sweep executed in 8096ms |
+| F089 | End-to-end sweep | 4/4 | ✓ | full sweep executed in 8301ms |
 
 ## Failures
 

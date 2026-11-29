@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-29T02:56:56.236Z",
-  "startedAt": "2026-11-29T02:56:56.112Z",
-  "durationMs": 124,
+  "generatedAt": "2026-11-29T03:10:04.632Z",
+  "startedAt": "2026-11-29T03:10:04.504Z",
+  "durationMs": 128,
   "node": "v26.13.1",
   "platform": "linux-x64",
   "root": "/home/dark/Documents/GitHub/Ultron2",
@@ -18,9 +18,9 @@
     "zeroErrors": true
   },
   "memory": {
-    "rss": 205955072,
-    "heapUsed": 36902624,
-    "heapTotal": 93986816,
+    "rss": 214495232,
+    "heapUsed": 36851328,
+    "heapTotal": 93462528,
     "external": 11560730
   },
   "results": [
@@ -44,7 +44,7 @@
       "id": "F014",
       "name": "Write tool",
       "ok": true,
-      "ms": 1,
+      "ms": 3,
       "detail": "created=false guarded=EREADFIRST added=2 · functions 1/1",
       "error": null,
       "skipped": false,
@@ -60,7 +60,7 @@
       "id": "F055",
       "name": "Saved chats and resume",
       "ok": true,
-      "ms": 0,
+      "ms": 1,
       "detail": "saved=2 listed=3 resumed=2 title=\"Selftest chat\" afterClear=0 · functions 7/7",
       "error": null,
       "skipped": false,
@@ -92,7 +92,7 @@
       "id": "F082",
       "name": "Parallel tools",
       "ok": true,
-      "ms": 120,
+      "ms": 121,
       "detail": "wall=120ms elapsed=120ms sequential=240ms peak=3 ok=2 failed=1 · functions 3/3",
       "error": null,
       "skipped": false,

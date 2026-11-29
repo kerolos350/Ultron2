@@ -7,7 +7,17 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+#[cfg(unix)]
+fn ignore_sigpipe() {
+    unsafe {
+        libc::signal(libc::SIGPIPE, libc::SIG_DFL);
+    }
+}
+
 fn main() {
+    #[cfg(unix)]
+    ignore_sigpipe();
+
     let args: Vec<String> = std::env::args().skip(1).collect();
     let first = args.first().map(|arg| arg.as_str()).unwrap_or("");
 

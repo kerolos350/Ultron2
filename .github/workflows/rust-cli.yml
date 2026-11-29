@@ -56,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           ./ultron-rust/target/release/ultron --version
-          ./ultron-rust/target/release/ultron features | head -1
+          ./ultron-rust/target/release/ultron features
           ./ultron-rust/target/release/ultron --help >/dev/null
 
       - name: Install packaging tools
@@ -178,7 +178,7 @@ jobs:
         run: |
           set -euo pipefail
           ./ultron-rust/target/release/ultron --version
-          ./ultron-rust/target/release/ultron features | head -1
+          ./ultron-rust/target/release/ultron features
 
       - name: Package the tarball
         run: |
