@@ -361,16 +361,77 @@ fn cap(text: &str) -> String {
     }
 }
 
-fn wrap_text(text: &str, indent: usize, width: usize) -> Vec<String> {
+/// Flip a row's outer margin from one side to the other so LTR-designed
+/// strings keep their spacing when the layout is mirrored for RTL.
+fn flip_margin(text: &str) -> String {
+    let lead = text.len() - text.trim_start_matches(' ').len();
+    let trail = text.len() - text.trim_end_matches(' ').len();
+    if lead > 0 && trail == 0 {
+        format!("{}{}", &text[lead..], " ".repeat(lead))
+    } else if trail > 0 && lead == 0 {
+        format!("{}{}", " ".repeat(trail), &text[..text.len() - trail])
+    } else {
+        text.to_string()
+    }
+}
+
+/// True when the string contains Arabic-script characters that a
+/// non-bidirectional terminal would otherwise draw left to right.
+fn has_arabic(text: &str) -> bool {
+    text.chars().any(|c| {
+        matches!(
+            c as u32,
+            0x0600..=0x06FF
+                | 0x0750..=0x077F
+                | 0x08A0..=0x08FF
+                | 0xFB50..=0xFDFF
+                | 0xFE70..=0xFEFF
+        )
+    })
+}
+
+/// Prepare logical Arabic text for a terminal that shapes letters but does not
+/// run the Unicode bidi algorithm. Arabic is reshaped into its joined
+/// presentation forms and then reordered into visual order with an RTL
+/// paragraph base, so words read right to left instead of mirrored.
+fn rtl_display(text: &str, rtl: bool) -> String {
+    if !rtl || !has_arabic(text) {
+        return text.to_string();
+    }
+    text.split('\n')
+        .map(|line| {
+            if !has_arabic(line) {
+                return line.to_string();
+            }
+            let shaped = arabic_reshaper::arabic_reshape(line);
+            let info = unicode_bidi::BidiInfo::new(&shaped, Some(unicode_bidi::Level::rtl()));
+            match info.paragraphs.first() {
+                Some(para) => info.reorder_line(para, para.range.clone()).into_owned(),
+                None => shaped,
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+fn wrap_text(text: &str, indent: usize, width: usize, rtl: bool) -> Vec<String> {
     let width = width.max(2);
     let words: Vec<&str> = text.split_whitespace().collect();
     let mut rows: Vec<String> = Vec::new();
+    let finish = |content: &str| -> String {
+        let shown = rtl_display(content, rtl);
+        if rtl {
+            format!("{shown}{}", " ".repeat(indent))
+        } else {
+            format!("{}{shown}", " ".repeat(indent))
+        }
+    };
     let mut cur = String::new();
     for word in words {
         let cur_len = chars(&cur);
         let word_len = chars(word);
         if !cur.is_empty() && indent + cur_len + 1 + word_len > width.saturating_sub(1) {
-            rows.push(format!("{}{cur}", " ".repeat(indent)));
+            rows.push(finish(&cur));
             cur.clear();
         }
         if !cur.is_empty() {
@@ -379,7 +440,7 @@ fn wrap_text(text: &str, indent: usize, width: usize) -> Vec<String> {
         cur.push_str(word);
     }
     if !cur.is_empty() {
-        rows.push(format!("{}{cur}", " ".repeat(indent)));
+        rows.push(finish(&cur));
     }
     rows
 }
@@ -430,9 +491,11 @@ struct Chrome {
 }
 
 impl Chrome {
-    fn load(dict: &Value, en_dict: &Value) -> Self {
+    fn load(dict: &Value, en_dict: &Value, rtl: bool) -> Self {
         let get = |key: &str, fallback: &str| {
-            tr_dict(dict, en_dict, &format!("cli.{key}")).unwrap_or_else(|| fallback.to_string())
+            let text = tr_dict(dict, en_dict, &format!("cli.{key}"))
+                .unwrap_or_else(|| fallback.to_string());
+            rtl_display(&text, rtl)
         };
         Self {
             placeholder: get("placeholder", "Ask anything..."),
@@ -620,7 +683,7 @@ impl Ui {
             version,
             lang: lang.clone(),
             rtl,
-            chrome: Chrome::load(&dict, &en_dict),
+            chrome: Chrome::load(&dict, &en_dict, rtl),
             catalogue: load_catalogue(&dict, &en_dict),
             dict,
             en_dict,
@@ -688,7 +751,7 @@ impl Ui {
         } else {
             load_dictionary(&self.state, &self.lang)
         };
-        self.chrome = Chrome::load(&self.dict, &self.en_dict);
+        self.chrome = Chrome::load(&self.dict, &self.en_dict, self.rtl);
         self.catalogue = load_catalogue(&self.dict, &self.en_dict);
     }
 
@@ -709,7 +772,7 @@ impl Ui {
                     self.blocks.push(Block::User(text));
                 }
                 "assistant" => {
-                    let lines = wrap_text(&text, 2, self.width)
+                    let lines = wrap_text(&text, 2, self.width, self.rtl)
                         .iter()
                         .map(|r| paint(TEXT, r))
                         .collect();
@@ -761,7 +824,7 @@ impl Ui {
                 rows.push(String::new());
                 continue;
             }
-            for row in wrap_text(source, 2, self.width) {
+            for row in wrap_text(source, 2, self.width, self.rtl) {
                 rows.push(paint(TEXT, &row));
             }
         }
@@ -846,13 +909,16 @@ fn user_echo(text: &str, width: usize, rtl: bool) -> Vec<String> {
     } else {
         text.to_string()
     };
-    let rows = [String::new(), format!("  {shown}"), String::new()];
+    let shown = rtl_display(&shown, rtl);
+    let rows = [String::new(), shown.clone(), String::new()];
     rows.iter()
-        .map(|content| {
-            let visible = 1 + chars(content);
+        .map(|shown| {
+            let gutter = if shown.is_empty() { "" } else { "  " };
+            let visible = 1 + chars(shown) + chars(gutter);
             let fill = " ".repeat(width.saturating_sub(visible));
             let edge = paint(QUOTE, "┃");
             if rtl {
+                let content = format!("{shown}{gutter}");
                 let body = format!("{QUOTE_BG}{fill}{content}{edge}");
                 if visible < width {
                     format!("{body}{RESET}")
@@ -860,6 +926,7 @@ fn user_echo(text: &str, width: usize, rtl: bool) -> Vec<String> {
                     format!("{}{NOBG}{RESET}", truncate_ansi(&body, width))
                 }
             } else {
+                let content = format!("{gutter}{shown}");
                 let body = format!("{QUOTE_BG}{edge}{content}");
                 if visible < width {
                     format!("{body}{QUOTE_BG}{fill}{RESET}")
@@ -878,21 +945,26 @@ fn alert_box(title: &str, body: &str, width: usize, rtl: bool) -> Vec<String> {
         .split('\n')
         .filter(|line| !line.trim().is_empty())
         .collect();
-    let mut plain = vec![format!("⚠ {title}")];
+    let mut plain = vec![format!("⚠ {}", rtl_display(title, rtl))];
     for line in &body_lines {
-        plain.push(format!("  {line}"));
+        let line = rtl_display(line, rtl);
+        plain.push(if rtl { line } else { format!("  {line}") });
     }
     let room = width.saturating_sub(6).min(76).saturating_sub(2).max(8);
     let longest = plain.iter().map(|l| chars(l)).max().unwrap_or(8);
     let content_w = room.min(longest.max(8));
-    let top = format!(
-        "  {}",
-        paint(colour, &format!("╭{}╮", "─".repeat(content_w + 2)))
-    );
-    let bot = format!(
-        "  {}",
-        paint(colour, &format!("╰{}╯", "─".repeat(content_w + 2)))
-    );
+    let border_top = format!("╭{}╮", "─".repeat(content_w + 2));
+    let border_bot = format!("╰{}╯", "─".repeat(content_w + 2));
+    let top = if rtl {
+        format!("{}  ", paint(colour, &border_top))
+    } else {
+        format!("  {}", paint(colour, &border_top))
+    };
+    let bot = if rtl {
+        format!("{}  ", paint(colour, &border_bot))
+    } else {
+        format!("  {}", paint(colour, &border_bot))
+    };
     let mut lines = vec![top];
     for (i, line) in plain.iter().enumerate() {
         let text = if chars(line) > content_w {
@@ -911,12 +983,20 @@ fn alert_box(title: &str, body: &str, width: usize, rtl: bool) -> Vec<String> {
         } else {
             paint(DIM, &text)
         };
-        lines.push(format!(
-            "  {} {styled}{} {}",
-            paint(colour, "│"),
-            " ".repeat(content_w.saturating_sub(visible)),
-            paint(colour, "│"),
-        ));
+        let pad = " ".repeat(content_w.saturating_sub(visible));
+        if rtl {
+            lines.push(format!(
+                "{} {pad}{styled} {}  ",
+                paint(colour, "│"),
+                paint(colour, "│"),
+            ));
+        } else {
+            lines.push(format!(
+                "  {} {styled}{pad} {}",
+                paint(colour, "│"),
+                paint(colour, "│"),
+            ));
+        }
     }
     lines.push(bot);
     lines
@@ -943,22 +1023,34 @@ fn first_arg_string(args: &Value) -> String {
     String::new()
 }
 
-fn tool_row(call: &Value, width: usize) -> String {
+fn tool_row(call: &Value, width: usize, rtl: bool) -> String {
     let name = call.get("name").and_then(Value::as_str).unwrap_or("tool");
     let lower = name.to_lowercase();
     let first = first_arg_string(call.get("args").unwrap_or(&Value::Null));
     let shown = truncate_chars(&first, 56);
     let arrow = paint(DIM, "→");
-    let body = if lower == "read" {
-        format!("  {arrow} {}", paint(TEXT, &format!("Read: {shown}")))
+    let plain = if lower == "read" {
+        format!("Read: {shown}")
     } else if lower == "grep" || lower == "glob" {
-        format!("  {arrow} {}", paint(TEXT, &format!("Explored: {shown}")))
+        format!("Explored: {shown}")
     } else if shown.is_empty() {
-        format!("  {arrow} {}", paint(TEXT, name))
+        name.to_string()
     } else {
-        format!("  {arrow} {}", paint(TEXT, &format!("{name}: {shown}")))
+        format!("{name}: {shown}")
     };
-    clip_row(&body, width)
+    let core = format!("{arrow} {}", paint(TEXT, &rtl_display(&plain, rtl)));
+    let body = if rtl {
+        format!("{core}  ")
+    } else {
+        format!("  {core}")
+    };
+    if rtl {
+        let visible = vlen(&body);
+        let pad = " ".repeat(width.saturating_sub(visible));
+        clip_row(&format!("{pad}{body}"), width)
+    } else {
+        clip_row(&body, width)
+    }
 }
 
 fn short_text(text: &str, max: usize) -> String {
@@ -1164,13 +1256,13 @@ impl Ui {
                         .and_then(Value::as_str)
                         .filter(|c| !c.is_empty())
                     {
-                        for row in wrap_text(content, 2, self.width) {
+                        for row in wrap_text(content, 2, self.width, self.rtl) {
                             lines.push(paint(TEXT, &row));
                         }
                     }
                     if let Some(calls) = entry.get("toolCalls").and_then(Value::as_array) {
                         for call in calls {
-                            lines.push(tool_row(call, self.width));
+                            lines.push(tool_row(call, self.width, self.rtl));
                         }
                     }
                 }
@@ -1181,13 +1273,13 @@ impl Ui {
                         .and_then(Value::as_array)
                         .and_then(|a| a.first())
                     {
-                        lines.push(tool_row(call, self.width));
+                        lines.push(tool_row(call, self.width, self.rtl));
                     }
                     let name = entry.get("name").and_then(Value::as_str).unwrap_or("");
                     let content = entry.get("content").cloned().unwrap_or(Value::Null);
                     let preview = summarize_tool(name, &content);
                     if !preview.is_empty() {
-                        for row in wrap_text(&preview, 4, self.width) {
+                        for row in wrap_text(&preview, 4, self.width, self.rtl) {
                             lines.push(paint(FAINT, &row));
                         }
                     }
@@ -1496,7 +1588,12 @@ impl Ui {
     fn two_col(&self, left: &str, right: &str, width: usize, bg: &str) -> String {
         let gap = width.saturating_sub(vlen(left) + vlen(right)).max(1);
         let body = if self.rtl {
-            format!("{right}{}{left}", " ".repeat(gap))
+            format!(
+                "{}{}{}",
+                flip_margin(right),
+                " ".repeat(gap),
+                flip_margin(left)
+            )
         } else {
             format!("{left}{}{right}", " ".repeat(gap))
         };
@@ -1522,7 +1619,8 @@ impl Ui {
         if self.cursor > avail {
             offset = (self.cursor - avail).min(line_len.saturating_sub(avail));
         }
-        let shown: String = self.line.chars().skip(offset).take(avail).collect();
+        let raw_shown: String = self.line.chars().skip(offset).take(avail).collect();
+        let shown = rtl_display(&raw_shown, self.rtl);
         let placeholder: String = self
             .chrome
             .placeholder
@@ -1534,27 +1632,34 @@ impl Ui {
         } else {
             " ".to_string()
         };
+        let shown_len = chars(&shown);
         let visible = if self.line.is_empty() {
             1 + chars(&placeholder)
         } else {
-            chars(&shown)
+            shown_len
         };
         let styled = if self.line.is_empty() {
-            format!("{caret}{DIM}{placeholder}")
+            if self.rtl {
+                format!("{DIM}{placeholder}{caret}")
+            } else {
+                format!("{caret}{DIM}{placeholder}")
+            }
         } else {
             shown
         };
-        let tail = " ".repeat(avail.saturating_sub(visible));
+        let tail_len = avail.saturating_sub(visible);
+        let tail = " ".repeat(tail_len);
         let edge = paint(EDGE, "┃");
         let row = if self.rtl {
-            format!("{PANEL}{tail}{PANEL}  {styled}{PANEL}{edge}{RESET}")
+            format!("{PANEL}{tail}{PANEL}{styled}  {PANEL}{edge}{RESET}")
         } else {
             format!("{PANEL}{edge}{PANEL}  {styled}{PANEL}{tail}{RESET}")
         };
+        let rel = self.cursor.saturating_sub(offset);
         let col = if self.rtl {
-            2 + (avail.saturating_sub(visible)) + (self.cursor.saturating_sub(offset))
+            tail_len.saturating_add(shown_len.saturating_sub(rel))
         } else {
-            3 + (self.cursor.saturating_sub(offset))
+            3 + rel
         };
         (clip_row(&row, width), col)
     }
@@ -1583,18 +1688,33 @@ impl Ui {
         };
         let shown_root = if width < 80 { shorten(&root) } else { root };
         let left = format!("  {}", paint(FAINT, &shown_root));
-        let mut pieces = vec![
-            format!(
-                "{} {}",
-                self.chip("tab", " tab "),
-                paint(FAINT, &self.chrome.complete)
-            ),
-            format!(
-                "{} {}",
-                self.chip("enter", " ⏎ "),
-                paint(FAINT, &self.chrome.run)
-            ),
-        ];
+        let mut pieces = if self.rtl {
+            vec![
+                format!(
+                    "{} {}",
+                    paint(FAINT, &self.chrome.complete),
+                    self.chip("tab", " tab ")
+                ),
+                format!(
+                    "{} {}",
+                    paint(FAINT, &self.chrome.run),
+                    self.chip("enter", " ⏎ ")
+                ),
+            ]
+        } else {
+            vec![
+                format!(
+                    "{} {}",
+                    self.chip("tab", " tab "),
+                    paint(FAINT, &self.chrome.complete)
+                ),
+                format!(
+                    "{} {}",
+                    self.chip("enter", " ⏎ "),
+                    paint(FAINT, &self.chrome.run)
+                ),
+            ]
+        };
         if width >= 72 {
             pieces.push(paint(FAINT, &self.chrome.agents));
         }
@@ -1602,18 +1722,36 @@ impl Ui {
     }
 
     fn footer_row(&self, width: usize) -> String {
-        let left = format!(
-            "  {} {}   {} {}",
-            paint(FAINT, &self.chrome.agent),
-            paint(TEXT, &cap(&self.agent)),
-            paint(FAINT, &self.chrome.mode),
-            paint(TEXT, &self.mode),
-        );
-        let right = format!(
-            "{} {}  ",
-            paint(FAINT, &self.chrome.model),
-            paint(TEXT, &self.model)
-        );
+        let left = if self.rtl {
+            format!(
+                "  {} {}   {} {}",
+                paint(TEXT, &self.mode),
+                paint(FAINT, &self.chrome.mode),
+                paint(TEXT, &cap(&self.agent)),
+                paint(FAINT, &self.chrome.agent),
+            )
+        } else {
+            format!(
+                "  {} {}   {} {}",
+                paint(FAINT, &self.chrome.agent),
+                paint(TEXT, &cap(&self.agent)),
+                paint(FAINT, &self.chrome.mode),
+                paint(TEXT, &self.mode),
+            )
+        };
+        let right = if self.rtl {
+            format!(
+                "{} {}  ",
+                paint(TEXT, &self.model),
+                paint(FAINT, &self.chrome.model)
+            )
+        } else {
+            format!(
+                "{} {}  ",
+                paint(FAINT, &self.chrome.model),
+                paint(TEXT, &self.model)
+            )
+        };
         self.two_col(&left, &right, width, PANEL)
     }
 
@@ -1622,12 +1760,23 @@ impl Ui {
         let tokens = self.dim_tokens();
         let pct = ((tokens as f64 / limit as f64) * 100.0).min(100.0);
         let left = if self.busy {
-            format!(
-                "  {} {} {}",
-                paint(ACCENT, spinner_frame(self.spin)),
-                paint(FAINT, &self.chrome.working),
-                paint(DIM, &format!("· {}", self.chrome.interrupt)),
-            )
+            if self.rtl {
+                format!(
+                    "  {} {} {}",
+                    paint(DIM, &format!("· {}", self.chrome.interrupt)),
+                    paint(FAINT, &self.chrome.working),
+                    paint(ACCENT, spinner_frame(self.spin)),
+                )
+            } else {
+                format!(
+                    "  {} {} {}",
+                    paint(ACCENT, spinner_frame(self.spin)),
+                    paint(FAINT, &self.chrome.working),
+                    paint(DIM, &format!("· {}", self.chrome.interrupt)),
+                )
+            }
+        } else if self.rtl {
+            format!("  {} {}", paint(FAINT, &self.mode), paint(DIM, "⊙"))
         } else {
             format!("  {} {}", paint(DIM, "⊙"), paint(FAINT, &self.mode))
         };
@@ -1644,8 +1793,18 @@ impl Ui {
 
     fn menu_row(&self, item: &MenuItem, selected: bool, width: usize) -> String {
         let room = width.saturating_sub(22).max(8);
-        let short = truncate_chars(&item.description, room);
-        let label = pad_chars(&item.label, 16);
+        let desc = rtl_display(&item.description, self.rtl);
+        let short = truncate_chars(&desc, room);
+        let display_label = rtl_display(&item.label, self.rtl);
+        let label = if self.rtl {
+            format!(
+                "{}{}",
+                " ".repeat(16usize.saturating_sub(chars(&display_label))),
+                display_label
+            )
+        } else {
+            pad_chars(&display_label, 16)
+        };
         let marker = if selected {
             paint(ACCENT, "❯")
         } else {
@@ -1662,7 +1821,15 @@ impl Ui {
         } else {
             format!("{edge} {marker} {label_text} {}", paint(DIM, &short))
         };
-        clip_row(&format!("{BG}{body}"), width)
+        if self.rtl {
+            let visible = vlen(&body);
+            clip_row(
+                &format!("{BG}{}{body}", " ".repeat(width.saturating_sub(visible))),
+                width,
+            )
+        } else {
+            clip_row(&format!("{BG}{body}"), width)
+        }
     }
 
     fn body_row(&self, line: &str, width: usize) -> String {
@@ -3660,5 +3827,40 @@ pub(crate) fn run(state: &SharedState, args: &crate::cli::CliArgs) -> i32 {
     #[cfg(not(unix))]
     {
         run_pipe(state, args)
+    }
+}
+
+#[cfg(test)]
+mod rtl_tests {
+    use super::*;
+
+    #[test]
+    fn arabic_is_reshaped_and_reordered_for_display() {
+        // Rendered left-to-right in a terminal without bidi this reads right to
+        // left as "ميزات" with joined forms.
+        assert_eq!(rtl_display("ميزات", true), "ﺕﺍﺰﻴﻣ");
+        // The model label moves to the right of its Latin value.
+        assert_eq!(rtl_display("الطراز nvidia:x", true), "nvidia:x ﺯﺍﺮﻄﻟﺍ");
+    }
+
+    #[test]
+    fn ltr_text_is_left_alone() {
+        assert_eq!(rtl_display("hello world", true), "hello world");
+        assert_eq!(rtl_display("ميزات", false), "ميزات");
+        assert!(!has_arabic("hello"));
+        assert!(has_arabic("ميزات"));
+    }
+
+    #[test]
+    fn wrap_text_mirrors_indent_and_words() {
+        assert_eq!(wrap_text("ميزات", 2, 40, true), vec!["ﺕﺍﺰﻴﻣ  "]);
+        assert_eq!(wrap_text("hello", 2, 40, false), vec!["  hello"]);
+    }
+
+    #[test]
+    fn flip_margin_moves_outer_spaces() {
+        assert_eq!(flip_margin("  path"), "path  ");
+        assert_eq!(flip_margin("model  "), "  model");
+        assert_eq!(flip_margin("plain"), "plain");
     }
 }
