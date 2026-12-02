@@ -1,6 +1,6 @@
 # CHECKLIST.md
 
-Generated: 2026-12-02T09:55:58.268Z
+Generated: 2026-12-02T10:19:22.105Z
 Sweep: 104/104 features passed · 0 failed (F089 writes its own row)
 Functions: 438/438 passed · 0 failed
 
@@ -45,7 +45,7 @@ Functions: 438/438 passed · 0 failed
 | F037 | Keys store | 6/6 | ✓ | masked=sk-t...cdef rawLeaked=false legacy=nvapi-legacy-plaintext · functions 6/6 |
 | F038 | Basic window | 3/3 | ✓ | config=1200x800 restored=1111 markup=true · functions 3/3 |
 | F039 | Permission modes | 4/4 | ✓ | {"askWrite":"ask","planWrite":"deny","acceptEdit":"allow","bypass":"allow","autoRead":"allow","autoRisky":"ask","askRule":"ask"} · functions 4/4 |
-| F040 | Allow and deny rules | 5/5 | ✓ | deny=rule-mx5yalup-6102711c allow=rule-mx5yalup-6d3f19b4 unmatched=null ask=ask edited=ok badTool=EBADTOOL badPattern=EBADPATTERN · functions 5/5 |
+| F040 | Allow and deny rules | 5/5 | ✓ | deny=rule-mx5z4p5b-f507fc82 allow=rule-mx5z4p5b-b51a6fe1 unmatched=null ask=ask edited=ok badTool=EBADTOOL badPattern=EBADPATTERN · functions 5/5 |
 | F041 | Approval dialog | 4/4 | ✓ | decision=always persistedRules=1 · functions 4/4 |
 | F042 | Path sandbox | 4/4 | ✓ | inside=true traversal=ESANDBOX absolute=ESANDBOX explicit=ok symlinkBlocked=true · functions 4/4 |
 | F043 | Slash commands built in | 2/2 | ✓ | commands=73 checked=59 help=73 providers=ok · functions 2/2 |
@@ -63,7 +63,7 @@ Functions: 438/438 passed · 0 failed
 | F055 | Saved chats and resume | 7/7 | ✓ | saved=2 listed=3 resumed=2 title="Selftest chat" afterClear=0 · functions 7/7 |
 | F056 | Checkpoints and rewind | 4/4 | ✓ | snapshot=1 restored=1 content="original text" · functions 4/4 |
 | F057 | Export chat | 2/2 | ✓ | md=120b json=349b messages=2 · functions 2/2 |
-| F058 | Git integration | 9/9 | ✓ | commit=5bbd222 changes=2 branch=master snapshot=1 · functions 9/9 |
+| F058 | Git integration | 9/9 | ✓ | commit=1f13f54 changes=2 branch=master snapshot=1 · functions 9/9 |
 | F059 | Changes panel | 4/4 | ✓ | changes=765 diff=+1/-1 reverted=1 baselineIntact=true · functions 4/4 |
 | F060 | Terminal panel | 5/5 | ✓ | output="ultron-terminal" · functions 5/5 |
 | F061 | Notifications | 4/4 | ✓ | shown=true native=false history=1 events=1 · functions 4/4 |
@@ -86,14 +86,14 @@ Functions: 438/438 passed · 0 failed
 | F078 | Settings screen | 5/5 | ✓ | tabs=5 fields=3 persisted=persisted-value about=true storeRecovered=true · functions 5/5 |
 | F079 | Themes | 6/6 | ✓ | lightBg=#ffffff darkBg=#0f1115 toggled=light contrast=17.76 · functions 6/6 |
 | F080 | Layout CSS | 5/5 | ✓ | file=12286 lines missingVars=0 base=280px changed=true chatWidth="calc(100vw - 360px - 420px)" · functions 5/5 |
-| F081 | Fast start | 7/7 | ✓ | firstPaint=0ms boot=1ms deferred=2 deferredMs=399ms · functions 7/7 |
-| F082 | Parallel tools | 3/3 | ✓ | wall=120ms elapsed=120ms sequential=241ms peak=3 ok=2 failed=1 · functions 3/3 |
-| F083 | Self-check harness | 1/1 | ✓ | ran=5 passed=5 failed=0 functions=21/21 duration=127ms artifacts=7 · functions 1/1 |
+| F081 | Fast start | 7/7 | ✓ | firstPaint=0ms boot=0ms deferred=2 deferredMs=402ms · functions 7/7 |
+| F082 | Parallel tools | 3/3 | ✓ | wall=120ms elapsed=120ms sequential=240ms peak=3 ok=2 failed=1 · functions 3/3 |
+| F083 | Self-check harness | 1/1 | ✓ | ran=5 passed=5 failed=0 functions=21/21 duration=128ms artifacts=7 · functions 1/1 |
 | F084 | Name and icon | 3/3 | ✓ | name=Ultron icon=1831b clean=true title="Ultron" checks=5/5 · functions 3/3 |
 | F085 | Installer and shortcut | 5/5 | ✓ | file=ultron.desktop executable=true icon=true checks=5/5 · functions 5/5 |
 | F086 | Visual comparison | 5/5 | ✓ | identical=100 onePixelDiff=93.75% regions=1 sizeMismatch=false thresholdPass=true · functions 5/5 |
-| F087 | Version saves | 3/3 | ✓ | tag=f087-v1.0.0 hash=205d940 tags=1 exists=true mode=git · functions 3/3 |
-| F088 | Step log | 4/4 | ✓ | before=126874b after=126964b delta=90b tail=5 found=1 · functions 4/4 |
+| F087 | Version saves | 3/3 | ✓ | tag=f087-v1.0.0 hash=1a228fd tags=1 exists=true mode=git · functions 3/3 |
+| F088 | Step log | 4/4 | ✓ | before=127054b after=127144b delta=90b tail=5 found=1 · functions 4/4 |
 | F090 | Agentic workflows | 9/9 | ✓ | tasks=7 plan=planning:planning-model,coding:ultron-local,review:ultron-local parallel=ok/31ms models=planning-model+review-model seq=ok delegate=vision-model sa |
 | F091 | File viewer | 2/2 | ✓ | md=markdown/true html=html txt=3l image=image binary=EBINARY missing=ENOENT sandbox=EPATH · functions 2/2 |
 | F092 | Config file | 5/5 | ✓ | providers=1 models=2 key=config:acme setting=acme:free-model:free · functions 5/5 |
@@ -109,7 +109,7 @@ Functions: 438/438 passed · 0 failed
 | F103 | Web search skill | 4/4 | ✓ | skill=web-search page=https://duckduckgo.com/?q=ultron%20web%2 results=2 · functions 4/4 |
 | F104 | Markdown attachments | 4/4 | ✓ | md=markdown txt=text blocks=1 · functions 4/4 |
 | F105 | Live thinking | 5/5 | ✓ | reasoning=think calls=1 tool=read · functions 5/5 |
-| F089 | End-to-end sweep | 4/4 | ✓ | full sweep executed in 8302ms |
+| F089 | End-to-end sweep | 4/4 | ✓ | full sweep executed in 8420ms |
 
 ## Failures
 
