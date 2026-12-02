@@ -103,6 +103,7 @@
     },
     "win": {
       "icon": "assets/Ultron.ico",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
       "target": [
         {
           "target": "nsis",
@@ -132,8 +133,7 @@
     },
     "msi": {
       "oneClick": false,
-      "perMachine": false,
-      "artifactName": "${productName}-${version}-${arch}.msi"
+      "perMachine": false
     },
     "linux": {
       "icon": "assets/Ultron.png",
