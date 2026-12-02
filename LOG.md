@@ -1365,3 +1365,5 @@ Step 31: F028 Image read implemented and tested
 - 2026-12-02T09:56:05.490Z **F088** [pass] step log self test selftest-step-1796205365490
 - 2026-12-02T10:19:22.102Z **F088** [pass] step log self test selftest-step-1796206762101
 - 2026-12-02T10:19:29.277Z **F088** [pass] step log self test selftest-step-1796206769277
+- 2026-12-02T10:41:21.733Z **F088** [pass] step log self test selftest-step-1796208081733
+- 2026-12-02T10:41:28.796Z **F088** [pass] step log self test selftest-step-1796208088796

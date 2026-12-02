@@ -1,9 +1,9 @@
 {
-  "durationMs": 128,
+  "durationMs": 125,
   "perFeature": [
     {
       "id": "F001",
-      "ms": 2
+      "ms": 1
     },
     {
       "id": "F014",
@@ -15,7 +15,7 @@
     },
     {
       "id": "F070",
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "F082",
