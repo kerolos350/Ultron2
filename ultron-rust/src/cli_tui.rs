@@ -400,8 +400,7 @@ fn lang_dir_from(languages: &[Value], lang: &str) -> String {
 }
 
 fn tr_dict(dict: &Value, en_dict: &Value, key: &str) -> Option<String> {
-    dict
-        .get(key)
+    dict.get(key)
         .and_then(Value::as_str)
         .map(str::to_string)
         .or_else(|| en_dict.get(key).and_then(Value::as_str).map(str::to_string))
@@ -611,7 +610,11 @@ impl Ui {
         let languages = language_rows(state);
         let rtl = lang_dir_from(&languages, &lang) == "rtl";
         let en_dict = load_dictionary(state, "en");
-        let dict = if lang == "en" { en_dict.clone() } else { load_dictionary(state, &lang) };
+        let dict = if lang == "en" {
+            en_dict.clone()
+        } else {
+            load_dictionary(state, &lang)
+        };
         let mut ui = Self {
             state: state.clone(),
             version,
@@ -680,7 +683,11 @@ impl Ui {
         self.languages = language_rows(&self.state);
         self.rtl = lang_dir_from(&self.languages, &self.lang) == "rtl";
         self.en_dict = load_dictionary(&self.state, "en");
-        self.dict = if self.lang == "en" { self.en_dict.clone() } else { load_dictionary(&self.state, &self.lang) };
+        self.dict = if self.lang == "en" {
+            self.en_dict.clone()
+        } else {
+            load_dictionary(&self.state, &self.lang)
+        };
         self.chrome = Chrome::load(&self.dict, &self.en_dict);
         self.catalogue = load_catalogue(&self.dict, &self.en_dict);
     }
@@ -3145,13 +3152,20 @@ fn decode_keys(
         if buf[0] != 0x1b {
             *esc_since = None;
             *seq_since = None;
-            if buf[0] < 0x20 {
+            if buf[0] == 0x7f {
+                // DEL is what most terminals send for Backspace. It is >= 0x20
+                // so it never reaches the ctrl-char branch below; handle it here
+                // so it deletes the character before the cursor instead of being
+                // inserted as a visible character.
+                buf.drain(..1);
+                keys.push(Key::Backspace);
+            } else if buf[0] < 0x20 {
                 let byte = buf[0];
                 buf.drain(..1);
                 match byte {
                     b'\r' | b'\n' => keys.push(Key::Enter),
                     b'\t' => keys.push(Key::Tab),
-                    0x7f | 0x08 => keys.push(Key::Backspace),
+                    0x08 => keys.push(Key::Backspace),
                     other => keys.push(Key::Ctrl(other)),
                 }
             } else {
