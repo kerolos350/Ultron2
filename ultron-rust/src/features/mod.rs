@@ -33,7 +33,7 @@ pub mod webtools;
 use crate::state::SharedState;
 use serde::Serialize;
 use serde_json::{json, Value};
-use std::path::Path;
+use std::path::PathBuf;
 
 /// A single feature catalogue entry. Mirrors `registry.manifest()` in the JS app.
 #[derive(Debug, Clone, Serialize)]
@@ -466,13 +466,41 @@ fn save_window_state(state: &SharedState, args: &Value) -> Result<Value, String>
 
 /// A deterministic self-test that exercises the Rust core and reports results.
 fn self_check(state: &SharedState) -> Result<Value, String> {
+    // Restores the caller's cwd and workspace even if a probe returns early.
+    struct SelfCheckGuard {
+        state: SharedState,
+        previous_workspace: PathBuf,
+        previous_dir: Option<PathBuf>,
+    }
+    impl Drop for SelfCheckGuard {
+        fn drop(&mut self) {
+            if let Ok(mut st) = self.state.write() {
+                st.workspace = self.previous_workspace.clone();
+            }
+            if let Some(dir) = self.previous_dir.take() {
+                let _ = std::env::set_current_dir(dir);
+            }
+        }
+    }
+
     // Feature probes intentionally use Cargo.toml and other relative paths. A
-    // packaged CLI may be launched from any directory, so anchor the test at
-    // the Rust project root rather than the caller's current working directory.
+    // packaged CLI may be launched from any directory, so anchor both the
+    // process cwd and the sandbox workspace at the Rust project root rather
+    // than the caller's current working directory.
     let original_dir = std::env::current_dir().ok();
-    let test_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
-    if let Err(error) = std::env::set_current_dir(test_dir) {
+    let test_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let previous_workspace = state.read().map_err(|e| e.to_string())?.workspace.clone();
+    let _guard = SelfCheckGuard {
+        state: state.clone(),
+        previous_workspace,
+        previous_dir: original_dir,
+    };
+    if let Err(error) = std::env::set_current_dir(&test_dir) {
         return Err(format!("cannot enter Rust project directory {}: {error}", test_dir.display()));
+    }
+    {
+        let mut st = state.write().map_err(|e| e.to_string())?;
+        st.workspace = test_dir;
     }
 
     let mut results: Vec<Value> = Vec::new();
@@ -702,9 +730,6 @@ fn self_check(state: &SharedState) -> Result<Value, String> {
         .filter(|r| r.get("ok").and_then(Value::as_bool) == Some(true))
         .count();
     let total = results.len();
-    if let Some(original_dir) = original_dir {
-        let _ = std::env::set_current_dir(original_dir);
-    }
     Ok(json!({
         "status": "ok",
         "passed": passed,

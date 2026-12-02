@@ -2,6 +2,7 @@
 // F077 Preview panel: sandboxed webview/iframe markup for a local page or URL.
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL, fileURLToPath } = require('url');
 
 function previewState(ctx) {
   return ctx.store('preview').get('state', { open: false, url: null, kind: null, updatedAt: null });
@@ -15,7 +16,8 @@ function openPreview(ctx, args = {}) {
   if (!url && args.path) {
     file = ctx.sandbox.resolve(args.path);
     if (!fs.existsSync(file)) return { status: 'error', code: 'ENOENT', detail: `Preview file not found: ${args.path}` };
-    url = `file://${file}`;
+    // pathToFileURL encodes spaces and, on Windows, keeps the drive letter.
+    url = pathToFileURL(file).href;
     kind = 'file';
   }
   if (!url) return { status: 'error', code: 'EEMPTY', detail: 'url or path is required' };
@@ -23,7 +25,7 @@ function openPreview(ctx, args = {}) {
   // A raw `file://` URL is a path too: it must stay inside the sandbox.
   if (/^file:\/\//i.test(url)) {
     let local;
-    try { local = decodeURIComponent(new URL(url).pathname); } catch { return { status: 'error', code: 'EBADURL', detail: 'Malformed file URL' }; }
+    try { local = fileURLToPath(url); } catch { return { status: 'error', code: 'EBADURL', detail: 'Malformed file URL' }; }
     if (!ctx.sandbox.isInside(local)) return { status: 'error', code: 'EPATH', detail: `Preview path is outside the workspace: ${local}` };
     file = local;
   }
@@ -55,7 +57,13 @@ function openPreview(ctx, args = {}) {
 function previewTitle(url) {
   try {
     const parsed = new URL(url);
-    if (parsed.protocol === 'file:') return path.basename(parsed.pathname) || 'Local preview';
+    if (parsed.protocol === 'file:') {
+      try {
+        return path.basename(fileURLToPath(parsed)) || 'Local preview';
+      } catch {
+        return path.basename(decodeURIComponent(parsed.pathname)) || 'Local preview';
+      }
+    }
     return parsed.hostname || url;
   } catch {
     return url;

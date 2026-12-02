@@ -236,11 +236,9 @@ jobs:
           cp packaging/cli/README.md "$STAGE/README.md"
           chmod 0755 "$STAGE/ultron"
           tar -C release-cli -czf "release-cli/ultron-cli-$VERSION-macos-${{ matrix.arch }}.tar.gz" "$(basename "$STAGE")"
-          cp "ultron-rust/target/release/ultron" "release-cli/ultron-macos-${{ matrix.arch }}"
-          chmod 0755 "release-cli/ultron-macos-${{ matrix.arch }}"
           cd release-cli
           shasum -a 256 "ultron-macos-${{ matrix.arch }}" \
-            "ultron-cli-$VERSION-macos-${{ matrix.arch }}-rust.tar.gz" > "SHA256SUMS-macos-${{ matrix.arch }}-rust"
+            "ultron-cli-$VERSION-macos-${{ matrix.arch }}.tar.gz" > "SHA256SUMS-macos-${{ matrix.arch }}"
           ls -lh
 
       - uses: actions/upload-artifact@v4

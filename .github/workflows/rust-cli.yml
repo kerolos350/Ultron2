@@ -190,8 +190,10 @@ jobs:
           cp packaging/cli/README.md "$STAGE/README.md"
           chmod 0755 "$STAGE/ultron"
           tar -C release-cli -czf "release-cli/ultron-cli-$VERSION-macos-${{ matrix.arch }}-rust.tar.gz" "$(basename "$STAGE")"
+          cp "ultron-rust/target/release/ultron" "release-cli/ultron-macos-${{ matrix.arch }}-rust"
+          chmod 0755 "release-cli/ultron-macos-${{ matrix.arch }}-rust"
           cd release-cli
-          shasum -a 256 "ultron" \
+          shasum -a 256 "ultron-macos-${{ matrix.arch }}-rust" \
             "ultron-cli-$VERSION-macos-${{ matrix.arch }}-rust.tar.gz" > "SHA256SUMS-macos-${{ matrix.arch }}-rust"
           ls -lh
 
@@ -199,7 +201,7 @@ jobs:
         with:
           name: ultron-rust-cli-macos-${{ matrix.arch }}
           path: |
-            release-cli/ultron
+            release-cli/ultron-macos-${{ matrix.arch }}-rust
             release-cli/ultron-cli-*-rust.tar.gz
             release-cli/SHA256SUMS-macos-*-rust
           if-no-files-found: error

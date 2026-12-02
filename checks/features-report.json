@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-29T06:05:06.019Z",
+  "generatedAt": "2026-12-02T09:17:44.069Z",
   "loaded": 104,
   "expected": 104,
   "features": {
     "total": 104,
-    "passed": 94,
-    "failed": 10
+    "passed": 104,
+    "failed": 0
   },
   "functions": {
     "total": 438,
@@ -43,7 +43,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "turns=2 toolResult=true system=true final=final answer · functions 6/6",
-      "ms": 3
+      "ms": 67
     },
     {
       "id": "F002",
@@ -96,7 +96,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "systemInstruction=true reply=Gemini (gemini-2.5-flash) simulated repl models=5(catalog) fallback=gemini-2.5-flash · functions 4/4",
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "F004",
@@ -123,7 +123,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "toolMapping=1 parsedArgs=a · functions 4/4",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "F005",
@@ -149,7 +149,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "1 models (catalog), reply=NVIDIA (nvidia/nemotron-3-nano-omni-30b-a3b-reason, prefixed=deepseek-ai/deepseek-v4.1-flash · functions 3/3",
-      "ms": 1
+      "ms": 4
     },
     {
       "id": "F006",
@@ -177,7 +177,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "events=3 bin=/usr/bin/claude-desktop-unofficial systemFlag=true · functions 5/5",
-      "ms": 2
+      "ms": 11
     },
     {
       "id": "F007",
@@ -204,7 +204,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "models=1 connected=0 search=1 · functions 4/4",
-      "ms": 1
+      "ms": 4
     },
     {
       "id": "F008",
@@ -255,7 +255,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "before=2393 after=374 lastKept=true · functions 3/3",
-      "ms": 0
+      "ms": 2
     },
     {
       "id": "F010",
@@ -281,7 +281,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "in=110 out=55 cost=0.0006875 · functions 4/4",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "F011",
@@ -306,7 +306,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "attempts=3 delays=20,40 · functions 3/3",
-      "ms": 62
+      "ms": 63
     },
     {
       "id": "F012",
@@ -332,7 +332,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "stoppedAfter=3 steps · functions 4/4",
-      "ms": 33
+      "ms": 36
     },
     {
       "id": "F013",
@@ -354,9 +354,9 @@
         "helpers": 1
       },
       "functionFailures": [],
-      "ok": false,
-      "error": "Cannot read properties of undefined (reading 'length')",
-      "ms": 0
+      "ok": true,
+      "detail": "lines=3 first=\"# SPEC.md\" sandbox=true · functions 2/2",
+      "ms": 3
     },
     {
       "id": "F014",
@@ -379,7 +379,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "created=false guarded=EREADFIRST added=2 · functions 1/1",
-      "ms": 2
+      "ms": 11
     },
     {
       "id": "F015",
@@ -403,7 +403,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "ambiguous=EAMBIGUOUS replaced=1 · functions 2/2",
-      "ms": 2
+      "ms": 6
     },
     {
       "id": "F016",
@@ -426,7 +426,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "applied=2 rollback=ENOTFOUND · functions 1/1",
-      "ms": 1
+      "ms": 6
     },
     {
       "id": "F017",
@@ -447,10 +447,9 @@
         "helpers": 0
       },
       "functionFailures": [],
-      "ok": false,
-      "detail": "js=0 md=0 sorted=true · functions 1/1",
-      "ms": 0,
-      "error": "selftest returned ok=false"
+      "ok": true,
+      "detail": "js=500 md=12 sorted=true · functions 1/1",
+      "ms": 10629
     },
     {
       "id": "F018",
@@ -471,10 +470,9 @@
         "helpers": 0
       },
       "functionFailures": [],
-      "ok": false,
-      "detail": "matches=0 files=0 count=0 · functions 1/1",
-      "ms": 1,
-      "error": "selftest returned ok=false"
+      "ok": true,
+      "detail": "matches=5 files=5 count=23 · functions 1/1",
+      "ms": 6231
     },
     {
       "id": "F019",
@@ -497,7 +495,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "echo=\"hi\" timedOut=true · functions 1/1",
-      "ms": 113
+      "ms": 145
     },
     {
       "id": "F020",
@@ -525,7 +523,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "outputLines=3 killed=killed · functions 4/4",
-      "ms": 259
+      "ms": 465
     },
     {
       "id": "F021",
@@ -550,7 +548,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "badUrl=EBADURL blocked=true live=ok title=\"Example Domain\" · functions 3/3",
-      "ms": 410
+      "ms": 585
     },
     {
       "id": "F022",
@@ -598,7 +596,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "total=3 completed=1 · functions 2/2",
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "F024",
@@ -624,7 +622,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "agent=explore tools=read,glob,grep escalated=read,glob,grep findings=2 · functions 3/3",
-      "ms": 1
+      "ms": 1966
     },
     {
       "id": "F025",
@@ -697,7 +695,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "modeWhilePending=plan after=accept-edits · functions 3/3",
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "F028",
@@ -772,7 +770,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "tools=2 add=42 echo=ultron · functions 4/4",
-      "ms": 33
+      "ms": 35
     },
     {
       "id": "F031",
@@ -819,7 +817,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "created=feature-x listed=2 · functions 1/1",
-      "ms": 30
+      "ms": 45
     },
     {
       "id": "F033",
@@ -840,10 +838,9 @@
         "helpers": 0
       },
       "functionFailures": [],
-      "ok": false,
-      "detail": "good=undefined bad=1 \"SyntaxError: Unexpected end of input\" · functions 1/1",
-      "ms": 30,
-      "error": "selftest returned ok=false"
+      "ok": true,
+      "detail": "good=0 bad=1 \"SyntaxError: Unexpected end of input\" · functions 1/1",
+      "ms": 78
     },
     {
       "id": "F034",
@@ -869,7 +866,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "parsed=hello world/3 features=104 promptResult=Ultron local model reply: say  manage=true options=true · functions 3/3",
-      "ms": 7
+      "ms": 9
     },
     {
       "id": "F035",
@@ -893,7 +890,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "lines=4 bytes=18 piped=true · functions 2/2",
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "F036",
@@ -919,7 +916,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "jsonResult=hello streamEvents=2 · functions 3/3",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "F037",
@@ -972,10 +969,9 @@
         "helpers": 2
       },
       "functionFailures": [],
-      "ok": false,
-      "detail": "config=1200x800 restored=1111 markup=false · functions 3/3",
-      "ms": 1,
-      "error": "selftest returned ok=false"
+      "ok": true,
+      "detail": "config=1200x800 restored=1111 markup=true · functions 3/3",
+      "ms": 0
     },
     {
       "id": "F039",
@@ -1029,8 +1025,8 @@
       },
       "functionFailures": [],
       "ok": true,
-      "detail": "deny=rule-mx1fq0qb-b678596a allow=rule-mx1fq0qb-f6abe538 unmatched=null ask=ask edited=ok badTool=EBADTOOL badPattern=EBADPATTERN · functions 5/5",
-      "ms": 0
+      "detail": "deny=rule-mx5wvy9a-f4e2cacc allow=rule-mx5wvy9a-0bdd728f unmatched=null ask=ask edited=ok badTool=EBADTOOL badPattern=EBADPATTERN · functions 5/5",
+      "ms": 1
     },
     {
       "id": "F041",
@@ -1107,7 +1103,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "commands=73 checked=59 help=73 providers=ok · functions 2/2",
-      "ms": 26
+      "ms": 11920
     },
     {
       "id": "F044",
@@ -1168,7 +1164,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "loaded=0 saved=1 onDisk=true imported=2 solo=1 pluginSkill=EPLUGIN presets=3 missing=ENOENT · functions 8/8",
-      "ms": 5
+      "ms": 7
     },
     {
       "id": "F046",
@@ -1224,7 +1220,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "ran=1 blocked=\"policy\" listed=2 empty=EEMPTY matcher=EBADMATCHER updated=true · functions 6/6",
-      "ms": 96
+      "ms": 197
     },
     {
       "id": "F048",
@@ -1254,7 +1250,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "added=fixture-server tools=2 status=ready stopped=stopped · functions 7/7",
-      "ms": 36
+      "ms": 28
     },
     {
       "id": "F049",
@@ -1289,7 +1285,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "installed=demo-plugin/ultron formats=claude:ok,cursor:ok,codex:ok,opencode:ok skills=1 presets=7 default=agent-skills · functions 7/7",
-      "ms": 15
+      "ms": 14
     },
     {
       "id": "F050",
@@ -1367,7 +1363,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "base=\"ultron-local · ask · workspace · build/concise · 1234 tok · $0.0567 · main · .\" custom=\"custom-status\" · functions 3/3",
-      "ms": 32
+      "ms": 46
     },
     {
       "id": "F053",
@@ -1400,7 +1396,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "default=Escape rebound=Ctrl+. conflict=ECONFLICT added=Ctrl+Alt+A reset=Escape · functions 5/5",
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "F054",
@@ -1458,7 +1454,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "saved=2 listed=2 resumed=2 title=\"Selftest chat\" afterClear=0 · functions 7/7",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "F056",
@@ -1485,7 +1481,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "snapshot=1 restored=1 content=\"original text\" · functions 4/4",
-      "ms": 1
+      "ms": 3
     },
     {
       "id": "F057",
@@ -1509,7 +1505,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "md=120b json=349b messages=2 · functions 2/2",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "F058",
@@ -1547,8 +1543,8 @@
       },
       "functionFailures": [],
       "ok": true,
-      "detail": "commit=07b5271 changes=2 branch=master snapshot=1 · functions 9/9",
-      "ms": 49
+      "detail": "commit=8859439 changes=2 branch=master snapshot=1 · functions 9/9",
+      "ms": 94
     },
     {
       "id": "F059",
@@ -1573,8 +1569,8 @@
       },
       "functionFailures": [],
       "ok": true,
-      "detail": "changes=2 diff=+1/-1 reverted=1 baselineIntact=true · functions 4/4",
-      "ms": 2
+      "detail": "changes=765 diff=+1/-1 reverted=1 baselineIntact=true · functions 4/4",
+      "ms": 43706
     },
     {
       "id": "F060",
@@ -1601,7 +1597,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "output=\"ultron-terminal\" · functions 5/5",
-      "ms": 54
+      "ms": 162
     },
     {
       "id": "F061",
@@ -1627,7 +1623,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "shown=true native=false history=1 events=1 · functions 4/4",
-      "ms": 1
+      "ms": 69
     },
     {
       "id": "F062",
@@ -1653,7 +1649,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "roWrite=false roBash=false wsOutside=false fullOutside=true · functions 3/3",
-      "ms": 1
+      "ms": 3
     },
     {
       "id": "F063",
@@ -1679,7 +1675,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "files=2 +2/-1 a=\"alpha|BETA|gamma\" · functions 4/4",
-      "ms": 1
+      "ms": 5
     },
     {
       "id": "F064",
@@ -1704,7 +1700,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "files=3 rules=5 userScope=true · functions 3/3",
-      "ms": 1
+      "ms": 3
     },
     {
       "id": "F065",
@@ -1735,7 +1731,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "buildWrite=true planWrite=false writeGated=true renamed=selftest-agent-2 builtinGuard=EBUILTIN removed=ok · functions 8/8",
-      "ms": 2
+      "ms": 5
     },
     {
       "id": "F066",
@@ -1776,7 +1772,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "provider=selftest-provider reply=\"custom-ok: ping\" maskedKey=sk-c...3456 protocols=true discovered=2 fallback=default-model manage=true routing=true retiredFallback=true voice=true geminiVoice=true · functions 15/15",
-      "ms": 34
+      "ms": 44
     },
     {
       "id": "F067",
@@ -1803,7 +1799,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "reasoning=2 chunks text=1 label=\"Thought for 2s\" collapsed=true · functions 5/5",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "F068",
@@ -1831,7 +1827,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "prefixEqual=true reused=true bytes=235 changedHash=true · functions 5/5",
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "F069",
@@ -1883,7 +1879,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "blocks=1 copyButtons=1 escaped=true colored=true html=917b · functions 4/4",
-      "ms": 3
+      "ms": 4
     },
     {
       "id": "F071",
@@ -1909,7 +1905,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "recalled=\"second prompt\" older=\"first prompt\" attachments=1 send=true · functions 4/4",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "F072",
@@ -1933,10 +1929,9 @@
         "helpers": 3
       },
       "functionFailures": [],
-      "ok": false,
-      "detail": "indexed=1 specHits=0 f001Hits=0 query=\"spe\" inserted=\"please look at @SPEC.md \" · functions 4/4",
-      "ms": 1,
-      "error": "selftest returned ok=false"
+      "ok": true,
+      "detail": "indexed=9855 specHits=12 f001Hits=12 query=\"spe\" inserted=\"please look at @SPEC.md \" · functions 4/4",
+      "ms": 84
     },
     {
       "id": "F073",
@@ -1989,8 +1984,8 @@
       },
       "functionFailures": [],
       "ok": true,
-      "detail": "running=true done=done duration=0ms errorHtml=true · functions 6/6",
-      "ms": 0
+      "detail": "running=true done=done duration=1ms errorHtml=true · functions 6/6",
+      "ms": 1
     },
     {
       "id": "F075",
@@ -2096,7 +2091,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "tabs=5 fields=3 persisted=persisted-value about=true storeRecovered=true · functions 5/5",
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "F079",
@@ -2152,9 +2147,9 @@
         "helpers": 4
       },
       "functionFailures": [],
-      "ok": false,
-      "error": "Cannot read properties of undefined (reading 'length')",
-      "ms": 0
+      "ok": true,
+      "detail": "file=12286 lines missingVars=0 base=280px changed=true chatWidth=\"calc(100vw - 360px - 420px)\" · functions 5/5",
+      "ms": 3
     },
     {
       "id": "F081",
@@ -2183,8 +2178,8 @@
       },
       "functionFailures": [],
       "ok": true,
-      "detail": "firstPaint=0ms boot=0ms deferred=2 deferredMs=400ms · functions 7/7",
-      "ms": 400
+      "detail": "firstPaint=0ms boot=1ms deferred=2 deferredMs=401ms · functions 7/7",
+      "ms": 403
     },
     {
       "id": "F082",
@@ -2208,7 +2203,7 @@
       },
       "functionFailures": [],
       "ok": true,
-      "detail": "wall=120ms elapsed=120ms sequential=240ms peak=3 ok=2 failed=1 · functions 3/3",
+      "detail": "wall=121ms elapsed=120ms sequential=241ms peak=3 ok=2 failed=1 · functions 3/3",
       "ms": 121
     },
     {
@@ -2231,8 +2226,8 @@
       },
       "functionFailures": [],
       "ok": true,
-      "detail": "ran=5 passed=5 failed=0 functions=21/21 duration=129ms artifacts=7 · functions 1/1",
-      "ms": 133
+      "detail": "ran=5 passed=5 failed=0 functions=21/21 duration=132ms artifacts=7 · functions 1/1",
+      "ms": 786
     },
     {
       "id": "F084",
@@ -2256,10 +2251,9 @@
         "helpers": 2
       },
       "functionFailures": [],
-      "ok": false,
-      "detail": "name=Ultron icon=0b clean=true title=\"\" checks=2/5 · functions 3/3",
-      "ms": 2,
-      "error": "selftest returned ok=false"
+      "ok": true,
+      "detail": "name=Ultron icon=1831b clean=true title=\"Ultron\" checks=5/5 · functions 3/3",
+      "ms": 3
     },
     {
       "id": "F085",
@@ -2284,10 +2278,9 @@
         "helpers": 4
       },
       "functionFailures": [],
-      "ok": false,
-      "detail": "file=ultron.desktop executable=true icon=false checks=5/5 · functions 5/5",
-      "ms": 5,
-      "error": "selftest returned ok=false"
+      "ok": true,
+      "detail": "file=ultron.desktop executable=true icon=true checks=5/5 · functions 5/5",
+      "ms": 7
     },
     {
       "id": "F086",
@@ -2314,7 +2307,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "identical=100 onePixelDiff=93.75% regions=1 sizeMismatch=false thresholdPass=true · functions 5/5",
-      "ms": 13
+      "ms": 10
     },
     {
       "id": "F087",
@@ -2338,8 +2331,8 @@
       },
       "functionFailures": [],
       "ok": true,
-      "detail": "tag=f087-v1.0.0 hash=86516ba tags=1 exists=true mode=git · functions 3/3",
-      "ms": 44
+      "detail": "tag=f087-v1.0.0 hash=90105e6 tags=1 exists=true mode=git · functions 3/3",
+      "ms": 55
     },
     {
       "id": "F088",
@@ -2364,8 +2357,8 @@
       },
       "functionFailures": [],
       "ok": true,
-      "detail": "before=0b after=134b delta=134b tail=1 found=1 · functions 4/4",
-      "ms": 1
+      "detail": "before=126064b after=126154b delta=90b tail=5 found=1 · functions 4/4",
+      "ms": 4
     },
     {
       "id": "F089",
@@ -2390,10 +2383,9 @@
         "helpers": 2
       },
       "functionFailures": [],
-      "ok": false,
-      "detail": "ran=103/103 passed=94 failed=9 functions=434/434 duration=2600ms checklistTicks=94 crosses=10 · functions 4/4",
-      "ms": 2602,
-      "error": "selftest returned ok=false"
+      "ok": true,
+      "detail": "ran=103/103 passed=103 failed=0 functions=434/434 duration=8874ms checklistTicks=104 crosses=0 · functions 4/4",
+      "ms": 8876
     },
     {
       "id": "F090",
@@ -2429,7 +2421,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "tasks=7 plan=planning:planning-model,coding:acme:free-model:free,review:acme:free-model:free parallel=ok/30ms models=planning-model+review-model seq=ok delegate=vision-model saved=true · functions 9/9",
-      "ms": 32
+      "ms": 202
     },
     {
       "id": "F091",
@@ -2482,7 +2474,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "providers=1 models=2 key=config:acme setting=acme:free-model:free · functions 5/5",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "F093",
@@ -2584,7 +2576,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "engine=transformers.js ffmpeg=true cached=false models=7 languages=20 ar=onnx-community/whisper-base · functions 7/7",
-      "ms": 639
+      "ms": 619
     },
     {
       "id": "F096",
@@ -2612,7 +2604,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "queued=2 drained=2 self=ESELF · functions 4/4",
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "F097",
@@ -2653,7 +2645,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "languages=10 keys=950 ar=rtl missing=0 · functions 9/9",
-      "ms": 11
+      "ms": 16
     },
     {
       "id": "F099",
@@ -2678,7 +2670,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "preview=8 removed=4 kept=4 freed=34B left=bridge.json · functions 2/2",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "F100",
@@ -2745,7 +2737,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "catalog=4 supported=3 search=1 proto=anthropic gw=ok/1 anthropic=ok bedrock=EUNSUPPORTED meta=true · functions 11/11",
-      "ms": 3
+      "ms": 4
     },
     {
       "id": "F102",
@@ -2779,7 +2771,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "marketplace=selftest-marketplace plugins=3 matched=1 installed=demo/ultron skill=true asSkills=1 curated=2 · functions 7/7",
-      "ms": 5
+      "ms": 4
     },
     {
       "id": "F103",
@@ -2806,7 +2798,7 @@
       "functionFailures": [],
       "ok": true,
       "detail": "skill=web-search page=https://duckduckgo.com/?q=ultron%20web%2 results=2 · functions 4/4",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "F104",

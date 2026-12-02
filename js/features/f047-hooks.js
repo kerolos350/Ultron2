@@ -1,6 +1,8 @@
 'use strict';
 // F047 Hooks: shell commands on agent lifecycle events, able to block tool calls.
 const { spawnSync } = require('child_process');
+const fs = require('fs');
+const path = require('path');
 const { commandShell } = require('../core/shell');
 
 const EVENTS = ['sessionStart', 'promptSubmit', 'preTool', 'postTool', 'stop', 'notification'];
@@ -124,24 +126,35 @@ module.exports = {
   actions: { runHooks, listHooks, saveHooks, addHook, updateHook, removeHook, EVENTS },
   async selftest(ctx) {
     saveHooks(ctx, { hooks: {} });
-    const jsonCommand = (value) => process.platform === 'win32'
-      ? `node -e "console.log(Buffer.from('${Buffer.from(JSON.stringify(value)).toString('base64')}', 'base64').toString())"`
-      : `printf '%s' '${JSON.stringify(value)}'`;
-    const echoCmd = jsonCommand({ seen: true });
-    addHook(ctx, { event: 'preTool', command: echoCmd, matcher: 'read' });
-    const ok = runHooks(ctx, { event: 'preTool', tool: 'read', args: { path: 'a' } });
-    const blockCmd = jsonCommand({ block: true, reason: 'policy' });
-    addHook(ctx, { event: 'preTool', command: blockCmd, matcher: 'write' });
-    const blocked = runHooks(ctx, { event: 'preTool', tool: 'write', args: {} });
-    const skipped = runHooks(ctx, { event: 'preTool', tool: 'read', args: {} });
-    const listed = listHooks(ctx);
-    const empty = addHook(ctx, { event: 'preTool', command: '   ' });
-    const badMatcher = addHook(ctx, { event: 'preTool', command: process.platform === 'win32' ? 'node -e "process.exit(0)"' : 'true', matcher: '(' });
-    const editable = listed.hooks.preTool[0];
-    const updated = updateHook(ctx, { id: editable.id, event: 'postTool', command: 'echo updated', matcher: 'write', timeoutMs: 500 });
-    const afterUpdate = listHooks(ctx);
-    const moved = (afterUpdate.hooks.postTool || []).some((hook) => hook.id === editable.id && hook.command === 'echo updated');
-    saveHooks(ctx, { hooks: {} });
-    return { ok: ok.ran === 1 && blocked.status === 'blocked' && blocked.reason === 'policy' && listed.count === 2 && skipped.status === 'ok' && empty.code === 'EEMPTY' && badMatcher.code === 'EBADMATCHER' && updated.status === 'ok' && moved, detail: `ran=${ok.ran} blocked="${blocked.reason}" listed=${listed.count} empty=${empty.code} matcher=${badMatcher.code} updated=${moved}` };
+    // A temp script avoids nested shell quoting: `node -e "…"` breaks under
+    // cmd.exe /d /s /c on Windows, while a plain `node <file>` works everywhere.
+    const tmpRel = '.ultron-test-hooks';
+    const tmpDir = path.join(ctx.root, tmpRel);
+    fs.mkdirSync(tmpDir, { recursive: true });
+    const scriptCommand = (name, value) => {
+      const rel = `${tmpRel}/${name}`;
+      fs.writeFileSync(path.join(ctx.root, rel), `process.stdout.write(${JSON.stringify(JSON.stringify(value))});\n`);
+      return `node ${rel}`;
+    };
+    try {
+      const echoCmd = scriptCommand('echo.js', { seen: true });
+      addHook(ctx, { event: 'preTool', command: echoCmd, matcher: 'read' });
+      const ok = runHooks(ctx, { event: 'preTool', tool: 'read', args: { path: 'a' } });
+      const blockCmd = scriptCommand('block.js', { block: true, reason: 'policy' });
+      addHook(ctx, { event: 'preTool', command: blockCmd, matcher: 'write' });
+      const blocked = runHooks(ctx, { event: 'preTool', tool: 'write', args: {} });
+      const skipped = runHooks(ctx, { event: 'preTool', tool: 'read', args: {} });
+      const listed = listHooks(ctx);
+      const empty = addHook(ctx, { event: 'preTool', command: '   ' });
+      const badMatcher = addHook(ctx, { event: 'preTool', command: scriptCommand('noop.js', {}), matcher: '(' });
+      const editable = listed.hooks.preTool[0];
+      const updated = updateHook(ctx, { id: editable.id, event: 'postTool', command: 'echo updated', matcher: 'write', timeoutMs: 500 });
+      const afterUpdate = listHooks(ctx);
+      const moved = (afterUpdate.hooks.postTool || []).some((hook) => hook.id === editable.id && hook.command === 'echo updated');
+      saveHooks(ctx, { hooks: {} });
+      return { ok: ok.ran === 1 && blocked.status === 'blocked' && blocked.reason === 'policy' && listed.count === 2 && skipped.status === 'ok' && empty.code === 'EEMPTY' && badMatcher.code === 'EBADMATCHER' && updated.status === 'ok' && moved, detail: `ran=${ok.ran} blocked="${blocked.reason}" listed=${listed.count} empty=${empty.code} matcher=${badMatcher.code} updated=${moved}` };
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   },
 };

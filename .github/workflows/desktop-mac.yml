@@ -87,7 +87,17 @@ jobs:
       - name: Build macOS artifacts
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ steps.signing.outputs.enabled }}
-        run: npx electron-builder --mac --publish never
+        run: |
+          set -euo pipefail
+          # electron-builder treats an empty CSC_LINK as a certificate path and
+          # fails with "<projectDir> not a file". Only expose the signing values
+          # when a certificate secret actually exists.
+          if [ -z "${CSC_LINK:-}" ]; then unset CSC_LINK; fi
+          if [ -z "${CSC_KEY_PASSWORD:-}" ]; then unset CSC_KEY_PASSWORD; fi
+          if [ -z "${APPLE_ID:-}" ]; then unset APPLE_ID; fi
+          if [ -z "${APPLE_APP_SPECIFIC_PASSWORD:-}" ]; then unset APPLE_APP_SPECIFIC_PASSWORD; fi
+          if [ -z "${APPLE_TEAM_ID:-}" ]; then unset APPLE_TEAM_ID; fi
+          npx electron-builder --mac --publish never
 
       - name: List artifacts
         run: ls -lh release
