@@ -1,8 +1,8 @@
 name: Rust CLI
 
-# Builds the Rust `ultron` CLI on Windows, macOS and Linux.
-# The binary is the same Tauri engine as the desktop app but invoked as a CLI
-# (prompt, chat, features, doctor, selfcheck, …). No Node or Electron needed.
+# Builds the native Rust/Tauri executable on Windows, macOS and Linux.
+# It serves as a CLI with arguments and opens the desktop UI without them; the
+# same binary therefore covers both use cases without duplicate builds.
 #
 # Linux → .deb, .rpm, .AppImage, .tar.xz
 # Windows → .exe + .zip
@@ -14,16 +14,14 @@ on:
     branches: [main, master]
     tags: ['v*']
     paths:
-      - 'ultron-rust/Cargo.toml'
-      - 'ultron-rust/Cargo.lock'
-      - 'ultron-rust/src/**'
-      - 'ultron-rust/build.rs'
+      - 'ultron-rust/**'
+      - 'package.json'
       - 'packaging/cli/**'
       - '.github/workflows/rust-cli.yml'
   pull_request:
     paths:
-      - 'ultron-rust/Cargo.toml'
-      - 'ultron-rust/src/**'
+      - 'ultron-rust/**'
+      - 'package.json'
       - 'packaging/cli/**'
       - '.github/workflows/rust-cli.yml'
 
@@ -206,3 +204,30 @@ jobs:
             release-cli/SHA256SUMS-macos-*-rust
           if-no-files-found: error
           retention-days: 30
+
+  # ------------------------------------------------------------------ Release
+  # Attaches every artifact to a GitHub release when a `v*` tag is pushed.
+  release:
+    name: Publish GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs:
+      - linux
+      - windows
+      - macos
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: List release assets
+        run: find dist -type f | sort
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/**
+          generate_release_notes: true
+          fail_on_unmatched_files: false
