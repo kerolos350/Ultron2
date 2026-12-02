@@ -82,9 +82,30 @@ jobs:
           fi
 
       - name: Build Windows installers
+        shell: bash
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ steps.signing.outputs.enabled }}
-        run: npx electron-builder --win --publish never
+        run: |
+          set -o pipefail
+          npx electron-builder --win --publish never 2>&1 | tee electron-builder-win.log
+
+      - name: Publish installer build log on failure
+        if: failure()
+        run: |
+          "### electron-builder log (tail)" | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          '```' | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          if (Test-Path electron-builder-win.log) {
+            Get-Content electron-builder-win.log -Tail 250 | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          }
+          '```' | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: electron-builder-win-log
+          path: electron-builder-win.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: List artifacts
         shell: bash

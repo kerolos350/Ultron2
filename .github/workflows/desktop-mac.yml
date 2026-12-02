@@ -97,7 +97,25 @@ jobs:
           if [ -z "${APPLE_ID:-}" ]; then unset APPLE_ID; fi
           if [ -z "${APPLE_APP_SPECIFIC_PASSWORD:-}" ]; then unset APPLE_APP_SPECIFIC_PASSWORD; fi
           if [ -z "${APPLE_TEAM_ID:-}" ]; then unset APPLE_TEAM_ID; fi
-          npx electron-builder --mac --publish never
+          npx electron-builder --mac --publish never 2>&1 | tee electron-builder-mac.log
+
+      - name: Publish installer build log on failure
+        if: failure()
+        run: |
+          {
+            echo '### electron-builder log (tail)'
+            echo '```'
+            tail -n 250 electron-builder-mac.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: electron-builder-mac-log
+          path: electron-builder-mac.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: List artifacts
         run: ls -lh release
