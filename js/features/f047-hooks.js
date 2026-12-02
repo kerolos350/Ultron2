@@ -128,7 +128,7 @@ module.exports = {
     saveHooks(ctx, { hooks: {} });
     // A temp script avoids nested shell quoting: `node -e "…"` breaks under
     // cmd.exe /d /s /c on Windows, while a plain `node <file>` works everywhere.
-    const tmpRel = '.ultron-test-hooks';
+    const tmpRel = `.ultron-test-hooks-${process.pid}-${Date.now()}`;
     const tmpDir = path.join(ctx.root, tmpRel);
     fs.mkdirSync(tmpDir, { recursive: true });
     const scriptCommand = (name, value) => {
