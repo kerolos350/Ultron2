@@ -496,7 +496,10 @@ fn self_check(state: &SharedState) -> Result<Value, String> {
         previous_dir: original_dir,
     };
     if let Err(error) = std::env::set_current_dir(&test_dir) {
-        return Err(format!("cannot enter Rust project directory {}: {error}", test_dir.display()));
+        return Err(format!(
+            "cannot enter Rust project directory {}: {error}",
+            test_dir.display()
+        ));
     }
     {
         let mut st = state.write().map_err(|e| e.to_string())?;

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-02T09:27:13.696Z",
-  "startedAt": "2026-12-02T09:27:13.563Z",
-  "durationMs": 133,
+  "generatedAt": "2026-12-02T09:27:43.501Z",
+  "startedAt": "2026-12-02T09:27:43.371Z",
+  "durationMs": 130,
   "node": "v26.13.1",
   "platform": "linux-x64",
   "root": "/home/dark/Documents/GitHub/Ultron2",
@@ -18,17 +18,17 @@
     "zeroErrors": true
   },
   "memory": {
-    "rss": 220127232,
-    "heapUsed": 29232944,
-    "heapTotal": 98443264,
-    "external": 11555745
+    "rss": 190439424,
+    "heapUsed": 37321976,
+    "heapTotal": 93724672,
+    "external": 11561496
   },
   "results": [
     {
       "id": "F001",
       "name": "Agent loop",
       "ok": true,
-      "ms": 6,
+      "ms": 2,
       "detail": "turns=2 toolResult=true system=true final=final answer · functions 6/6",
       "error": null,
       "skipped": false,
@@ -60,7 +60,7 @@
       "id": "F055",
       "name": "Saved chats and resume",
       "ok": true,
-      "ms": 2,
+      "ms": 1,
       "detail": "saved=2 listed=3 resumed=2 title=\"Selftest chat\" afterClear=0 · functions 7/7",
       "error": null,
       "skipped": false,
@@ -76,7 +76,7 @@
       "id": "F070",
       "name": "Chat pane markdown",
       "ok": true,
-      "ms": 0,
+      "ms": 1,
       "detail": "blocks=1 copyButtons=1 escaped=true colored=true html=917b · functions 4/4",
       "error": null,
       "skipped": false,
@@ -93,7 +93,7 @@
       "name": "Parallel tools",
       "ok": true,
       "ms": 120,
-      "detail": "wall=120ms elapsed=120ms sequential=238ms peak=3 ok=2 failed=1 · functions 3/3",
+      "detail": "wall=120ms elapsed=120ms sequential=240ms peak=3 ok=2 failed=1 · functions 3/3",
       "error": null,
       "skipped": false,
       "functions": {
